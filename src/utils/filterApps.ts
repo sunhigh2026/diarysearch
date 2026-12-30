@@ -24,6 +24,7 @@ function buildSearchableText(app: DiaryApp): string {
     ...app.exportFormats,
     ...app.features,
     ...app.pricing,
+    app.priceDetail ?? '',
     app.accountRequired,
   ]
     .join(' ')

@@ -115,7 +115,7 @@ export function PortalHomePage() {
 
         <article className="overflow-hidden rounded-3xl border border-[#E6DFD3] bg-white shadow-sm">
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10">
-            <div className="lg:col-span-6">
+            <div className={previewApps.length > 0 ? 'lg:col-span-6' : 'lg:col-span-12'}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FCEEE8] px-3 py-1 text-xs font-bold text-[#AE4924]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -151,28 +151,29 @@ export function PortalHomePage() {
               </div>
             </div>
 
-            {/* Live mini UI mockups showcase */}
-            <div className="lg:col-span-6">
-              <div className="grid gap-3 sm:grid-cols-3">
-                {previewApps.map((app) => (
-                  <Link
-                    key={app.id}
-                    to={`/diary/${app.id}`}
-                    className="group overflow-hidden rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] transition-all hover:-translate-y-0.5 hover:border-[#D4C8B4] hover:shadow-md"
-                  >
-                    <MiniUiMockup app={app} />
-                    <div className="px-3 py-2.5">
-                      <p className="truncate text-xs font-bold text-[#24201B] group-hover:text-[#AE4924]">
-                        {app.name}
-                      </p>
-                      <p className="mt-0.5 truncate text-[10px] text-[#8A8075]">
-                        {app.origin} / {app.pricing[0] || '—'}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+            {previewApps.length > 0 && (
+              <div className="lg:col-span-6">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {previewApps.map((app) => (
+                    <Link
+                      key={app.id}
+                      to={`/diary/${app.id}`}
+                      className="group overflow-hidden rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] transition-all hover:-translate-y-0.5 hover:border-[#D4C8B4] hover:shadow-md"
+                    >
+                      <MiniUiMockup app={app} />
+                      <div className="px-3 py-2.5">
+                        <p className="truncate text-xs font-bold text-[#24201B] group-hover:text-[#AE4924]">
+                          {app.name}
+                        </p>
+                        <p className="mt-0.5 truncate text-[10px] text-[#8A8075]">
+                          {app.origin} / {app.pricing[0] || '—'}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Popular filter shortcuts */}

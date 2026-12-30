@@ -7,28 +7,15 @@ const ALL_DIARIES = itemsJson as DiaryApp[];
 const ALL_REVIEWS = reviewsJson as ReviewLink[];
 
 /**
- * v1.0 はデジタル日記（medium === "digital"）かつ公開済みのみを表示対象とする。
- * 将来「紙日記（paper）」タブを追加する際は ALL_DIARIES.filter(...) を拡張する。
+ * 出力対象（publishedのみ / INCLUDE_DRAFT=true時はdraft含む）の制御は build:data 側で行う。
+ * ここでは v1.0 対象媒体 digital かつ archived 以外を表示対象とする。
  */
 export const PUBLISHED_DIGITAL_DIARIES: DiaryApp[] = ALL_DIARIES.filter(
-  (app) => app.status === 'published' && app.medium === 'digital'
+  (app) => (app.status === 'published' || app.status === 'draft') && app.medium === 'digital'
 );
 
 export function getDiaryById(id: string): DiaryApp | undefined {
   return PUBLISHED_DIGITAL_DIARIES.find((app) => app.id === id);
-}
-
-export function getFeaturedDiaries(limit = 4): DiaryApp[] {
-  const candidates = PUBLISHED_DIGITAL_DIARIES.filter(
-    (app) => app.isFeatured || Boolean(app.reviewMarkdown)
-  );
-  candidates.sort((a, b) => {
-    const revA = a.reviewMarkdown ? 1 : 0;
-    const revB = b.reviewMarkdown ? 1 : 0;
-    if (revB !== revA) return revB - revA;
-    return b.lastVerified.localeCompare(a.lastVerified);
-  });
-  return candidates.slice(0, limit);
 }
 
 export function getReviewsByAppId(appId: string, limit = 5): ReviewLink[] {
@@ -37,6 +24,48 @@ export function getReviewsByAppId(appId: string, limit = 5): ReviewLink[] {
 
 export function getReviewCountByAppId(appId: string): number {
   return ALL_REVIEWS.filter((review) => review.appId === appId).length;
+}
+
+export function getFeaturedDiaries(limit = 4): DiaryApp[] {
+  if (PUBLISHED_DIGITAL_DIARIES.length === 0) return [];
+
+  const primary = PUBLISHED_DIGITAL_DIARIES.filter(
+    (app) => app.isFeatured || Boolean(app.reviewMarkdown)
+  );
+  primary.sort((a, b) => {
+    const revA = a.reviewMarkdown ? 1 : 0;
+    const revB = b.reviewMarkdown ? 1 : 0;
+    if (revB !== revA) return revB - revA;
+    const featA = a.isFeatured ? 1 : 0;
+    const featB = b.isFeatured ? 1 : 0;
+    if (featB !== featA) return featB - featA;
+    const dateDiff = b.lastVerified.localeCompare(a.lastVerified);
+    if (dateDiff !== 0) return dateDiff;
+    return a.name.localeCompare(b.name, 'ja');
+  });
+
+  const selected = primary.slice(0, limit);
+  if (selected.length >= limit) return selected;
+
+  // isFeatured が全件 false でもピックアップ枠が空白にならないよう自動フォールバック
+  const pickedIds = new Set(selected.map((app) => app.id));
+  const fallbackScore = (app: DiaryApp) =>
+    (app.isSelfDev ? 2 : 0) +
+    (getReviewCountByAppId(app.id) > 0 ? 3 : 0) +
+    (app.features.length >= 4 ? 1 : 0) +
+    (app.urlOfficial ? 1 : 0);
+
+  const fallback = PUBLISHED_DIGITAL_DIARIES.filter((app) => !pickedIds.has(app.id)).sort(
+    (a, b) => {
+      const scoreDiff = fallbackScore(b) - fallbackScore(a);
+      if (scoreDiff !== 0) return scoreDiff;
+      const dateDiff = b.lastVerified.localeCompare(a.lastVerified);
+      if (dateDiff !== 0) return dateDiff;
+      return a.name.localeCompare(b.name, 'ja');
+    }
+  );
+
+  return [...selected, ...fallback.slice(0, limit - selected.length)];
 }
 
 export function getRelatedDiaries(target: DiaryApp, limit = 3): DiaryApp[] {

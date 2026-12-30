@@ -14,6 +14,7 @@ const REVIEWS_CSV_PATH =
 const EDITORIAL_JSON_PATH =
   process.env.EDITORIAL_JSON || path.join(ROOT_DIR, 'data', 'diary', 'editorial-reviews.json');
 const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data', 'diary');
+const INCLUDE_DRAFT = /^(1|true)$/i.test((process.env.INCLUDE_DRAFT || '').trim());
 
 const REQUIRED_MASTER_HEADERS = [
   'ID',
@@ -33,6 +34,7 @@ const REQUIRED_MASTER_HEADERS = [
   'データ出力・DL',
   'こだわり機能',
   '料金体系',
+  '料金詳細',
   'アカウント要否',
   '公式サイトURL',
   'App Store URL',
@@ -51,9 +53,13 @@ const REQUIRED_REVIEW_HEADERS = [
 ];
 
 const VALID_STATUSES = new Set(['published', 'draft', 'archived']);
+const STATUS_PRIORITY = { published: 3, draft: 2, archived: 1 };
 const VALID_MEDIUMS = new Set(['digital', 'paper']);
 const VALID_ORIGINS = new Set(['日本発', '海外製', '不明']);
 const VALID_ACCOUNT = new Set(['不要', '任意', '必須', '不明']);
+
+const MISPLACED_STORAGE_MARKDOWN = 'Markdown・テキスト出力可';
+const CANONICAL_EXPORT_MARKDOWN = 'テキスト・Markdown';
 
 const CANONICAL_TAXONOMY = {
   mainTypes: new Set([
@@ -73,6 +79,7 @@ const CANONICAL_TAXONOMY = {
     '写真・動画',
     '気分・スタンプ',
     'メール返信',
+    '不明',
   ]),
   platforms: new Set(['iOS', 'Android', 'Web', 'PWA', 'Mac', 'Windows']),
   storage: new Set([
@@ -81,6 +88,7 @@ const CANONICAL_TAXONOMY = {
     'iCloud',
     'Googleドライブ・シート',
     'セルフホスト',
+    '不明',
   ]),
   exportFormats: new Set([
     'テキスト・Markdown',
@@ -179,7 +187,8 @@ function parseBoolean(value, fieldLabel, rowNum, defaultValue) {
   );
 }
 
-function parseMultiValue(value, fieldName, appId, warnings) {
+function parseMultiValue(value, fieldName, appId, warnings, options = {}) {
+  const { skipTaxonomyWarn = new Set() } = options;
   const trimmed = (value ?? '').trim();
   if (!trimmed) return [];
 
@@ -192,7 +201,7 @@ function parseMultiValue(value, fieldName, appId, warnings) {
     result.push(item);
 
     const allowed = CANONICAL_TAXONOMY[fieldName];
-    if (allowed && !allowed.has(item)) {
+    if (allowed && !allowed.has(item) && !skipTaxonomyWarn.has(item)) {
       warnings.push(
         `[${appId}] 未定義のタグ値 "${item}" が ${fieldName} に含まれています（表記揺れの可能性があります）。`
       );
@@ -268,6 +277,66 @@ function normalizeDate(value, context) {
   return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
+function mergeTagArrays(existing = [], incoming = []) {
+  const union = Array.from(new Set([...existing, ...incoming]));
+  const nonUnknown = union.filter((item) => item !== '不明');
+  return nonUnknown.length > 0 ? nonUnknown : union;
+}
+
+function mergeDuplicateApp(existing, incoming) {
+  const merged = { ...existing };
+
+  if (STATUS_PRIORITY[incoming.status] > STATUS_PRIORITY[existing.status]) {
+    merged.status = incoming.status;
+  }
+
+  for (const key of [
+    'name',
+    'developer',
+    'summary',
+    'priceDetail',
+    'urlOfficial',
+    'urlIos',
+    'urlAndroid',
+    'urlWeb',
+    'iconUrl',
+    'reviewMarkdown',
+  ]) {
+    if (!merged[key] && incoming[key]) {
+      merged[key] = incoming[key];
+    }
+  }
+
+  if (merged.origin === '不明' && incoming.origin !== '不明') {
+    merged.origin = incoming.origin;
+  }
+  if (merged.accountRequired === '不明' && incoming.accountRequired !== '不明') {
+    merged.accountRequired = incoming.accountRequired;
+  }
+
+  merged.isIndie = Boolean(existing.isIndie || incoming.isIndie);
+  merged.isSelfDev = Boolean(existing.isSelfDev || incoming.isSelfDev);
+  merged.isFeatured = Boolean(existing.isFeatured || incoming.isFeatured);
+
+  for (const key of [
+    'mainTypes',
+    'inputStyles',
+    'platforms',
+    'storage',
+    'exportFormats',
+    'features',
+    'pricing',
+  ]) {
+    merged[key] = mergeTagArrays(existing[key], incoming[key]);
+  }
+
+  if (incoming.lastVerified > existing.lastVerified) {
+    merged.lastVerified = incoming.lastVerified;
+  }
+
+  return merged;
+}
+
 function loadEditorialReviews() {
   if (!fs.existsSync(EDITORIAL_JSON_PATH)) {
     return {};
@@ -306,9 +375,17 @@ function buildMasterData(warnings) {
   }
 
   const editorialMap = loadEditorialReviews();
-  const seenIds = new Set();
-  const publishedApps = [];
-  const counts = { published: 0, draft: 0, archived: 0 };
+  const appMap = new Map();
+  let rawDataRows = 0;
+  let duplicateMergedCount = 0;
+  let markdownFixCount = 0;
+  const defaultCounts = {
+    origin: 0,
+    isFeatured: 0,
+    inputStyles: 0,
+    exportFormats: 0,
+    accountRequired: 0,
+  };
 
   const getCell = (row, headerName) => {
     const idx = headerIndex.get(headerName);
@@ -319,6 +396,7 @@ function buildMasterData(warnings) {
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
     const rowNum = i + 1;
+    rawDataRows++;
     const id = getCell(row, 'ID');
     const context = `data/diary/master.csv line ${rowNum}${id ? ` (${id})` : ''}`;
 
@@ -330,10 +408,6 @@ function buildMasterData(warnings) {
         `[${context}] 「ID」は小文字英数字・ハイフン・アンダースコアのみで指定してください: "${id}"`
       );
     }
-    if (seenIds.has(id)) {
-      throw new Error(`[${context}] 「ID」が重複しています: "${id}"`);
-    }
-    seenIds.add(id);
 
     const status = getCell(row, 'ステータス');
     if (!VALID_STATUSES.has(status)) {
@@ -341,7 +415,6 @@ function buildMasterData(warnings) {
         `[${context}] 「ステータス」は published / draft / archived のいずれかで指定してください: "${status}"`
       );
     }
-    counts[status]++;
 
     const medium = getCell(row, '形式');
     if (!VALID_MEDIUMS.has(medium)) {
@@ -356,22 +429,69 @@ function buildMasterData(warnings) {
     const developer = getCell(row, '開発者');
     if (!developer) throw new Error(`[${context}] 「開発者」が空です。`);
 
-    const origin = getCell(row, '開発元地域');
+    const rawOrigin = getCell(row, '開発元地域');
+    const origin = rawOrigin === '' ? '不明' : rawOrigin;
+    if (rawOrigin === '') defaultCounts.origin++;
     if (!VALID_ORIGINS.has(origin)) {
       throw new Error(
         `[${context}] 「開発元地域」は 日本発 / 海外製 / 不明 のいずれかで指定してください: "${origin}"`
       );
     }
 
+    const rawIsFeatured = getCell(row, '注目');
+    if (rawIsFeatured === '') defaultCounts.isFeatured++;
+
     const summary = getCell(row, '概要');
     if (!summary) throw new Error(`[${context}] 「概要」が空です。`);
 
-    const accountRequired = getCell(row, 'アカウント要否');
+    const rawAccount = getCell(row, 'アカウント要否');
+    const accountRequired = rawAccount === '' ? '不明' : rawAccount;
+    if (rawAccount === '') defaultCounts.accountRequired++;
     if (!VALID_ACCOUNT.has(accountRequired)) {
       throw new Error(
         `[${context}] 「アカウント要否」は 不要 / 任意 / 必須 / 不明 のいずれかで指定してください: "${accountRequired}"`
       );
     }
+
+    const rawStorage = parseMultiValue(getCell(row, 'データ保存先'), 'storage', id, warnings, {
+      skipTaxonomyWarn: new Set([MISPLACED_STORAGE_MARKDOWN]),
+    });
+    let exportFormats = parseMultiValue(
+      getCell(row, 'データ出力・DL'),
+      'exportFormats',
+      id,
+      warnings
+    );
+
+    // タグ混在の補正: データ保存先に「Markdown・テキスト出力可」があればデータ出力・DLへ移動
+    let storage = rawStorage;
+    if (rawStorage.includes(MISPLACED_STORAGE_MARKDOWN)) {
+      storage = rawStorage.filter((item) => item !== MISPLACED_STORAGE_MARKDOWN);
+      exportFormats = mergeTagArrays(exportFormats, [CANONICAL_EXPORT_MARKDOWN]);
+      markdownFixCount++;
+      warnings.push(
+        `[${id}] 「データ保存先」の "${MISPLACED_STORAGE_MARKDOWN}" を除去し、「データ出力・DL」へ "${CANONICAL_EXPORT_MARKDOWN}" を追加しました。`
+      );
+    }
+
+    if (exportFormats.length === 0) {
+      exportFormats = ['不明'];
+      defaultCounts.exportFormats++;
+    }
+
+    let inputStyles = parseMultiValue(
+      getCell(row, '入力スタイル'),
+      'inputStyles',
+      id,
+      warnings
+    );
+    if (inputStyles.length === 0) {
+      inputStyles = ['不明'];
+      defaultCounts.inputStyles++;
+    }
+
+    const features = parseMultiValue(getCell(row, 'こだわり機能'), 'features', id, warnings);
+    const priceDetail = getCell(row, '料金詳細');
 
     const app = {
       id,
@@ -380,25 +500,22 @@ function buildMasterData(warnings) {
       name,
       developer,
       origin,
-      isIndie: parseBoolean(getCell(row, '個人開発'), '個人開発', rowNum),
-      isSelfDev: parseBoolean(getCell(row, '運営者開発'), '運営者開発', rowNum),
-      isFeatured: parseBoolean(getCell(row, '注目'), '注目', rowNum),
+      isIndie: parseBoolean(getCell(row, '個人開発'), '個人開発', rowNum, false),
+      isSelfDev: parseBoolean(getCell(row, '運営者開発'), '運営者開発', rowNum, false),
+      isFeatured: parseBoolean(rawIsFeatured, '注目', rowNum, false),
       summary,
       mainTypes: parseMultiValue(getCell(row, '特徴・タグ'), 'mainTypes', id, warnings),
-      inputStyles: parseMultiValue(getCell(row, '入力スタイル'), 'inputStyles', id, warnings),
+      inputStyles,
       platforms: parseMultiValue(getCell(row, '対応OS'), 'platforms', id, warnings),
-      storage: parseMultiValue(getCell(row, 'データ保存先'), 'storage', id, warnings),
-      exportFormats: parseMultiValue(
-        getCell(row, 'データ出力・DL'),
-        'exportFormats',
-        id,
-        warnings
-      ),
-      features: parseMultiValue(getCell(row, 'こだわり機能'), 'features', id, warnings),
+      storage,
+      exportFormats,
+      features,
       pricing: parseMultiValue(getCell(row, '料金体系'), 'pricing', id, warnings),
       accountRequired,
       lastVerified: normalizeDate(getCell(row, '更新日'), context),
     };
+
+    if (priceDetail) app.priceDetail = priceDetail;
 
     const urlOfficial = parseUrl(getCell(row, '公式サイトURL'), '公式サイトURL', context);
     const urlIos = parseUrl(getCell(row, 'App Store URL'), 'App Store URL', context);
@@ -417,6 +534,26 @@ function buildMasterData(warnings) {
     if (urlWeb) app.urlWeb = urlWeb;
     if (iconUrl) app.iconUrl = iconUrl;
     if (csvReviewMarkdown) app.reviewMarkdown = csvReviewMarkdown;
+
+    if (appMap.has(id)) {
+      duplicateMergedCount++;
+      warnings.push(
+        `[duplicate] ID "${id}" が重複しているため、空欄でない列を統合して1件にまとめます（line ${rowNum}）。`
+      );
+      appMap.set(id, mergeDuplicateApp(appMap.get(id), app));
+    } else {
+      appMap.set(id, app);
+    }
+  }
+
+  // 重複統合後のレコードへ editorial-reviews.json のレビュー・スクショを保持してマージ
+  const counts = { published: 0, draft: 0, archived: 0 };
+  const outputApps = [];
+  const allUniqueIds = new Set();
+
+  for (const [id, app] of appMap.entries()) {
+    allUniqueIds.add(id);
+    counts[app.status]++;
 
     const editorial = editorialMap[id];
     if (editorial && typeof editorial === 'object') {
@@ -444,21 +581,37 @@ function buildMasterData(warnings) {
       }
     }
 
-    if (status === 'published') {
-      publishedApps.push(app);
+    const shouldInclude =
+      app.status === 'published' || (INCLUDE_DRAFT && app.status === 'draft');
+    if (shouldInclude) {
+      outputApps.push(app);
     }
   }
 
-  publishedApps.sort((a, b) => {
+  outputApps.sort((a, b) => {
     const dateDiff = b.lastVerified.localeCompare(a.lastVerified);
     if (dateDiff !== 0) return dateDiff;
     return a.name.localeCompare(b.name, 'ja');
   });
 
-  return { publishedApps, counts, publishedIds: new Set(publishedApps.map((a) => a.id)) };
+  const defaultNotes = Object.entries(defaultCounts)
+    .filter(([, count]) => count > 0)
+    .map(([field, count]) => `${field}:${count}件`);
+  if (defaultNotes.length > 0) {
+    warnings.push(`空欄補完を適用しました — ${defaultNotes.join(' / ')}`);
+  }
+
+  return {
+    outputApps,
+    counts,
+    allUniqueIds,
+    rawDataRows,
+    duplicateMergedCount,
+    markdownFixCount,
+  };
 }
 
-function buildReviewsData(publishedIds, warnings) {
+function buildReviewsData(allUniqueIds, warnings) {
   if (!fs.existsSync(REVIEWS_CSV_PATH)) {
     return [];
   }
@@ -513,10 +666,8 @@ function buildReviewsData(publishedIds, warnings) {
     const comment = getCell(row, 'ひとこと');
     const isPaid = parseBoolean(getCell(row, '有料記事'), '有料記事', rowNum, false);
 
-    if (!publishedIds.has(appId)) {
-      warnings.push(
-        `[${context}] アプリID "${appId}" は公開中の master.csv に見つかりません。`
-      );
+    if (!allUniqueIds.has(appId)) {
+      warnings.push(`[${context}] アプリID "${appId}" は master.csv に見つかりません。`);
     }
 
     reviews.push({
@@ -534,13 +685,20 @@ function buildReviewsData(publishedIds, warnings) {
 
 function main() {
   const warnings = [];
-  const { publishedApps, counts, publishedIds } = buildMasterData(warnings);
-  const reviews = buildReviewsData(publishedIds, warnings);
+  const {
+    outputApps,
+    counts,
+    allUniqueIds,
+    rawDataRows,
+    duplicateMergedCount,
+    markdownFixCount,
+  } = buildMasterData(warnings);
+  const reviews = buildReviewsData(allUniqueIds, warnings);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(
     path.join(OUT_DIR, 'items.json'),
-    `${JSON.stringify(publishedApps, null, 2)}\n`,
+    `${JSON.stringify(outputApps, null, 2)}\n`,
     'utf8'
   );
   fs.writeFileSync(
@@ -553,8 +711,12 @@ function main() {
     console.warn(`⚠ ${w}`);
   }
 
+  const totalUnique = counts.published + counts.draft + counts.archived;
   console.log(
-    `✓ build:data [diary] 完了 — 公開: ${counts.published}件 (下書き: ${counts.draft}件 / アーカイブ: ${counts.archived}件), レビュー記事リンク: ${reviews.length}件`
+    `✓ build:data [diary] 完了 — CSV行数: ${rawDataRows}件 / 重複統合: ${duplicateMergedCount}件 / タグ補正: ${markdownFixCount}件 / ユニーク総件数: ${totalUnique}件 (published: ${counts.published}件 / draft: ${counts.draft}件 / archived: ${counts.archived}件)`
+  );
+  console.log(
+    `  出力件数: ${outputApps.length}件${INCLUDE_DRAFT ? ' (INCLUDE_DRAFT=true)' : ' (publishedのみ)'} / レビュー記事リンク: ${reviews.length}件`
   );
   console.log(`  出力先: ${OUT_DIR}`);
 

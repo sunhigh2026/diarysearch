@@ -272,10 +272,18 @@ export function MiniUiMockup({ app, size = 'sm' }: MiniUiMockupProps) {
       </div>
 
       <span
-        className={`absolute bottom-2 right-2.5 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-medium ${meta.accent} shadow-xs backdrop-blur-xs`}
+        className={`absolute bottom-2 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-medium ${meta.accent} shadow-xs backdrop-blur-xs ${
+          size === 'lg' ? 'left-3' : 'right-2.5'
+        }`}
       >
         {meta.label}
       </span>
+
+      {size === 'lg' && (
+        <span className="absolute bottom-2 right-3 rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-medium text-[#6B6258] backdrop-blur-xs">
+          ※タイプ別イメージ
+        </span>
+      )}
 
       {app.iconUrl && (
         <img

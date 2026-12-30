@@ -1,18 +1,62 @@
 [
   {
-    "id": "logpia",
-    "status": "published",
+    "id": "100-years-diary-harukary",
+    "status": "draft",
     "medium": "digital",
-    "name": "Logpia",
-    "developer": "Hidapia Studio",
+    "name": "100年日記 - 連用日記",
+    "developer": "Ryo Inoue",
     "origin": "日本発",
     "isIndie": true,
-    "isSelfDev": true,
-    "isFeatured": true,
-    "summary": "短いつぶやきから日々のライフログまで軽やかに残せるWeb・PWA対応のデジタル日記アプリ。Googleドライブ連携やAI振り返り、柔軟なデータ書き出しを備え、長く手元に記録を残せます。",
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "同じ月日の記録を年ごとに並べて振り返れる日本発の連用日記アプリ。登録不要・端末内保存で1日1枚の写真を添えられ、ZIPバックアップやPDF保存に対応します。",
     "mainTypes": [
-      "一言・つぶやき",
-      "ライフログ",
+      "継続・習慣",
+      "ライフログ"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://diary.harukary.com/",
+    "urlIos": "https://apps.apple.com/jp/app/100%E5%B9%B4%E6%97%A5%E8%A8%98-%E9%80%A3%E7%94%A8%E6%97%A5%E8%A8%98/id6778656624",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=app.haruclaw.hundredyeardiary&hl=ja"
+  },
+  {
+    "id": "10-years-diary-lft",
+    "status": "draft",
+    "medium": "digital",
+    "name": "10年日記 - 毎日の記録と振り返り",
+    "developer": "LFT株式会社",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "同じ月日の記録を最大10年分並べて比較できる連用日記アプリ。天気・気分・星評価や音声入力に対応し、端末内AIによる感情分析やコメント、PDF出力も備えます。",
+    "mainTypes": [
       "継続・習慣",
       "AI分析・連携"
     ],
@@ -23,30 +67,974 @@
       "気分・スタンプ"
     ],
     "platforms": [
+      "iOS",
+      "Android",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "PDF・HTML",
+      "CSV・JSON",
+      "有料のみ可"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "AI要約・分析",
+      "地図・歩数連携"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://lft-farm.com/apps/ten-years-diary/",
+    "urlIos": "https://apps.apple.com/jp/app/10%E5%B9%B4%E6%97%A5%E8%A8%98-%E6%AF%8E%E6%97%A5%E3%81%AE%E8%A8%98%E9%8C%B2%E3%81%A8%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A/id6746846382",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.lftfarm.tenyearsdiary&hl=ja"
+  },
+  {
+    "id": "3gyo-nikki-seiji-nagano",
+    "status": "draft",
+    "medium": "digital",
+    "name": "3行日記",
+    "developer": "Seiji Nagano",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "用意された3項目を一言ずつ記録するシンプルな3行日記アプリ。各項目への写真添付、指定時刻の通知、カレンダー振り返り、閲覧モード、テーマ切替、起動時パスワードロックに対応します。",
+    "mainTypes": [
+      "継続・習慣",
+      "一言・つぶやき"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "不明"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック"
+    ],
+    "pricing": [
+      "無料＋広告"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://marble.zatunen.com/index.html",
+    "urlIos": "https://apps.apple.com/jp/app/3%E8%A1%8C%E6%97%A5%E8%A8%98/id1161808671"
+  },
+  {
+    "id": "three-year-diary-revedge",
+    "status": "draft",
+    "medium": "digital",
+    "name": "3年日記 - 去年の今日と並べて読める日記帳",
+    "developer": "Shinji Takahashi",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "同じ日付の3年分を1ページに並べ、調子とひとことで続けるiPhone向け連用日記。iCloud自動バックアップやウィジェット、A5サイズのPDFフォトブック出力に対応します。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット"
+    ],
+    "pricing": [
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://revedge.jp/three-year-diary",
+    "urlIos": "https://apps.apple.com/jp/app/3%E5%B9%B4%E6%97%A5%E8%A8%98-%E5%8E%BB%E5%B9%B4%E3%81%AE%E4%BB%8A%E6%97%A5%E3%81%A8%E4%B8%A6%E3%81%B9%E3%81%A6%E8%AA%AD%E3%82%81%E3%82%8B%E6%97%A5%E8%A8%98%E5%B8%B3/id6757706879"
+  },
+  {
+    "id": "awarefy",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Awarefy（アウェアファイ）",
+    "developer": "Awarefy, K.K.",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "認知行動療法とAIを組み合わせた日本発のメンタルケアアプリ。AIチャット相談や感情・行動の記録、AIじぶん分析、音声ガイドなどを備え、日々の振り返りを支援します。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "AI対話・チャット"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "AI要約・分析",
+      "過去振り返り"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "ベーシック 月1,600円 / 年9,600円、AIパートナー 月4,480円 / 年19,000円（2026年時点目安）",
+    "urlIos": "https://apps.apple.com/jp/app/awarefy-ai%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC-%E8%87%AA%E5%B7%B1%E7%90%86%E8%A7%A3-%E3%82%BB%E3%83%AB%E3%83%95%E3%82%B1%E3%82%A2/id1513802951",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=app.awarefy.awarefyapp&hl=ja",
+    "urlWeb": "https://app.awarefy.com/login"
+  },
+  {
+    "id": "cotty-days",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Cotty Days - 3年日記アプリ",
+    "developer": "Kota Matsuoka",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "365日分の質問に答えながら同じ月日の回答を3年分並べて比較できるiPhone向け連用日記。有料プランでは写真添付や、AIが記録をもとに届ける振り返りの手紙も利用できます。",
+    "mainTypes": [
+      "継続・習慣",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "不明"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "過去振り返り",
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://www.cotty.io/days",
+    "urlIos": "https://apps.apple.com/jp/app/cotty-days-3%E5%B9%B4%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA/id6776506254"
+  },
+  {
+    "id": "dailytxt",
+    "status": "draft",
+    "medium": "digital",
+    "name": "DailyTxT",
+    "developer": "PhiTux",
+    "origin": "海外製",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "DockerでセルフホストするOSSの暗号化Web日記。PWAとしてスマホにも追加でき、Markdown記述やタグ、地図、日本語UI、HTML出力など多機能を備えます。",
+    "mainTypes": [
+      "じっくり長文",
+      "ライフログ"
+    ],
+    "inputStyles": [
+      "テキスト"
+    ],
+    "platforms": [
       "Web",
-      "PWA",
+      "PWA"
+    ],
+    "storage": [
+      "セルフホスト"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "E2E暗号化",
+      "地図・歩数連携"
+    ],
+    "pricing": [
+      "完全無料",
+      "OSS"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://github.com/PhiTux/DailyTxT"
+  },
+  {
+    "id": "day-one",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Day One: ジャーナル & 日記",
+    "developer": "Automattic, Inc.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "写真や音声、位置情報、天気などを自動記録できる定番のクロスプラットフォーム日記アプリ。暗号化同期や製本機能、AIによる振り返り支援など充実した機能を備えます。",
+    "mainTypes": [
+      "ライフログ",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "AI対話・チャット",
+      "写真・動画",
+      "メール返信"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web",
+      "Mac",
+      "Windows"
+    ],
+    "storage": [
+      "独自クラウド",
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML",
+      "紙印刷・製本"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "E2E暗号化",
+      "過去振り返り",
+      "AI要約・分析",
+      "共有・交換日記",
+      "地図・歩数連携"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "Silver 月1,500円 / 年8,000円、Gold 年12,000円（iOSストア表示）",
+    "urlOfficial": "https://dayoneapp.com/plans/",
+    "urlIos": "https://apps.apple.com/jp/app/day-one-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB-%E6%97%A5%E8%A8%98/id1044867788",
+    "urlAndroid": "https://play.google.com/store/apps/details/Day_One_Journal?id=com.dayoneapp.dayone&hl=ja",
+    "urlWeb": "https://dayone.me/",
+    "reviewMarkdown": "### 実際に使ってみて感じたこと\n\nDay Oneの強みは、**「記録する気持ちよさ」と「残したあとの安心感」のバランス**にあります。\n\n- 長文でも読みやすいエディタと、日付・天気・位置情報の自動付与が快適\n- 旅行やイベントの写真をまとめて貼って振り返るアルバム日記のような使い方に最適\n- 将来もし別アプリへ移行したくなっても、MarkdownやJSONで持ち出せる安心感がある\n\n月額コストを抑えたい場合は、買い切り型の **Diarium** や完全無料で始められるアプリ（**Apple ジャーナル** / **Daylio** など）と横並び比較してから決めるのがおすすめです。",
+    "editorialMeta": {
+      "testedOn": "2026-12-25",
+      "verdict": "写真・音声・位置情報まで美しく残したい人にとって、今なおベンチマークとなる完成度の高い定番デジタル日記です。",
+      "pros": [
+        "iOS・Android・Mac・Windows・Webまで主要環境をほぼ網羅し、同期がとてもスムーズ",
+        "Markdown・JSON・PDF・製本印刷まで、出口（エクスポート）の選択肢が極めて豊富",
+        "「この日の思い出（On This Day）」の体験が自然で、書くモチベーションを保ちやすい"
+      ],
+      "cons": [
+        "フル機能・複数端末同期を活かすにはサブスクリプション契約が前提になる",
+        "利用開始にはアカウント作成が必要"
+      ]
+    }
+  },
+  {
+    "id": "daybook",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Daybook Journal – Diary",
+    "developer": "Daybook Labs Inc.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "スマホとWebで同期して使える海外発の日記・ジャーナルアプリ。テキストや音声認識による入力、気分トラッカー、ガイド付きテンプレート、AIによる振り返り要約を搭載します。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "AI対話・チャット",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://daybook.app/",
+    "urlIos": "https://apps.apple.com/jp/app/daybook-journal-diary/id1332489182",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.bigheadtechies.diary"
+  },
+  {
+    "id": "deep-journal",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Deep Journal（ディープジャーナル）",
+    "developer": "kuni（ものずきクラブ）",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "日々の出来事や気持ちを書くと、AIが時間や季節を踏まえて返答する交換日記型Web・PWAアプリ。ゲストモードなら登録不要で試せ、性格モード切替にも対応します。",
+    "mainTypes": [
+      "AI分析・連携",
+      "感情・メンタル"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "Web",
+      "PWA"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlOfficial": "https://monozuki.club/apps/",
+    "urlWeb": "https://monozuki.club/journal/"
+  },
+  {
+    "id": "diarium",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Diarium 日記アプリ・写真日記",
+    "developer": "Timo Partl",
+    "origin": "海外製",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "登録不要・買い切り型・広告なしで利用できる個人開発の日記アプリ。写真や気分、位置情報を記録でき、手持ちのクラウド経由で各OS間を同期し多彩な形式で書き出せます。",
+    "mainTypes": [
+      "ライフログ",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac",
+      "Windows"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML",
+      "有料のみ可"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット",
+      "地図・歩数連携",
+      "広告なし"
+    ],
+    "pricing": [
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "Pro 買い切り2,500円（iOSストア表示目安）",
+    "urlOfficial": "https://diariumapp.com/en",
+    "urlIos": "https://apps.apple.com/jp/app/diarium-%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA-%E5%86%99%E7%9C%9F%E6%97%A5%E8%A8%98/id1436044299",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=partl.Diarium&hl=ja"
+  },
+  {
+    "id": "diarly",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Diarly",
+    "developer": "PureForm Studio",
+    "origin": "不明",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "iPhoneやMacで使えるMarkdown対応のプライベート日記。テンプレートや気分記録、過去記事の振り返りを備え、広告なし・登録不要でローカル利用できます。",
+    "mainTypes": [
+      "じっくり長文",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown"
+    ],
+    "features": [],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "月500円 / 年2,300〜3,000円、AI+ 月300円（iOSストア表示）",
+    "urlOfficial": "https://diarly.app/ja",
+    "urlIos": "https://apps.apple.com/jp/app/diarly-%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC-%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%81%A7%E5%AE%88%E3%82%8B%E6%97%A5%E8%A8%98/id1387167765"
+  },
+  {
+    "id": "diaro",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Diaro",
+    "developer": "Sandstorm Software FZE",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "フォルダやタグで日記を整理できる海外発の定番日記アプリ。iOS・Android・Webに対応し、Dropbox経由で複数端末に同期できます。気分記録や過去振り返りも備えます。",
+    "mainTypes": [
+      "ライフログ",
+      "じっくり長文"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML",
+      "有料のみ可"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット",
+      "地図・歩数連携"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/diaro-%E6%97%A5%E8%A8%98-%E3%83%A1%E3%83%A2-%E8%A8%98%E9%8C%B2/id882519460",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.pixelcrater.Diaro&hl=ja",
+    "urlWeb": "https://diaroapp.com/signin"
+  },
+  {
+    "id": "emol",
+    "status": "draft",
+    "medium": "digital",
+    "name": "emol（エモル）",
+    "developer": "EMOL INC.",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "AIロボ「ロク」との会話や感情選択で日々の心を記録する日本発アプリ。認知行動療法ベースのプログラム、睡眠記録、セルフチェック、週次レポートにも対応しています。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "AI対話・チャット",
+      "気分・スタンプ"
+    ],
+    "platforms": [
       "iOS",
       "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "AI要約・分析",
+      "地図・歩数連携"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://emol.jp/app/",
+    "urlIos": "https://apps.apple.com/jp/app/emol-%E3%82%A8%E3%83%A2%E3%83%AB-ai%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%82%B1%E3%82%A2-%E8%AA%8D%E7%9F%A5%E8%A1%8C%E5%8B%95%E7%99%82%E6%B3%95-%E7%9D%A1%E7%9C%A0/id1342105183",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=jp.co.emol&hl=ja"
+  },
+  {
+    "id": "feeldiary",
+    "status": "draft",
+    "medium": "digital",
+    "name": "FeelDiary: きもち日記",
+    "developer": "SuYong Kim",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "気分と天気を選んで話すか短く書くだけで、背景やスタンプが自動配置された1日1ページの日記になるアプリ。音声認識は端末内完結で広告なし、PDF出力にも対応します。",
+    "mainTypes": [
+      "音声・写真",
+      "感情・メンタル"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://kys6960.github.io/FeelDiary/",
+    "urlIos": "https://apps.apple.com/jp/app/id6830363020",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.sonsuiwon.fillgrid"
+  },
+  {
+    "id": "firstseed-planner",
+    "status": "draft",
+    "medium": "digital",
+    "name": "FirstSeed手帳",
+    "developer": "FirstSeed Inc.",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "予定・ToDo・メモ・写真を1日1ページに集約できる日本発の手帳アプリ。標準カレンダー・リマインダーと連携し、未完了タスクの繰越やPDF・Markdown書き出しに対応します。",
+    "mainTypes": [
+      "日記＋ToDo",
+      "ライフログ"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "PDF・HTML"
+    ],
+    "features": [
+      "ウィジェット"
+    ],
+    "pricing": [
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://firstseed.io/jp/planner/",
+    "urlIos": "https://apps.apple.com/jp/app/firstseed%E6%89%8B%E5%B8%B3-%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC-%E3%83%A1%E3%83%A2%E5%B8%B3/id6802022248"
+  },
+  {
+    "id": "hinoto",
+    "status": "draft",
+    "medium": "digital",
+    "name": "hinoto（ヒノト）",
+    "developer": "YONAGI Inc.",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "思考や感情を書き出すとAIが寄り添い新しい視点を返す、日本発のジャーナリング日記アプリ。AES-256暗号化やパスコードロック、カレンダー振り返り機能を備えます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "AI対話・チャット"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/hinoto-ai%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AA%E3%83%B3%E3%82%B0-%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E6%97%A5%E8%A8%98/id6751840529",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=ai.hinoto.android&hl=ja"
+  },
+  {
+    "id": "journal-mandala",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Journal Mandala",
+    "developer": "takezone",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "自身のGoogleドライブにJSON形式で日記を保存する個人開発のWeb・PWAアプリ。端末キャッシュによるオフライン編集や全文検索に対応しています。",
+    "mainTypes": [
+      "じっくり長文",
+      "一言・つぶやき"
+    ],
+    "inputStyles": [
+      "テキスト"
+    ],
+    "platforms": [
+      "Web",
+      "PWA"
+    ],
+    "storage": [
+      "Googleドライブ・シート",
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "CSV・JSON"
+    ],
+    "features": [
+      "オフライン対応"
+    ],
+    "pricing": [
+      "不明"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://journal-mandala.vercel.app/",
+    "urlWeb": "https://journal-mandala.vercel.app/"
+  },
+  {
+    "id": "journey",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Journey - 日記、ノート、記録",
+    "developer": "Two App Studio Pte. Ltd.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "スマホ・PC・Webで使える日記アプリ。Googleドライブや独自クラウド同期、AI対話パートナー機能、共有日記など多彩な機能で日々の記録や振り返りを支援します。",
+    "mainTypes": [
+      "ライフログ",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "AI対話・チャット",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web",
+      "Mac",
+      "Windows"
     ],
     "storage": [
       "独自クラウド",
       "Googleドライブ・シート"
     ],
     "exportFormats": [
-      "テキスト・Markdown",
+      "PDF・HTML",
+      "紙印刷・製本"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "E2E暗号化",
+      "過去振り返り",
+      "AI要約・分析",
+      "共有・交換日記"
+    ],
+    "pricing": [
+      "買い切り",
+      "サブスク"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "月450〜1,000円 / 年3,300〜7,000円 / 買い切り30,000円（iOS複数プラン混在・要最新確認）",
+    "urlOfficial": "https://journey.cloud/membership",
+    "urlIos": "https://apps.apple.com/jp/app/journey-%E6%97%A5%E8%A8%98-%E3%83%8E%E3%83%BC%E3%83%88-%E8%A8%98%E9%8C%B2/id1300202543",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.journey.app"
+  },
+  {
+    "id": "kokorune",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Kokorune",
+    "developer": "roga",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "AIとチャット形式で一日の出来事を話すだけで日記にまとめてくれる個人開発のWebアプリ。白紙から書く負担を減らし、月3回までの無料作成にも対応します。",
+    "mainTypes": [
+      "AI分析・連携",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "AI対話・チャット",
+      "テキスト"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://kokorune.netlify.app/",
+    "urlWeb": "https://kokorune.netlify.app/"
+  },
+  {
+    "id": "life-note",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Life Note",
+    "developer": "Wei Hsuan Chen",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "iOS・Android・Webで使えるAIメンター付き日記。ユングなど歴史上の思想家の著作を基にした1,000人超のAIが返信し、気分記録や自己内省を暗号化して残せます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "月1,800円 / 年15,000円（iOSストア表示）",
+    "urlOfficial": "https://www.mylifenote.ai/ja",
+    "urlIos": "https://apps.apple.com/jp/app/life-note-ai%E6%97%A5%E8%A8%98-%E6%89%8B%E5%B8%B3/id6740916037",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.lifenote.app"
+  },
+  {
+    "id": "lifebear",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Lifebear",
+    "developer": "Lifebear inc.",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "カレンダー・ToDo・ノート・日記をひとつにまとめたクラウド型電子手帳。豊富なスタンプや着せかえに対応し、日々の予定管理と簡単な記録を一元化できます。",
+    "mainTypes": [
+      "日記＋ToDo",
+      "ライフログ"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "無料＋広告",
+      "買い切り",
+      "サブスク"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://lifebear.com/",
+    "urlIos": "https://apps.apple.com/jp/app/lifebear-%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E6%89%8B%E5%B8%B3%E3%81%A7%E4%BA%88%E5%AE%9A%E8%A1%A8%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E7%AE%A1%E7%90%86/id538340426",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=jp.co.lifebear&hl=ja"
+  },
+  {
+    "id": "logpia",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Logpia（ログピア）",
+    "developer": "Hidapia Studio",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": true,
+    "isFeatured": false,
+    "summary": "日記・メモ・ToDoを分けずに思いついた瞬間に記録できる個人開発のWeb・PWAアプリ。データは自身のGoogleスプレッドシートへ直接保存され、外部AIでの振り返りにも活用できます。",
+    "mainTypes": [
+      "日記＋ToDo",
+      "一言・つぶやき"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "Web",
+      "PWA"
+    ],
+    "storage": [
+      "Googleドライブ・シート",
+      "端末ローカル"
+    ],
+    "exportFormats": [
       "CSV・JSON"
     ],
     "features": [
-      "オフライン対応",
-      "過去振り返り",
-      "AI要約・分析",
       "広告なし"
     ],
     "pricing": [
       "完全無料"
     ],
     "accountRequired": "任意",
-    "lastVerified": "2026-12-28",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
     "urlOfficial": "https://logpia.hidapia.com/",
     "urlWeb": "https://logpia.hidapia.com/",
     "reviewMarkdown": "### 運営者が日常運用して気づいたポイント\n\nLogpiaは、**SNSのように一言でサッと残せる手軽さ**と、**自分の手元に記録をバックアップできる安心感**を重視して開発しています。\n\n- 朝の移動中は一言・気分スタンプだけで軽く残す\n- 週末にAI要約や過去振り返りで1週間を眺める\n- 定期的にMarkdownやJSONで手元にエクスポートしておく\n\n他社アプリにも「製本できるDay One」「買い切り＆ローカル重視のDiarium」「落ち着いて長文を書けるしずかなインターネット」など明確な強みがあります。ご自身の書き方・保存方針に合うものをフラットに見比べてみてください。",
@@ -65,136 +1053,21 @@
     }
   },
   {
-    "id": "day-one",
-    "status": "published",
+    "id": "my-nikki-anysense",
+    "status": "draft",
     "medium": "digital",
-    "name": "Day One",
-    "developer": "Automattic",
-    "origin": "海外製",
-    "isIndie": false,
-    "isSelfDev": false,
-    "isFeatured": true,
-    "summary": "世界中で愛用されている定番のデジタル日記アプリ。長文執筆・写真や音声添付・位置情報の自動記録に加え、E2E暗号化や製本サービスまで幅広く対応しています。",
-    "mainTypes": [
-      "じっくり長文",
-      "ライフログ",
-      "音声・写真",
-      "継続・習慣"
-    ],
-    "inputStyles": [
-      "テキスト",
-      "音声入力・文字起こし",
-      "写真・動画"
-    ],
-    "platforms": [
-      "iOS",
-      "Android",
-      "Mac",
-      "Windows",
-      "Web"
-    ],
-    "storage": [
-      "独自クラウド"
-    ],
-    "exportFormats": [
-      "テキスト・Markdown",
-      "CSV・JSON",
-      "PDF・HTML",
-      "紙印刷・製本"
-    ],
-    "features": [
-      "オフライン対応",
-      "パスコード・生体ロック",
-      "E2E暗号化",
-      "過去振り返り",
-      "ウィジェット",
-      "地図・歩数連携",
-      "広告なし"
-    ],
-    "pricing": [
-      "サブスク"
-    ],
-    "accountRequired": "必須",
-    "lastVerified": "2026-12-25",
-    "urlOfficial": "https://dayoneapp.com/",
-    "reviewMarkdown": "### 実際に使ってみて感じたこと\n\nDay Oneの強みは、**「記録する気持ちよさ」と「残したあとの安心感」のバランス**にあります。\n\n- 長文でも読みやすいエディタと、日付・天気・位置情報の自動付与が快適\n- 旅行やイベントの写真をまとめて貼って振り返るアルバム日記のような使い方に最適\n- 将来もし別アプリへ移行したくなっても、MarkdownやJSONで持ち出せる安心感がある\n\n月額コストを抑えたい場合は、買い切り型の **Diarium** や完全無料で始められるアプリ（**Apple ジャーナル** / **Daylio** など）と横並び比較してから決めるのがおすすめです。",
-    "editorialMeta": {
-      "testedOn": "2026-12-25",
-      "verdict": "写真・音声・位置情報まで美しく残したい人にとって、今なおベンチマークとなる完成度の高い定番デジタル日記です。",
-      "pros": [
-        "iOS・Android・Mac・Windows・Webまで主要環境をほぼ網羅し、同期がとてもスムーズ",
-        "Markdown・JSON・PDF・製本印刷まで、出口（エクスポート）の選択肢が極めて豊富",
-        "「この日の思い出（On This Day）」の体験が自然で、書くモチベーションを保ちやすい"
-      ],
-      "cons": [
-        "フル機能・複数端末同期を活かすにはサブスクリプション契約が前提になる",
-        "利用開始にはアカウント作成が必要"
-      ]
-    }
-  },
-  {
-    "id": "muute",
-    "status": "published",
-    "medium": "digital",
-    "name": "muute（ミュート）",
-    "developer": "Midnight Inc.",
+    "name": "My日記 ～寝るまえ5分間日記帳～",
+    "developer": "株式会社エニセンス",
     "origin": "日本発",
     "isIndie": false,
     "isSelfDev": false,
-    "isFeatured": true,
-    "summary": "AIが自分の感情や思考パターンを可視化してくれるジャーナリングアプリ。書き出した言葉をもとにAIからフィードバックが届くため、メンタル整理や自己理解に向いています。",
-    "mainTypes": [
-      "感情・メンタル",
-      "AI分析・連携",
-      "一言・つぶやき"
-    ],
-    "inputStyles": [
-      "テキスト",
-      "AI対話・チャット",
-      "気分・スタンプ"
-    ],
-    "platforms": [
-      "iOS",
-      "Android"
-    ],
-    "storage": [
-      "独自クラウド"
-    ],
-    "exportFormats": [
-      "不可"
-    ],
-    "features": [
-      "パスコード・生体ロック",
-      "過去振り返り",
-      "AI要約・分析",
-      "広告なし"
-    ],
-    "pricing": [
-      "完全無料",
-      "サブスク"
-    ],
-    "accountRequired": "必須",
-    "lastVerified": "2026-12-22",
-    "urlOfficial": "https://muute.jp/"
-  },
-  {
-    "id": "daylio",
-    "status": "published",
-    "medium": "digital",
-    "name": "Daylio（デイリオ）",
-    "developer": "Habitics",
-    "origin": "海外製",
-    "isIndie": false,
-    "isSelfDev": false,
     "isFeatured": false,
-    "summary": "文章を書かずに「気分アイコン」と「行動スタンプ」を選ぶだけで毎日を記録できるマイクロ日記アプリ。月間グラフや習慣の振り返りが直感的に楽しめます。",
+    "summary": "寝る前の数分で日々の出来事と写真を残せる日本発の定番日記アプリ。カレンダーや一覧で振り返りやすく、起動時パスワードや画像・PDF保存機能を備えます。",
     "mainTypes": [
-      "感情・メンタル",
-      "継続・習慣",
-      "一言・つぶやき"
+      "ライフログ",
+      "継続・習慣"
     ],
     "inputStyles": [
-      "気分・スタンプ",
       "テキスト",
       "写真・動画"
     ],
@@ -204,92 +1077,398 @@
     ],
     "storage": [
       "端末ローカル",
-      "iCloud",
-      "Googleドライブ・シート"
+      "独自クラウド"
     ],
     "exportFormats": [
-      "CSV・JSON",
       "PDF・HTML"
     ],
     "features": [
+      "パスコード・生体ロック"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://mynikki.life/",
+    "urlIos": "https://apps.apple.com/jp/app/my%E6%97%A5%E8%A8%98-%E5%AF%9D%E3%82%8B%E3%81%BE%E3%81%885%E5%88%86%E9%96%93%E6%97%A5%E8%A8%98%E5%B8%B3/id1040960062",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=jp.hyperlab.mydiary&hl=ja"
+  },
+  {
+    "id": "nexusdiary",
+    "status": "draft",
+    "medium": "digital",
+    "name": "NexusDiary - 開発者向けAI日記",
+    "developer": "Ryo-Lab.",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "日常の思考や気づきを短文投稿形式で記録できる開発者向けAI日記アプリ。AIがタグを自動提案し、蓄積した日記をもとにアプリ開発案や実装プロンプトまで生成します。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "無料＋広告"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://ryo-lab.dev/nexusdiary/",
+    "urlIos": "https://apps.apple.com/jp/app/nexusdiary-%E9%96%8B%E7%99%BA%E8%80%85%E5%90%91%E3%81%91ai%E6%97%A5%E8%A8%98/id6760608268",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.nexusdiary.nexus_diary&hl=ja"
+  },
+  {
+    "id": "rednotebook",
+    "status": "draft",
+    "medium": "digital",
+    "name": "RedNotebook",
+    "developer": "Jendrik Seipp",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "WindowsやLinuxで動くGPLライセンスの無料デスクトップ日記。プレーンテキスト保存や自動zipバックアップ、タグ検索、HTMLやLaTeX出力に対応します。",
+    "mainTypes": [
+      "じっくり長文",
+      "ライフログ"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "Windows"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown"
+    ],
+    "features": [],
+    "pricing": [
+      "完全無料",
+      "OSS"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://rednotebook.app/"
+  },
+  {
+    "id": "rosebud",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Rosebud",
+    "developer": "Just Imagine, Inc.",
+    "origin": "不明",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "WebやMac・スマホで使えるAI対話型ジャーナル。文章や音声の記録からAIが問いかけや感情パターンの分析を行い、CBTなどの枠組みで自己理解や習慣づくりを支援します。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web",
+      "Mac"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://www.rosebud.app/",
+    "urlIos": "https://apps.apple.com/jp/app/rosebud-ai-journal-diary/id6451135127",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=co.justimagine.rosebud",
+    "urlWeb": "https://my.rosebud.app/"
+  },
+  {
+    "id": "storyie",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Storyie",
+    "developer": "Azuma Sato",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "短い一言や写真をタイムラインに積み重ねられる個人開発の日記アプリ。オフライン保存やWeb同期に加え、日記ごとの公開・非公開切替とAI支援も備えます。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "端末ローカル",
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown"
+    ],
+    "features": [
       "オフライン対応",
+      "AI要約・分析",
+      "共有・交換日記"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://storyie.com/",
+    "urlIos": "https://apps.apple.com/jp/app/storyie-ai%E6%97%A5%E8%A8%98%E5%B8%B3-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB/id6742196309",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.storyie.app&hl=ja",
+    "urlWeb": "https://storyie.com/"
+  },
+  {
+    "id": "wdiary",
+    "status": "draft",
+    "medium": "digital",
+    "name": "wDiary",
+    "developer": "Pyo",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "Windows向けの日本製ポータブル無料日記ソフト。テキスト形式でローカルに自動保存し、写真・音声・動画の貼り付けや年間カレンダー、複数日記の切り替えに対応します。",
+    "mainTypes": [
+      "じっくり長文",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "Windows"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown"
+    ],
+    "features": [],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlOfficial": "https://www.cc9.ne.jp/~pappara/wdiary.html"
+  },
+  {
+    "id": "year-in-pixels-mert-vardar",
+    "status": "draft",
+    "medium": "digital",
+    "name": "Year in Pixels 気分日記",
+    "developer": "Mert Vardar",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "毎日の気分を5段階のカラーピクセルで記録し、12×31の年間グリッドで振り返るiOS日記アプリ。一行メモや統計表示に加え、有料でCSV出力やロック機能に対応します。",
+    "mainTypes": [
+      "感情・メンタル",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "iCloud"
+    ],
+    "exportFormats": [
+      "CSV・JSON",
+      "有料のみ可"
+    ],
+    "features": [
       "パスコード・生体ロック",
       "過去振り返り",
       "ウィジェット"
     ],
     "pricing": [
       "無料＋広告",
-      "サブスク"
-    ],
-    "accountRequired": "不要",
-    "lastVerified": "2026-12-20",
-    "urlOfficial": "https://daylio.net/"
-  },
-  {
-    "id": "diarium",
-    "status": "published",
-    "medium": "digital",
-    "name": "Diarium（ディアリウム）",
-    "developer": "Timo Partl",
-    "origin": "海外製",
-    "isIndie": true,
-    "isSelfDev": false,
-    "isFeatured": true,
-    "summary": "買い切り型でクロスプラットフォーム同期に強い高機能日記アプリ。端末ローカルやGoogleドライブ・iCloud経由で同期でき、MarkdownやPDFなど多彩な書き出しに対応します。",
-    "mainTypes": [
-      "じっくり長文",
-      "ライフログ",
-      "音声・写真"
-    ],
-    "inputStyles": [
-      "テキスト",
-      "音声入力・文字起こし",
-      "写真・動画"
-    ],
-    "platforms": [
-      "iOS",
-      "Android",
-      "Mac",
-      "Windows"
-    ],
-    "storage": [
-      "端末ローカル",
-      "iCloud",
-      "Googleドライブ・シート"
-    ],
-    "exportFormats": [
-      "テキスト・Markdown",
-      "CSV・JSON",
-      "PDF・HTML"
-    ],
-    "features": [
-      "オフライン対応",
-      "パスコード・生体ロック",
-      "過去振り返り",
-      "地図・歩数連携",
-      "広告なし"
-    ],
-    "pricing": [
+      "サブスク",
       "買い切り"
     ],
     "accountRequired": "不要",
-    "lastVerified": "2026-12-18",
-    "urlOfficial": "https://diariumapp.com/"
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/year-in-pixels-%E6%B0%97%E5%88%86%E6%97%A5%E8%A8%98/id1563639917"
   },
   {
-    "id": "journal-it",
-    "status": "published",
+    "id": "yell-u",
+    "status": "draft",
     "medium": "digital",
-    "name": "Journal it!",
-    "developer": "Hai Tran",
-    "origin": "海外製",
+    "name": "Yell-U（エール・ユー）",
+    "developer": "株式会社日本能率協会マネジメントセンター",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "能率手帳NOLTY発のAI対話型日記アプリ。チャットで今日あったことを話すだけでタイトル付きの日記を自動生成し、週間分析や応援メッセージで継続を支援します。",
+    "mainTypes": [
+      "AI分析・連携",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "AI対話・チャット",
+      "テキスト"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown"
+    ],
+    "features": [
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "買い切り",
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "Basic 月300円 / 年2,400円、Premium 月500円 / 年4,800円（チケット10枚 200円あり）",
+    "urlOfficial": "https://nolty.jp/yellu/",
+    "urlIos": "https://apps.apple.com/jp/app/ai%E3%81%A8%E5%AF%BE%E8%A9%B1%E3%81%A7%E3%81%A4%E3%81%A5%E3%82%8B%E6%97%A5%E8%A8%98-yell-u-%E3%82%A8%E3%83%BC%E3%83%AB-%E3%83%A6%E3%83%BC/id6754167653",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=jp.co.jmam.yellu.app"
+  },
+  {
+    "id": "kataria",
+    "status": "draft",
+    "medium": "digital",
+    "name": "カタリア。",
+    "developer": "hiro",
+    "origin": "不明",
     "isIndie": true,
     "isSelfDev": false,
     "isFeatured": false,
-    "summary": "日記・タスク・習慣トラッカーをひとつにまとめられるオールインワン型ジャーナルアプリ。タイムラインやカレンダーで日々の予定と振り返りを並べて確認できます。",
+    "summary": "4人のAIキャラクターと会話するだけで、そのやり取りから自動的に日記が生成されるiPhoneアプリ。週次の振り返りやことばの栞を備え、会話と日記は端末内に保存されます。",
     "mainTypes": [
-      "日記＋ToDo",
-      "ライフログ",
+      "音声・写真",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/id6832378337"
+  },
+  {
+    "id": "kikukuma-nikki",
+    "status": "draft",
+    "medium": "digital",
+    "name": "きくクマ日記",
+    "developer": "Tomohiro Suzuki",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "AIのクマと音声で会話するだけで日記を要約作成する個人開発のiOSアプリ。地図連携や歩数・気分の記録、印刷対応、生体認証ロックも備えています。",
+    "mainTypes": [
+      "音声・写真",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "音声入力・文字起こし",
+      "AI対話・チャット",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "紙印刷・製本"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "地図・歩数連携",
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "プレミアム 月550円 / 年6,000円（別情報でPlus月400円/Pro月1,000円表記もあり要再確認）",
+    "urlOfficial": "https://kikukuma.peoplenote.app/",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%81%8D%E3%81%8F%E3%82%AF%E3%83%9E%E6%97%A5%E8%A8%98-%E6%97%A5%E8%A8%98-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AA%E3%83%B3%E3%82%B0-ai%E9%9F%B3%E5%A3%B0%E6%97%A5%E8%A8%98/id6757602908"
+  },
+  {
+    "id": "grid-diary",
+    "status": "draft",
+    "medium": "digital",
+    "name": "グリッド日記",
+    "developer": "Sumi Interactive",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "質問付きのマス目形式で書く海外発のガイド付き日記アプリ。日・週・月・年単位のテンプレートとプロンプトで内省を深められ、iOS・Android・Macで同期できます。",
+    "mainTypes": [
+      "継続・習慣",
       "じっくり長文"
     ],
     "inputStyles": [
@@ -300,11 +1479,420 @@
     "platforms": [
       "iOS",
       "Android",
-      "Web"
+      "Mac"
     ],
     "storage": [
-      "独自クラウド",
+      "不明"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "PDF・HTML"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット",
+      "地図・歩数連携",
+      "広告なし"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://griddiaryapp.com/",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%E6%97%A5%E8%A8%98-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB-%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC/id1392523148",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=io.sumi.griddiary2&hl=ja"
+  },
+  {
+    "id": "koenotane",
+    "status": "draft",
+    "medium": "digital",
+    "name": "こえのたね",
+    "developer": "Yauyuki Tamagawa",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "今日の出来事や思考を声で録音し、文字起こししてGoogleドキュメントへ追記するiPhone向け音声日記アプリ。蓄積した記録はAIで振り返ることができます。",
+    "mainTypes": [
+      "音声・写真",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
       "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlOfficial": "https://www.tamaforge.com/apps/koenotane",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%81%93%E3%81%88%E3%81%AE%E3%81%9F%E3%81%AD/id6812386940?platform=mac"
+  },
+  {
+    "id": "gonen-nikki",
+    "status": "draft",
+    "medium": "digital",
+    "name": "ごねん日記｜5年日記・1行連用日記",
+    "developer": "AKIHIRO MATSUYAMA",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "同じ日付の5年分を1画面に並べ、数行と気分絵文字・1日1枚の写真で気軽に続けられる連用日記。広告やアカウント登録なしで端末内保存し、PDF書き出しは買い切り対応です。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "PDF・HTML",
+      "有料のみ可"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "広告なし"
+    ],
+    "pricing": [
+      "完全無料",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%81%94%E3%81%AD%E3%82%93%E6%97%A5%E8%A8%98-5%E5%B9%B4%E6%97%A5%E8%A8%98-1%E8%A1%8C%E9%80%A3%E7%94%A8%E6%97%A5%E8%A8%98/id6789850580",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.furimatch.gonen&hl=ja"
+  },
+  {
+    "id": "apple-journal",
+    "status": "draft",
+    "medium": "digital",
+    "name": "ジャーナル",
+    "developer": "Apple",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "Apple公式の無料日記アプリ。写真や音声、位置情報、心の状態を組み合わせ、デバイス上の提案機能で振り返りを習慣化できます。iPhone・iPad・Macで同期対応。",
+    "mainTypes": [
+      "ライフログ",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット",
+      "地図・歩数連携",
+      "広告なし"
+    ],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB/id6447391597"
+  },
+  {
+    "id": "simple-diary-komorebi",
+    "status": "draft",
+    "medium": "digital",
+    "name": "シンプル日記 - 写真を貼れる日記帳ダイアリー",
+    "developer": "株式会社コモレビ",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "登録不要ですぐ書ける日本発の定番シンプル日記アプリ。文章の途中に写真を挿入でき、検索・ロック・多彩なフォントに対応。有料版でPDF・HTML・TXT出力が可能です。",
+    "mainTypes": [
+      "ライフログ",
+      "じっくり長文"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "PDF・HTML",
+      "有料のみ可"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "月480円 / 年3,000円 / 買い切り9,800円（iOSストア表示）",
+    "urlOfficial": "https://komorebi-studio.com/apps/simple-diary/",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E6%97%A5%E8%A8%98-%E5%86%99%E7%9C%9F%E3%82%92%E8%B2%BC%E3%82%8C%E3%82%8B%E6%97%A5%E8%A8%98%E5%B8%B3%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC/id1388195923",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.komorebi.diary&hl=ja"
+  },
+  {
+    "id": "moodpress",
+    "status": "draft",
+    "medium": "digital",
+    "name": "ストレスウォッチ - Moodpress",
+    "developer": "Yuanbo Tech LLC",
+    "origin": "不明",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "気分・活動・睡眠の記録にヒーリングサウンドや瞑想を組み合わせた日記アプリ。iOS版はApple WatchのHRVデータからストレス測定にも対応し、振り返りを支援します。",
+    "mainTypes": [
+      "感情・メンタル",
+      "ライフログ"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://yoobool.com/moodpress/",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-moodpress/id1552180803",
+    "urlAndroid": "https://play.google.com/store/apps/details/Moodpress_Mood_Diary_Tracker?id=com.selfcare.diary.mood.tracker.moodpress&hl=ja"
+  },
+  {
+    "id": "tsubuyaki-nikki-muraoka",
+    "status": "draft",
+    "medium": "digital",
+    "name": "つぶやき日記 - 簡単な日記アプリ・一言日記",
+    "developer": "Naohito Muraoka",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "非公開のSNS感覚で1日に何度でも一言や写真を投稿できるタイムライン型日記アプリ。カレンダーやタグ検索、無料パスコードロックに対応し、オフラインでも利用できます。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%81%A4%E3%81%B6%E3%82%84%E3%81%8D%E6%97%A5%E8%A8%98-%E7%B0%A1%E5%8D%98%E3%81%AA%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA-%E4%B8%80%E8%A8%80%E6%97%A5%E8%A8%98/id1575315251",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=instant.diary&hl=ja"
+  },
+  {
+    "id": "daylio",
+    "status": "draft",
+    "medium": "digital",
+    "name": "デイリオ日記：気分・習慣・毎日を簡単に記録できる日記帳",
+    "developer": "Habitics s.r.o.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "文章を書かずに気分や活動のアイコンを選ぶだけで記録できる日記・習慣アプリ。端末ローカル保存と分析グラフが特徴で、日々の感情変化や習慣化を手軽に可視化できます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "CSV・JSON",
+      "PDF・HTML",
+      "有料のみ可"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "広告なし"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "買い切り",
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "月700円 / 年2,400〜4,800円 / 買い切り6,990円（iOSストア表示）",
+    "urlOfficial": "https://daylio.net/",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%83%87%E3%82%A4%E3%83%AA%E3%82%AA%E6%97%A5%E8%A8%98-%E6%B0%97%E5%88%86-%E7%BF%92%E6%85%A3-%E6%AF%8E%E6%97%A5%E3%82%92%E7%B0%A1%E5%8D%98%E3%81%AB%E8%A8%98%E9%8C%B2%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E8%A8%98%E5%B8%B3/id1194023242",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=net.daylio&hl=ja"
+  },
+  {
+    "id": "positive-note",
+    "status": "draft",
+    "medium": "digital",
+    "name": "ポジティブノート - 小さな幸せを見つけるトレーニング日記",
+    "developer": "Masahiro Okura",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "寝る前にその日の良かったことを3つ記録するスリーグッドシングス日記。書き方のヒント、連続記録、カレンダー振り返り、写真添付、リマインダー通知やリラックス機能を備えます。",
+    "mainTypes": [
+      "継続・習慣",
+      "感情・メンタル"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "端末ローカル"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "過去振り返り"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%83%9D%E3%82%B8%E3%83%86%E3%82%A3%E3%83%96%E3%83%8E%E3%83%BC%E3%83%88-%E5%B0%8F%E3%81%95%E3%81%AA%E5%B9%B8%E3%81%9B%E3%82%92%E8%A6%8B%E3%81%A4%E3%81%91%E3%82%8B%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E6%97%A5%E8%A8%98/id6739060716"
+  },
+  {
+    "id": "my-diary-habitics",
+    "status": "draft",
+    "medium": "digital",
+    "name": "マイダイアリー：鍵付き日記帳・写真と気分の記録",
+    "developer": "Habitics s.r.o.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "絵文字の気分記録と写真添付を備えた海外発の鍵付き日記アプリ。日記データを開発元サーバーへ送信しない端末中心の設計で、生体ロックやPDF・Markdown・CSV出力に対応。",
+    "mainTypes": [
+      "感情・メンタル",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
     ],
     "exportFormats": [
       "テキスト・Markdown",
@@ -312,9 +1900,140 @@
       "PDF・HTML"
     ],
     "features": [
+      "パスコード・生体ロック",
+      "過去振り返り"
+    ],
+    "pricing": [
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC-%E9%8D%B5%E4%BB%98%E3%81%8D%E6%97%A5%E8%A8%98%E5%B8%B3-%E5%86%99%E7%9C%9F%E3%81%A8%E6%B0%97%E5%88%86%E3%81%AE%E8%A8%98%E9%8C%B2/id6587567066",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=mydiary.diary.journal.lock.mood.tracker.free.secret&hl=ja"
+  },
+  {
+    "id": "mymory",
+    "status": "draft",
+    "medium": "digital",
+    "name": "マイモリ - 心をケアする日記",
+    "developer": "Nuttycode Inc.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "チャット感覚で入力した内容をAI（木）が日記にまとめ、温かい返信や週間レポートを返すセルフケア日記。匿名で言葉を交わす「心の鳥」や生体認証ロックも備えます。",
+    "mainTypes": [
+      "AI分析・連携",
+      "感情・メンタル"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "AI対話・チャット",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "AI要約・分析",
+      "共有・交換日記",
+      "ウィジェット",
+      "過去振り返り"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%A2%E3%83%AA-%E5%BF%83%E3%82%92%E3%82%B1%E3%82%A2%E3%81%99%E3%82%8B%E6%97%A5%E8%A8%98/id6503250569",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=de.nuttyco.mymory&hl=ja"
+  },
+  {
+    "id": "my-wonderful-days",
+    "status": "draft",
+    "medium": "digital",
+    "name": "マイワンダフルデイズ : My Wonderful Days",
+    "developer": "haha Interactive",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "MacとiOSで使える紙の日記帳風アプリ。気分アイコンと写真・動画・一言を記録でき、月や年の振り返りを雑誌風やPDFにまとめられ、iCloud同期にも対応します。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "買い切り",
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%83%87%E3%82%A4%E3%82%BA-my-wonderful-days/id434356065"
+  },
+  {
+    "id": "my-diary-betterapp",
+    "status": "draft",
+    "medium": "digital",
+    "name": "マイ日記（My Diary）",
+    "developer": "BetterApp Tech Co., Limited",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "写真・動画・音声や気分スタンプを添えて記録できる鍵付き日記アプリ。テーマやフォント装飾、タグ検索、TXT・PDF出力に対応し、Googleドライブ経由でバックアップできます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "音声入力・文字起こし",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "Googleドライブ・シート",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "PDF・HTML",
+      "紙印刷・製本"
+    ],
+    "features": [
       "オフライン対応",
       "パスコード・生体ロック",
-      "E2E暗号化",
       "過去振り返り"
     ],
     "pricing": [
@@ -322,70 +2041,118 @@
       "サブスク",
       "買い切り"
     ],
-    "accountRequired": "任意",
-    "lastVerified": "2026-12-15",
-    "urlOfficial": "https://home.journalit.app/"
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://www.betterapptech.com/products/my-diary/",
+    "urlIos": "https://apps.apple.com/jp/app/my-diary-journal-with-lock/id1579321589",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=mydiary.journal.diary.diarywithlock.diaryjournal.secretdiary&hl=ja"
   },
   {
-    "id": "shizukana-internet",
-    "status": "published",
+    "id": "hitokoto-nikki-14chars",
+    "status": "draft",
     "medium": "digital",
-    "name": "しずかなインターネット",
-    "developer": "catnose",
+    "name": "一言日記",
+    "developer": "yuki hayashi",
     "origin": "日本発",
     "isIndie": true,
     "isSelfDev": false,
     "isFeatured": false,
-    "summary": "静かな空間で自分の思考や日記を落ち着いて書き溜められる日本発のWeb日記サービス。SNSのような反応競争がなく、Markdown対応・広告なしでじっくり文章を残せます。",
+    "summary": "1日14文字までの短い言葉で記録する個人開発のiOS向けシンプル日記アプリ。オフライン完結・端末ローカル保存で、祝日表示やウィジェットも備えています。",
     "mainTypes": [
-      "じっくり長文",
+      "一言・つぶやき",
       "継続・習慣"
     ],
     "inputStyles": [
-      "テキスト",
-      "写真・動画"
+      "テキスト"
     ],
     "platforms": [
-      "Web",
-      "PWA"
+      "iOS"
     ],
     "storage": [
-      "独自クラウド"
+      "端末ローカル"
     ],
     "exportFormats": [
-      "テキスト・Markdown"
+      "不明"
     ],
     "features": [
-      "広告なし"
+      "オフライン対応",
+      "ウィジェット"
     ],
     "pricing": [
-      "完全無料",
-      "サブスク"
+      "完全無料"
     ],
-    "accountRequired": "必須",
-    "lastVerified": "2026-12-14",
-    "urlOfficial": "https://sizu.me/",
-    "urlWeb": "https://sizu.me/"
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlIos": "https://apps.apple.com/jp/app/%E4%B8%80%E8%A8%80%E6%97%A5%E8%A8%98/id6763487075"
   },
   {
-    "id": "apple-journal",
-    "status": "published",
+    "id": "hikidashi-nikki",
+    "status": "draft",
     "medium": "digital",
-    "name": "Apple ジャーナル",
-    "developer": "Apple Inc.",
-    "origin": "海外製",
+    "name": "引き出し日記",
+    "developer": "ToastPlanet Inc.",
+    "origin": "日本発",
     "isIndie": false,
     "isSelfDev": false,
     "isFeatured": false,
-    "summary": "iPhoneの写真・場所・ワークアウト・聴いた音楽などをもとに書くきっかけを提案してくれるApple純正日記アプリ。端末保護とiCloud暗号化で安心して使えます。",
+    "summary": "時系列のタイムラインにSNS感覚でつぶやきや写真・音声を残せる日本発の定番日記アプリ。自由なタグ分類や生体ロック、TXT出力を備え、オフライン利用にも対応します。",
     "mainTypes": [
-      "ライフログ",
-      "音声・写真",
-      "じっくり長文"
+      "一言・つぶやき",
+      "ライフログ"
     ],
     "inputStyles": [
       "テキスト",
-      "音声入力・文字起こし",
+      "写真・動画",
+      "音声入力・文字起こし"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "紙印刷・製本"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlOfficial": "https://www.toastplanet.com/drawerjournal",
+    "urlIos": "https://apps.apple.com/jp/app/%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%97%E6%97%A5%E8%A8%98-%E3%81%A4%E3%81%B6%E3%82%84%E3%81%8D%E3%82%92%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E3%81%AB%E3%82%BF%E3%82%B0%E3%81%A7%E5%88%86%E9%A1%9E-%E6%97%A5%E8%A8%98%E3%82%92%E3%83%A1%E3%83%A2/id1553585038",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.yoshidayo.drawer_diary&hl=ja"
+  },
+  {
+    "id": "kansha-nikki-ryota-suzuki",
+    "status": "draft",
+    "medium": "digital",
+    "name": "感謝日記-ありがとう・いいことメモ・ポジティブ記録",
+    "developer": "RYOTA SUZUKI",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "日々の小さな感謝を一言で記録するポジティブ日記。タグ分類とグラフ集計、過去記録のランダム再発見、検索や写真添付に対応し、端末とiCloud保存でオフライン動作します。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "感情・メンタル"
+    ],
+    "inputStyles": [
+      "テキスト",
       "写真・動画"
     ],
     "platforms": [
@@ -396,21 +2163,325 @@
       "iCloud"
     ],
     "exportFormats": [
-      "PDF・HTML"
+      "PDF・HTML",
+      "有料のみ可"
+    ],
+    "features": [
+      "オフライン対応",
+      "過去振り返り"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E6%84%9F%E8%AC%9D%E6%97%A5%E8%A8%98-%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86-%E3%81%84%E3%81%84%E3%81%93%E3%81%A8%E3%83%A1%E3%83%A2-%E3%83%9D%E3%82%B8%E3%83%86%E3%82%A3%E3%83%96%E8%A8%98%E9%8C%B2/id6761506070"
+  },
+  {
+    "id": "kazoku-diary",
+    "status": "draft",
+    "medium": "digital",
+    "name": "交換日記 - 家族ダイアリー",
+    "developer": "hidemitsu sekiyama",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "家族や夫婦、友人と写真・気分アイコン付きの日記やコメントを送り合える日本発の個人開発交換日記アプリ。有料プランではAIのにゃボットから返信をもらい一人でも楽しめます。",
+    "mainTypes": [
+      "継続・習慣",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "共有・交換日記",
+      "AI要約・分析"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E4%BA%A4%E6%8F%9B%E6%97%A5%E8%A8%98-%E5%AE%B6%E6%97%8F%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC-%E5%AE%B6%E6%97%8F%E3%82%84%E5%A4%AB%E5%A9%A6%E3%81%AE%E5%85%B1%E6%9C%89%E3%83%8E%E3%83%BC%E3%83%88/id1528947553",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.sekky.kibunya&hl=ja"
+  },
+  {
+    "id": "jibun-home-nikki",
+    "status": "draft",
+    "medium": "digital",
+    "name": "自分ほめ日記",
+    "developer": "ayumu matsukubo",
+    "origin": "日本発",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "自分を褒めること3つと感謝3つを毎日書く日記アプリ。各項目60文字制限や猶予期間つきストリーク、通知機能を備え、広告・解析なし、iCloud保存とFace IDロックに対応します。",
+    "mainTypes": [
+      "継続・習慣",
+      "感情・メンタル"
+    ],
+    "inputStyles": [
+      "テキスト"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "iCloud"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "広告なし"
+    ],
+    "pricing": [
+      "買い切り"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E8%87%AA%E5%88%86%E3%81%BB%E3%82%81%E6%97%A5%E8%A8%98/id6786305663"
+  },
+  {
+    "id": "shunkan-nikki",
+    "status": "draft",
+    "medium": "digital",
+    "name": "瞬間日記",
+    "developer": "ウタゴエ株式会社",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "時刻付きで短文メモや写真・動画・音声をすばやく残せる国産定番日記。140字目安で気負わず記録でき、日記IDによる交換日記や過去振り返り機能も備えます。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "音声入力・文字起こし"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac"
+    ],
+    "storage": [
+      "端末ローカル",
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown"
+    ],
+    "features": [
+      "過去振り返り",
+      "共有・交換日記"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "買い切り",
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "バックアップ月額240円（Android 190円）〜 ※2024年記事情報のため要最新確認",
+    "urlOfficial": "https://www.utagoe.com/jp/momentdiary.html",
+    "urlIos": "https://apps.apple.com/jp/app/%E7%9E%AC%E9%96%93%E6%97%A5%E8%A8%98-moment-diary/id352263913",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.utagoe.momentdiary&hl=ja"
+  },
+  {
+    "id": "kokoro-no-note",
+    "status": "draft",
+    "medium": "digital",
+    "name": "心のノート",
+    "developer": "曹洞宗",
+    "origin": "日本発",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "曹洞宗が提供する完全無料の感情記録型日記アプリ。10色の気持ちを選んで質問に答えるだけで心を整理でき、選んだ気持ちに寄り添う法話の音声・文章も楽しめます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "不可"
     ],
     "features": [
       "オフライン対応",
       "パスコード・生体ロック",
-      "E2E暗号化",
-      "地図・歩数連携",
+      "過去振り返り",
       "広告なし"
     ],
     "pricing": [
       "完全無料"
     ],
     "accountRequired": "不要",
-    "lastVerified": "2026-12-10",
-    "urlOfficial": "https://www.apple.com/jp/ios/",
-    "urlIos": "https://apps.apple.com/jp/app/journal/id6447391597"
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlOfficial": "https://soto-hse.jp/kokorono-note/",
+    "urlIos": "https://apps.apple.com/jp/app/%E5%BF%83%E3%81%AE%E3%83%8E%E3%83%BC%E3%83%88-%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E5%BF%83%E3%82%92%E6%95%B4%E7%90%86%E3%81%99%E3%82%8B%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA/id1080831417",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=jp.or.sotozen_net.kokorono_note&hl=ja"
+  },
+  {
+    "id": "nikkikun-lifelog",
+    "status": "draft",
+    "medium": "digital",
+    "name": "日記くん",
+    "developer": "YUSUKE KAWATA",
+    "origin": "不明",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "一行メモや音声・写真などの走り書きをAIが出来事や感情などに自動整理するライフログ。週次・月次レポートや性格分析を備え、iOS・Android・Webで同期できます。",
+    "mainTypes": [
+      "ライフログ",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "不明"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-30",
+    "priceDetail": "無料のみ",
+    "urlIos": "https://apps.apple.com/jp/app/%E6%97%A5%E8%A8%98%E3%81%8F%E3%82%93/id6792252021",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.hakushinpcclub.mr_diary",
+    "urlWeb": "https://diary.mr-lifelog.app/"
+  },
+  {
+    "id": "ten-year-diary-tenyear",
+    "status": "draft",
+    "medium": "digital",
+    "name": "日記帳 - 10年日記",
+    "developer": "Tenyear Technology Ltd.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "同じ月日の記録を最大10年分1ページに並べ、2年目以降は過去の自分と一目で比較できる連用日記。写真・動画・音声・気分・天気の記録やパスコードロックにも対応します。",
+    "mainTypes": [
+      "ライフログ",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/%E6%97%A5%E8%A8%98%E5%B8%B3-10%E5%B9%B4%E6%97%A5%E8%A8%98-%E5%86%99%E7%9C%9F%E6%97%A5%E8%A8%98%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84%E6%89%8B%E5%B8%B3/id695090127",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.yearsdiary.tenyear&hl=ja"
+  },
+  {
+    "id": "dailybean",
+    "status": "draft",
+    "medium": "digital",
+    "name": "毎日まめ（DailyBean）",
+    "developer": "BlueSignum Corp.",
+    "origin": "海外製",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "5種類の気分まめと活動アイコンのタップで手軽に毎日を残す記録アプリ。一行メモや写真添付、月別カレンダー、気分と活動の統計分析、ウィジェットやロック機能を備えます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "不明"
+    ],
+    "exportFormats": [
+      "不明"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "不明",
+    "lastVerified": "2026-12-30",
+    "urlIos": "https://apps.apple.com/jp/app/dailybean-simplest-journal/id1553223828",
+    "urlAndroid": "https://play.google.com/store/apps/details?id=com.bluesignum.bluediary&hl=ja"
   }
 ]

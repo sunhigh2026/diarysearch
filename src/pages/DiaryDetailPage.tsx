@@ -4,6 +4,7 @@ import {
   Check,
   ExternalLink,
   Globe,
+  Monitor,
   Plus,
   Smartphone,
   Sparkles,
@@ -60,6 +61,7 @@ export function DiaryDetailPage() {
     { label: 'データ出力・DL', values: app.exportFormats, pillTone: 'bg-[#E8F3EE] text-[#2F6F5E]' },
     { label: 'こだわり機能', values: app.features, pillTone: 'bg-[#E8F3EE] text-[#2F6F5E]' },
     { label: '料金体系', values: app.pricing, pillTone: 'bg-[#F9ECEA] text-[#92433B]' },
+    ...(app.priceDetail ? [{ label: '料金詳細', values: app.priceDetail }] : []),
     { label: 'アカウント要否', values: app.accountRequired },
     { label: '開発者', values: app.developer },
     { label: '情報確認・更新日', values: app.lastVerified },
@@ -67,13 +69,9 @@ export function DiaryDetailPage() {
 
   const externalLinks = [
     app.urlOfficial && { label: '公式サイト', url: app.urlOfficial, icon: Globe },
-    app.urlWeb && app.urlWeb !== app.urlOfficial && {
-      label: 'Webアプリを開く',
-      url: app.urlWeb,
-      icon: Globe,
-    },
     app.urlIos && { label: 'App Store', url: app.urlIos, icon: Smartphone },
     app.urlAndroid && { label: 'Google Play', url: app.urlAndroid, icon: Smartphone },
+    app.urlWeb && { label: 'Webアプリ', url: app.urlWeb, icon: Monitor },
   ].filter(Boolean) as Array<{ label: string; url: string; icon: typeof Globe }>;
 
   return (
@@ -107,6 +105,11 @@ export function DiaryDetailPage() {
 
             <div className="md:col-span-7">
               <div className="flex flex-wrap items-center gap-1.5">
+                {app.status === 'draft' && (
+                  <span className="rounded-full border border-dashed border-[#D4C8B4] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium text-[#8A8075]">
+                    下書きプレビュー
+                  </span>
+                )}
                 {app.isSelfDev && (
                   <span className="rounded-full border border-[#D4C8B4] bg-[#F3EDE3] px-2.5 py-0.5 text-xs font-bold text-[#5C544B]">
                     運営者開発

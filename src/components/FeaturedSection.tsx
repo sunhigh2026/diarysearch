@@ -47,7 +47,7 @@ export function FeaturedSection({ apps }: FeaturedSectionProps) {
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#FCEEE8] px-2 py-0.5 text-[11px] font-bold text-[#AE4924]">
                   <Star className="h-3 w-3" aria-hidden="true" />
-                  {app.reviewMarkdown ? '実機レビューあり' : '注目'}
+                  {app.reviewMarkdown ? '実機レビューあり' : app.isFeatured ? '注目' : 'ピックアップ'}
                 </span>
                 {app.isSelfDev && (
                   <span className="inline-flex items-center rounded-full border border-[#D4C8B4] bg-[#F3EDE3] px-2 py-0.5 text-[11px] font-bold text-[#5C544B]">

@@ -16,19 +16,21 @@
 
 ```bash
 npm install
-npm run build:data     # data/diary/*.csv -> src/data/diary/*.json + public/sitemap.xml 自動生成
-npm run build:sitemap  # public/sitemap.xml のみ再生成したい場合
-npm run build          # build:data + tsc --noEmit + vite build
-npm run dev            # 開発サーバー起動
-npm run preview        # ビルド成果物のプレビュー
+npm run build:data                    # publishedのみ -> src/data/diary/*.json + public/sitemap.xml
+INCLUDE_DRAFT=true npm run build:data # draftも含めてプレビュー変換
+npm run build:sitemap                 # public/sitemap.xml のみ再生成したい場合
+npm run build                         # build:data + tsc --noEmit + vite build
+INCLUDE_DRAFT=true npm run build      # draft含むプレビュービルド
+npm run dev                           # 開発サーバー起動
+npm run preview                       # ビルド成果物のプレビュー
 ```
 
 ## Googleスプレッドシートからのデータ更新手順（ジャンル別）
 
-1. スプレッドシートのCSVを `data/diary/master.csv`（23列・日本語ヘッダー厳守、`開発元地域` 含む）へ上書きします。
+1. スプレッドシートのCSVを `data/diary/master.csv`（24列・日本語ヘッダー厳守、`開発元地域`・`料金詳細` 含む）へ上書きします。
 2. 任意のレビュー記事リンクを `data/diary/reviews.csv`（6列：`アプリID,記事タイトル,媒体名,URL,ひとこと,有料記事`）へ上書きします（空ファイルまたはヘッダーのみでもエラーになりません）。
 3. 運営者の実機レビュー本文・良かった点/注意点・将来の許可付きスクショ（`src`, `caption`, `credit`）は `data/diary/editorial-reviews.json` にアプリIDをキーとして追加します。
-4. `npm run build` を実行するとバリデーション・日付正規化（`MM/DD/YYYY` -> `YYYY-MM-DD`）・JSON変換・`public/sitemap.xml` 更新まで一括実行されます。
+4. `npm run build` を実行するとバリデーション・重複ID統合・タグ混在補正・日付正規化（`MM/DD/YYYY` -> `YYYY-MM-DD`）・JSON変換・`public/sitemap.xml` 更新まで一括実行されます。`draft` 行もローカル確認したい場合は `INCLUDE_DRAFT=true npm run build:data`（または `INCLUDE_DRAFT=true npm run build`）を使用します。
 
 ## 公開前の差し替え箇所
 

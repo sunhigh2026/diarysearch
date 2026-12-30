@@ -26,6 +26,11 @@ export function AppCard({ app }: AppCardProps) {
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         {/* Status / neutrality badges — Logpia uses the exact same card layout */}
         <div className="flex flex-wrap items-center gap-1.5">
+          {app.status === 'draft' && (
+            <span className="inline-flex items-center rounded-full border border-dashed border-[#D4C8B4] bg-[#FAF7F2] px-2 py-0.5 text-[11px] font-medium text-[#8A8075]">
+              下書き
+            </span>
+          )}
           {app.isSelfDev && (
             <span className="inline-flex items-center rounded-full border border-[#D4C8B4] bg-[#F3EDE3] px-2 py-0.5 text-[11px] font-bold text-[#5C544B]">
               運営者開発
@@ -91,25 +96,39 @@ export function AppCard({ app }: AppCardProps) {
               {tag}
             </span>
           ))}
-          {app.inputStyles.slice(0, 2).map((style) => (
-            <span
-              key={style}
-              className="rounded-full bg-[#EDF3FA] px-2.5 py-0.5 text-[11px] font-medium text-[#36567D]"
-            >
-              {style}
-            </span>
-          ))}
-          {app.pricing.slice(0, 1).map((price) => (
-            <span
-              key={price}
-              className="rounded-full bg-[#F9ECEA] px-2.5 py-0.5 text-[11px] font-medium text-[#92433B]"
-            >
-              {price}
-            </span>
-          ))}
+          {app.inputStyles
+            .filter((style) => style !== '不明')
+            .slice(0, 2)
+            .map((style) => (
+              <span
+                key={style}
+                className="rounded-full bg-[#EDF3FA] px-2.5 py-0.5 text-[11px] font-medium text-[#36567D]"
+              >
+                {style}
+              </span>
+            ))}
+          {app.pricing
+            .filter((price) => price !== '不明')
+            .slice(0, 1)
+            .map((price) => (
+              <span
+                key={price}
+                className="rounded-full bg-[#F9ECEA] px-2.5 py-0.5 text-[11px] font-medium text-[#92433B]"
+              >
+                {price}
+              </span>
+            ))}
         </div>
 
         <div className="mt-auto pt-4">
+          {app.priceDetail && (
+            <p
+              className="mb-2 truncate rounded-lg bg-[#FAF7F2] px-2.5 py-1 text-[11px] text-[#6B6258]"
+              title={app.priceDetail}
+            >
+              {app.priceDetail}
+            </p>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAE0] pt-3 text-xs text-[#8A8075]">
             <span className="truncate">{app.platforms.slice(0, 4).join(' / ')}</span>
             {externalReviewCount > 0 && (

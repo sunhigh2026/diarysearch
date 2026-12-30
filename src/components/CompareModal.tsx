@@ -30,6 +30,7 @@ const SPEC_ROWS: SpecRow[] = [
   { label: 'データ出力・DL', render: (app) => app.exportFormats.join('、') || '—' },
   { label: 'こだわり機能', render: (app) => app.features.join('、') || '—' },
   { label: '料金体系', render: (app) => app.pricing.join('、') || '—' },
+  { label: '料金詳細', render: (app) => app.priceDetail || '—' },
   { label: 'アカウント要否', render: (app) => app.accountRequired },
   { label: '更新日', render: (app) => app.lastVerified },
 ];

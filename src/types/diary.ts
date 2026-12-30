@@ -34,6 +34,7 @@ export interface DiaryApp {
   exportFormats: string[];
   features: string[];
   pricing: string[];
+  priceDetail?: string;
   accountRequired: string;
   urlOfficial?: string;
   urlIos?: string;

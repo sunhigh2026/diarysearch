@@ -8,7 +8,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title={`このサイトについて・掲載基準｜${SITE_CONFIG.siteName}`}
-        description={`${SITE_CONFIG.siteName}の目的、デジタル日記に特化した掲載基準、運営者情報（Hidapia Studio）、運営者開発アプリ表記、リンクや引用の考え方を案内しています。`}
+        description={`${SITE_CONFIG.siteName}の目的、日本語UI対応のみの掲載基準、デジタル日記ジャンルでの除外方針、運営者情報（Hidapia Studio）、運営者開発表記、リンク・引用の考え方です。`}
         path="/about"
       />
 
@@ -22,10 +22,10 @@ export function AboutPage() {
           <section>
             <h2 className="font-display text-xl font-bold text-[#24201B]">サイトの目的</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#453E36] sm:text-base">
-              {SITE_CONFIG.siteName}は、数あるデジタル日記アプリ・Web日記サービスを「入力スタイル」「データ保存先」「データ出力（エクスポート）の可否」「料金体系」「アカウント登録の要否」などの実用的な軸で横断検索・比較できるポータルサイトです。
+              {SITE_CONFIG.siteName}（{SITE_CONFIG.subBrand}）は、ジャンルごとに厳選されたアプリ・Webサービスを「開発元地域」「入力スタイル」「データ保存先」「データ出力（エクスポート）の可否」「料金体系」「アカウント要否」などの実用的な軸で横断検索・比較できるシリーズ型ポータルサイトです。
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#453E36] sm:text-base">
-              「探せる網羅図鑑」と「実際に使ってみた体験レビュー・みんなの参考記事リンク」を組み合わせ、自分に合う続けやすい日記サービスと出会える場所を目指しています。
+              第1弾として「デジタル日記アプリ図鑑（<Link to="/diary" className="font-medium text-[#AE4924] underline underline-offset-2">/diary</Link>）」を公開しており、今後は「学習・暗記アプリ図鑑（/study）」や「紙日記（形式=paper）」への拡張も予定しています。
             </p>
           </section>
 
@@ -35,19 +35,19 @@ export function AboutPage() {
             </h2>
             <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#453E36]">
               <div className="rounded-2xl border border-[#D3E5DC] bg-[#F2F8F5] p-4">
-                <p className="font-bold text-[#2F6F5E]">掲載対象（v1.0）</p>
+                <p className="font-bold text-[#2F6F5E]">全ジャンル共通の掲載対象</p>
                 <p className="mt-1">
-                  日付単位の記録・振り返りを主目的としたデジタル日記アプリ、ジャーナリングアプリ、Web日記サービス（iOS / Android / Web / PWA / Mac / Windows）。
+                  <strong>日本語UIに対応しているアプリ・Webサービスのみ</strong>を掲載します。海外製サービスであっても日本語UIで利用できれば対象とし、英語UIのみのサービスは対象外としています。
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ECD6D0] bg-[#FDF5F3] p-4">
-                <p className="font-bold text-[#9A4236]">除外対象</p>
+                <p className="font-bold text-[#9A4236]">/diary（デジタル日記アプリ図鑑）での除外対象</p>
                 <p className="mt-1">
-                  汎用ノート・ドキュメント管理ツール（Notion / Obsidian 等）や、手書き用PDF手帳テンプレートはv1.0では対象外としています。日記専用サービス同士の比較を分かりやすくするためです。
+                  汎用ノート・ドキュメント管理ツール（Notion / Obsidian 等）や、手書き用PDF手帳テンプレートはv1.0では対象外としています。日付単位で記録と振り返りに特化した日記専用サービス同士の比較を分かりやすくするためです。
                 </p>
               </div>
               <p className="text-xs text-[#6B6258]">
-                ※ 将来的には、紙の連用日記・手帳を対象とした「紙日記（paper）」カテゴリーの拡張も予定しています。
+                ※ 将来的には、紙の連用日記・手帳を対象とした「紙日記（形式=paper）」カテゴリーの拡張も予定しています。
               </p>
             </div>
           </section>

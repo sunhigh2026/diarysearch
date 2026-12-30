@@ -19,7 +19,7 @@ export function AppCard({ app }: AppCardProps) {
       className="editorial-card flex h-full flex-col overflow-hidden rounded-2xl"
       data-app-id={app.id}
     >
-      <Link to={`/app/${app.id}`} className="block focus:outline-none">
+      <Link to={`/diary/${app.id}`} className="block focus:outline-none">
         <MiniUiMockup app={app} />
       </Link>
 
@@ -35,6 +35,17 @@ export function AppCard({ app }: AppCardProps) {
             <span className="inline-flex items-center gap-1 rounded-full bg-[#FCEEE8] px-2 py-0.5 text-[11px] font-bold text-[#AE4924]">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               実機レビュー
+            </span>
+          )}
+          {app.origin !== '不明' && (
+            <span
+              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                app.origin === '日本発'
+                  ? 'bg-[#FDF3DF] text-[#8A5D17]'
+                  : 'bg-[#EEF2FA] text-[#3F5C8E]'
+              }`}
+            >
+              {app.origin}
             </span>
           )}
           {app.isIndie && (
@@ -53,7 +64,7 @@ export function AppCard({ app }: AppCardProps) {
           <div>
             <h3 className="text-lg font-bold leading-snug text-[#24201B]">
               <Link
-                to={`/app/${app.id}`}
+                to={`/diary/${app.id}`}
                 className="transition-colors hover:text-[#AE4924]"
               >
                 {app.name}
@@ -134,7 +145,7 @@ export function AppCard({ app }: AppCardProps) {
               )}
             </button>
             <Link
-              to={`/app/${app.id}`}
+              to={`/diary/${app.id}`}
               className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#24201B] px-3.5 py-2 text-xs font-bold text-[#FAF7F2] transition-colors hover:bg-[#C85A32]"
             >
               詳細

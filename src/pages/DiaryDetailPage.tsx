@@ -3,9 +3,9 @@ import {
   ArrowLeft,
   Check,
   ExternalLink,
+  Globe,
   Plus,
   Smartphone,
-  Globe,
   Sparkles,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -20,7 +20,7 @@ import { useCompare } from '../context/CompareContext';
 import { getDiaryById, getRelatedDiaries, getReviewsByAppId } from '../data/catalog';
 import { NotFoundPage } from './NotFoundPage';
 
-export function AppDetailPage() {
+export function DiaryDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { isSelected, toggleCompare } = useCompare();
 
@@ -41,7 +41,7 @@ export function AppDetailPage() {
         '@type': 'Organization',
         name: app.developer,
       },
-      url: app.urlOfficial || `${SITE_CONFIG.siteUrl}/app/${app.id}`,
+      url: app.urlOfficial || `${SITE_CONFIG.siteUrl}/diary/${app.id}`,
     };
   }, [app]);
 
@@ -52,6 +52,7 @@ export function AppDetailPage() {
   const selected = isSelected(app.id);
 
   const specRows: Array<{ label: string; values: string[] | string; pillTone?: string }> = [
+    { label: '開発元地域', values: app.origin },
     { label: '特徴・タグ', values: app.mainTypes, pillTone: 'bg-[#FDF3DF] text-[#8A5D17]' },
     { label: '入力スタイル', values: app.inputStyles, pillTone: 'bg-[#EDF3FA] text-[#36567D]' },
     { label: '対応OS', values: app.platforms, pillTone: 'bg-[#F3EDE3] text-[#453E36]' },
@@ -78,23 +79,26 @@ export function AppDetailPage() {
   return (
     <>
       <SeoHead
-        title={`${app.name}｜スペック・レビュー・比較｜${SITE_CONFIG.shortName}`}
-        description={`${app.name}（${app.developer}）の特徴、入力スタイル、対応OS、データ出力・保存先、料金体系、実機レビューと参考記事リンクをまとめた詳細ページです。`}
-        path={`/app/${app.id}`}
+        title={`${app.name}｜スペック・レビュー・比較｜デジタル日記アプリ図鑑`}
+        description={`${app.name}（${app.developer}・${app.origin}）の特徴、入力スタイル、対応OS、データ出力・保存先、料金体系、実機レビューと参考記事リンクをまとめた詳細ページです。`}
+        path={`/diary/${app.id}`}
         jsonLd={jsonLd}
       />
 
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <nav aria-label="パンくずリスト" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[#8A8075]">
-          <Link to="/" className="inline-flex items-center gap-1 hover:text-[#AE4924]">
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            図鑑トップ
+          <Link to="/" className="hover:text-[#AE4924]">
+            総合トップ
+          </Link>
+          <span>/</span>
+          <Link to="/diary" className="inline-flex items-center gap-1 hover:text-[#AE4924]">
+            <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+            デジタル日記アプリ図鑑
           </Link>
           <span>/</span>
           <span className="font-medium text-[#24201B]">{app.name}</span>
         </nav>
 
-        {/* Top Summary Card */}
         <article className="overflow-hidden rounded-3xl border border-[#E6DFD3] bg-white p-5 shadow-xs sm:p-8">
           <div className="grid gap-6 md:grid-cols-12 md:items-center">
             <div className="md:col-span-5">
@@ -112,6 +116,17 @@ export function AppDetailPage() {
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#FCEEE8] px-2.5 py-0.5 text-xs font-bold text-[#AE4924]">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     運営者レビューあり
+                  </span>
+                )}
+                {app.origin !== '不明' && (
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      app.origin === '日本発'
+                        ? 'bg-[#FDF3DF] text-[#8A5D17]'
+                        : 'bg-[#EEF2FA] text-[#3F5C8E]'
+                    }`}
+                  >
+                    {app.origin}
                   </span>
                 )}
                 {app.isIndie && (
@@ -229,19 +244,16 @@ export function AppDetailPage() {
           </dl>
         </section>
 
-        {/* Conditional Operator Hands-on Review */}
         <div className="mt-8">
           <OperatorReviewSection app={app} />
         </div>
 
-        {/* Community Review Article Links */}
         <div className="mt-8">
           <CommunityReviewsSection appName={app.name} reviews={reviews} />
         </div>
 
-        <AdSlot slotId="detail-bottom" className="mt-8" />
+        <AdSlot slotId="diary-detail-bottom" className="mt-8" />
 
-        {/* Related Apps */}
         {relatedApps.length > 0 && (
           <section aria-labelledby="related-heading" className="mt-12">
             <h2 id="related-heading" className="font-display mb-5 text-2xl font-bold text-[#24201B]">

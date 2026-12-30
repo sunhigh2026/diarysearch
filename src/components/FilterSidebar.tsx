@@ -5,12 +5,13 @@ import {
   FEATURES,
   INPUT_STYLES,
   MAIN_TYPES,
+  ORIGIN_FILTER_OPTIONS,
   PLATFORMS,
   PRICING_OPTIONS,
   STORAGE_OPTIONS,
 } from '../config/taxonomy';
 import type { ArrayFilterKey } from '../hooks/useCatalogFilters';
-import type { CatalogFilterState } from '../types/diary';
+import type { CatalogFilterState, OriginFilter } from '../types/diary';
 
 interface FilterGroupConfig {
   key: ArrayFilterKey;
@@ -39,6 +40,7 @@ const FILTER_GROUPS: FilterGroupConfig[] = [
 interface FilterContentProps {
   filters: CatalogFilterState;
   activeCount: number;
+  onSetOrigin: (origin: OriginFilter) => void;
   onToggleArray: (key: ArrayFilterKey, value: string) => void;
   onToggleBool: (key: 'noAccountOnly' | 'indieOnly') => void;
   onReset: () => void;
@@ -47,6 +49,7 @@ interface FilterContentProps {
 function FilterGroups({
   filters,
   activeCount,
+  onSetOrigin,
   onToggleArray,
   onToggleBool,
   onReset,
@@ -85,6 +88,36 @@ function FilterGroups({
             クリア
           </button>
         )}
+      </div>
+
+      {/* Origin filter (すべて / 日本発のみ / 海外製のみ) */}
+      <div>
+        <p className="mb-2 text-xs font-bold text-[#5C544B]">開発元地域</p>
+        <div
+          className="grid grid-cols-3 gap-1 rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] p-1"
+          role="group"
+          aria-label="開発元地域"
+        >
+          {ORIGIN_FILTER_OPTIONS.map((opt) => {
+            const active = filters.origin === opt.value;
+            return (
+              <button
+                key={opt.value || 'all'}
+                type="button"
+                id={`filter-origin-${opt.value || 'all'}`}
+                aria-pressed={active}
+                onClick={() => onSetOrigin(opt.value)}
+                className={`rounded-lg px-1.5 py-1.5 text-[11px] font-bold transition-colors ${
+                  active
+                    ? 'bg-[#24201B] text-white shadow-xs'
+                    : 'text-[#5C544B] hover:bg-white hover:text-[#24201B]'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Quick boolean switches */}
@@ -189,7 +222,6 @@ export function FilterSidebar({
 }: FilterSidebarProps) {
   return (
     <>
-      {/* Desktop sticky sidebar */}
       <aside
         aria-label="絞り込みフィルター"
         className="hidden lg:block lg:w-72 lg:shrink-0"
@@ -199,7 +231,6 @@ export function FilterSidebar({
         </div>
       </aside>
 
-      {/* Mobile slide-over drawer */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 flex lg:hidden"

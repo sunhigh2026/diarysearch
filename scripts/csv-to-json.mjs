@@ -1,16 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { generateSitemap } from './generate-sitemap.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const MASTER_CSV_PATH = process.env.MASTER_CSV || path.join(ROOT_DIR, 'data', 'master.csv');
-const REVIEWS_CSV_PATH = process.env.REVIEWS_CSV || path.join(ROOT_DIR, 'data', 'reviews.csv');
+const MASTER_CSV_PATH =
+  process.env.MASTER_CSV || path.join(ROOT_DIR, 'data', 'diary', 'master.csv');
+const REVIEWS_CSV_PATH =
+  process.env.REVIEWS_CSV || path.join(ROOT_DIR, 'data', 'diary', 'reviews.csv');
 const EDITORIAL_JSON_PATH =
-  process.env.EDITORIAL_JSON || path.join(ROOT_DIR, 'data', 'editorial-reviews.json');
-const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data');
+  process.env.EDITORIAL_JSON || path.join(ROOT_DIR, 'data', 'diary', 'editorial-reviews.json');
+const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data', 'diary');
 
 const REQUIRED_MASTER_HEADERS = [
   'ID',
@@ -18,6 +21,7 @@ const REQUIRED_MASTER_HEADERS = [
   '形式',
   'アプリ名',
   '開発者',
+  '開発元地域',
   '個人開発',
   '運営者開発',
   '注目',
@@ -48,6 +52,7 @@ const REQUIRED_REVIEW_HEADERS = [
 
 const VALID_STATUSES = new Set(['published', 'draft', 'archived']);
 const VALID_MEDIUMS = new Set(['digital', 'paper']);
+const VALID_ORIGINS = new Set(['日本発', '海外製', '不明']);
 const VALID_ACCOUNT = new Set(['不要', '任意', '必須', '不明']);
 
 const CANONICAL_TAXONOMY = {
@@ -96,7 +101,6 @@ const CANONICAL_TAXONOMY = {
     'ウィジェット',
     '地図・歩数連携',
     '広告なし',
-    '日本語UI',
   ]),
   pricing: new Set(['完全無料', '無料＋広告', '買い切り', 'サブスク', 'OSS', '不明']),
 };
@@ -171,7 +175,7 @@ function parseBoolean(value, fieldLabel, rowNum, defaultValue) {
   if (normalized === 'TRUE') return true;
   if (normalized === 'FALSE') return false;
   throw new Error(
-    `[master/reviews line ${rowNum}] 「${fieldLabel}」は TRUE または FALSE で指定してください（入力値: "${value}"）`
+    `[CSV line ${rowNum}] 「${fieldLabel}」は TRUE または FALSE で指定してください（入力値: "${value}"）`
   );
 }
 
@@ -272,7 +276,7 @@ function loadEditorialReviews() {
   if (!raw) return {};
   const parsed = JSON.parse(raw);
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    throw new Error('data/editorial-reviews.json はオブジェクト形式である必要があります。');
+    throw new Error('data/diary/editorial-reviews.json はオブジェクト形式である必要があります。');
   }
   return parsed;
 }
@@ -316,7 +320,7 @@ function buildMasterData(warnings) {
     const row = rows[i];
     const rowNum = i + 1;
     const id = getCell(row, 'ID');
-    const context = `master.csv line ${rowNum}${id ? ` (${id})` : ''}`;
+    const context = `data/diary/master.csv line ${rowNum}${id ? ` (${id})` : ''}`;
 
     if (!id) {
       throw new Error(`[${context}] 「ID」が空です。`);
@@ -352,6 +356,13 @@ function buildMasterData(warnings) {
     const developer = getCell(row, '開発者');
     if (!developer) throw new Error(`[${context}] 「開発者」が空です。`);
 
+    const origin = getCell(row, '開発元地域');
+    if (!VALID_ORIGINS.has(origin)) {
+      throw new Error(
+        `[${context}] 「開発元地域」は 日本発 / 海外製 / 不明 のいずれかで指定してください: "${origin}"`
+      );
+    }
+
     const summary = getCell(row, '概要');
     if (!summary) throw new Error(`[${context}] 「概要」が空です。`);
 
@@ -368,6 +379,7 @@ function buildMasterData(warnings) {
       medium,
       name,
       developer,
+      origin,
       isIndie: parseBoolean(getCell(row, '個人開発'), '個人開発', rowNum),
       isSelfDev: parseBoolean(getCell(row, '運営者開発'), '運営者開発', rowNum),
       isFeatured: parseBoolean(getCell(row, '注目'), '注目', rowNum),
@@ -489,7 +501,7 @@ function buildReviewsData(publishedIds, warnings) {
     const row = rows[i];
     const rowNum = i + 1;
     const appId = getCell(row, 'アプリID');
-    const context = `reviews.csv line ${rowNum}${appId ? ` (${appId})` : ''}`;
+    const context = `data/diary/reviews.csv line ${rowNum}${appId ? ` (${appId})` : ''}`;
 
     if (!appId) throw new Error(`[${context}] 「アプリID」が空です。`);
     const title = getCell(row, '記事タイトル');
@@ -503,7 +515,7 @@ function buildReviewsData(publishedIds, warnings) {
 
     if (!publishedIds.has(appId)) {
       warnings.push(
-        `[reviews.csv line ${rowNum}] アプリID "${appId}" は公開中の master.csv に見つかりません。`
+        `[${context}] アプリID "${appId}" は公開中の master.csv に見つかりません。`
       );
     }
 
@@ -527,7 +539,7 @@ function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(
-    path.join(OUT_DIR, 'diaries.json'),
+    path.join(OUT_DIR, 'items.json'),
     `${JSON.stringify(publishedApps, null, 2)}\n`,
     'utf8'
   );
@@ -542,9 +554,14 @@ function main() {
   }
 
   console.log(
-    `✓ build:data 完了 — 公開: ${counts.published}件 (下書き: ${counts.draft}件 / アーカイブ: ${counts.archived}件), レビュー記事リンク: ${reviews.length}件`
+    `✓ build:data [diary] 完了 — 公開: ${counts.published}件 (下書き: ${counts.draft}件 / アーカイブ: ${counts.archived}件), レビュー記事リンク: ${reviews.length}件`
   );
   console.log(`  出力先: ${OUT_DIR}`);
+
+  const isCustomOutDir = Boolean(process.env.OUT_DIR);
+  if (process.env.SKIP_SITEMAP !== '1' && !isCustomOutDir) {
+    generateSitemap();
+  }
 }
 
 main();

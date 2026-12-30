@@ -19,13 +19,21 @@ export function NotFoundPage() {
         <p className="mt-3 text-sm text-[#5C544B]">
           URLが変更されたか、掲載が終了したページの可能性があります。
         </p>
-        <Link
-          to="/"
-          className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#24201B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#C85A32]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          図鑑トップへ戻る
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#24201B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#C85A32]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            総合トップへ戻る
+          </Link>
+          <Link
+            to="/diary"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C8B4] bg-white px-5 py-2.5 text-sm font-bold text-[#24201B] hover:border-[#C85A32] hover:text-[#AE4924]"
+          >
+            デジタル日記アプリ図鑑へ
+          </Link>
+        </div>
       </div>
     </>
   );

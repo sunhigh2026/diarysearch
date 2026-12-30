@@ -1,16 +1,48 @@
-import { useState } from 'react';
-import { BookOpenText, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BookOpenText, ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/site';
 
 const NAV_ITEMS = [
-  { to: '/', label: '図鑑トップ' },
-  { to: '/articles', label: '選び方コラム' },
-  { to: '/about', label: 'このサイトについて' },
+  { to: '/', label: '総合トップ', end: true },
+  { to: '/diary', label: '日記アプリ図鑑', end: false },
+  { to: '/articles', label: '選び方コラム', end: false },
+  { to: '/about', label: 'このサイトについて', end: true },
+];
+
+const FORM_LINKS = [
+  { label: 'アプリ掲載リクエスト', href: SITE_CONFIG.forms.requestApp },
+  { label: 'レビュー記事の推薦', href: SITE_CONFIG.forms.recommendReview },
+  { label: '掲載情報の修正・削除依頼', href: SITE_CONFIG.forms.correctionRequest },
 ];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formsOpen, setFormsOpen] = useState(false);
+  const formsMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!formsOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        formsMenuRef.current &&
+        !formsMenuRef.current.contains(event.target as Node)
+      ) {
+        setFormsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setFormsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [formsOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#FAF7F2]/95 backdrop-blur">
@@ -19,17 +51,20 @@ export function Header() {
           to="/"
           id="nav-brand-logo"
           className="group flex items-center gap-2.5 text-[#24201B] focus:outline-none"
-          onClick={() => setMenuOpen(false)}
+          onClick={() => {
+            setMenuOpen(false);
+            setFormsOpen(false);
+          }}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C85A32] text-[#FAF7F2] shadow-sm transition-transform group-hover:scale-105">
             <BookOpenText className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-display text-base font-bold tracking-tight sm:text-lg">
-              {SITE_CONFIG.shortName}
+              {SITE_CONFIG.siteName}
             </span>
-            <span className="font-num text-[11px] font-medium tracking-wide text-[#8A8075]">
-              Diary Search
+            <span className="text-[11px] font-medium tracking-wide text-[#8A8075]">
+              {SITE_CONFIG.subBrand}
             </span>
           </span>
         </Link>
@@ -39,9 +74,9 @@ export function Header() {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === '/'}
+              end={item.end}
               className={({ isActive }) =>
-                `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                `rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-[#FCEEE8] text-[#AE4924]'
                     : 'text-[#5C544B] hover:bg-[#F3EDE3] hover:text-[#24201B]'
@@ -51,14 +86,45 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <a
-            href={SITE_CONFIG.forms.requestApp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-2 rounded-full border border-[#D4C8B4] bg-white px-4 py-1.5 text-sm font-medium text-[#24201B] transition-colors hover:border-[#C85A32] hover:text-[#AE4924]"
-          >
-            掲載リクエスト
-          </a>
+
+          <div ref={formsMenuRef} className="relative ml-2">
+            <button
+              type="button"
+              id="header-forms-toggle"
+              aria-expanded={formsOpen}
+              aria-haspopup="menu"
+              onClick={() => setFormsOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 rounded-full border border-[#D4C8B4] bg-white px-4 py-1.5 text-sm font-medium text-[#24201B] transition-colors hover:border-[#C85A32] hover:text-[#AE4924]"
+            >
+              掲載・修正依頼
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${formsOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {formsOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#E6DFD3] bg-white p-1.5 shadow-xl"
+              >
+                {FORM_LINKS.map((form) => (
+                  <a
+                    key={form.label}
+                    href={form.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setFormsOpen(false)}
+                    className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-[#453E36] transition-colors hover:bg-[#FAF7F2] hover:text-[#AE4924]"
+                  >
+                    <span>{form.label}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#8A8075]" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         <button
@@ -83,7 +149,7 @@ export function Header() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.to === '/'}
+                end={item.end}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `rounded-xl px-4 py-2.5 text-sm font-medium ${
@@ -96,15 +162,25 @@ export function Header() {
                 {item.label}
               </NavLink>
             ))}
-            <a
-              href={SITE_CONFIG.forms.requestApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="mt-1 rounded-xl border border-[#D4C8B4] bg-white px-4 py-2.5 text-center text-sm font-medium text-[#24201B]"
-            >
-              アプリ掲載リクエスト
-            </a>
+
+            <div className="mt-2 border-t border-[#E6DFD3] pt-2">
+              <p className="px-4 pb-1 text-[11px] font-bold text-[#8A8075]">
+                お問い合わせ（Googleフォーム）
+              </p>
+              {FORM_LINKS.map((form) => (
+                <a
+                  key={form.label}
+                  href={form.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-4 py-2 text-sm text-[#453E36] hover:bg-[#F3EDE3]"
+                >
+                  <span>{form.label}</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#8A8075]" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </nav>
       )}

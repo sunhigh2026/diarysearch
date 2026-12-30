@@ -1,8 +1,9 @@
 export const SITE_CONFIG = {
-  siteName: '【日記アプリ図鑑~Diary Search~】',
-  shortName: '日記アプリ図鑑',
-  tagline: 'デジタル日記アプリ・Web日記の検索・比較ポータル',
-  siteUrl: 'https://diarysearch.hidapia.com',
+  siteName: 'Hidapia アプリ図鑑',
+  subBrand: 'こだわりアプリ図鑑',
+  shortName: 'Hidapia アプリ図鑑',
+  tagline: 'ジャンル別の日本語UI対応アプリ検索・比較ポータル',
+  siteUrl: 'https://zukan.hidapia.com',
   operatorName: 'Hidapia Studio（ひだぴ）',
   selfDevApp: {
     id: 'logpia',

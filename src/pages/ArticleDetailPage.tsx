@@ -143,10 +143,10 @@ export function ArticleDetailPage() {
             入力スタイルやデータ出力条件での絞り込みや、最大3件の横並び比較がすぐ試せます。
           </p>
           <Link
-            to="/#catalog"
+            to="/diary#catalog"
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#AE4924]"
           >
-            図鑑トップで探す
+            デジタル日記アプリ図鑑で探す
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

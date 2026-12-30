@@ -15,6 +15,7 @@ function buildSearchableText(app: DiaryApp): string {
   return [
     app.name,
     app.developer,
+    app.origin,
     app.summary,
     ...app.mainTypes,
     ...app.inputStyles,
@@ -44,6 +45,7 @@ export function filterApps(apps: DiaryApp[], state: CatalogFilterState): DiaryAp
       }
     }
 
+    if (state.origin && app.origin !== state.origin) return false;
     if (!matchesAny(app.mainTypes, state.mainTypes)) return false;
     if (!matchesAny(app.inputStyles, state.inputStyles)) return false;
     if (!matchesAny(app.platforms, state.platforms)) return false;
@@ -89,7 +91,6 @@ export function sortApps(
     return copy.slice(0, 3);
   }
 
-  // デフォルト：更新日が新しい順
   return copy.sort((a, b) => {
     const diff = b.lastVerified.localeCompare(a.lastVerified);
     if (diff !== 0) return diff;
@@ -99,6 +100,7 @@ export function sortApps(
 
 export function countActiveFilters(state: CatalogFilterState): number {
   return (
+    (state.origin ? 1 : 0) +
     state.mainTypes.length +
     state.inputStyles.length +
     state.platforms.length +
@@ -161,6 +163,14 @@ export function getActiveFilterChips(state: CatalogFilterState): ActiveChip[] {
       key: `q:${state.q}`,
       label: `検索: ${state.q.trim()}`,
       remove: (prev) => ({ ...prev, q: '' }),
+    });
+  }
+
+  if (state.origin) {
+    chips.push({
+      key: `origin:${state.origin}`,
+      label: `地域: ${state.origin}`,
+      remove: (prev) => ({ ...prev, origin: '' }),
     });
   }
 

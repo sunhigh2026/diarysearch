@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "diarysearch",
+  "name": "hidapia-zukan",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./dist",
@@ -10,7 +10,7 @@
   // "d1_databases": [
   //   {
   //     "binding": "DB",
-  //     "database_name": "diarysearch-db",
+  //     "database_name": "hidapia-zukan-db",
   //     "database_id": "REPLACE_WITH_D1_DATABASE_ID"
   //   }
   // ]

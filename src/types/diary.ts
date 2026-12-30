@@ -1,5 +1,7 @@
 export type DiaryMedium = 'digital' | 'paper';
 export type DiaryStatus = 'published' | 'draft' | 'archived';
+export type AppOrigin = '日本発' | '海外製' | '不明';
+export type OriginFilter = '' | '日本発' | '海外製';
 
 export interface DiaryScreenshot {
   src: string;
@@ -20,6 +22,7 @@ export interface DiaryApp {
   medium: DiaryMedium;
   name: string;
   developer: string;
+  origin: AppOrigin;
   isIndie: boolean;
   isSelfDev: boolean;
   isFeatured: boolean;
@@ -81,6 +84,7 @@ export type SortOption = 'updated' | 'name' | 'omikuji';
 
 export interface CatalogFilterState {
   q: string;
+  origin: OriginFilter;
   mainTypes: string[];
   inputStyles: string[];
   platforms: string[];

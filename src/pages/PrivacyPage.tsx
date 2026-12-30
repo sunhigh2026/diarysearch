@@ -16,7 +16,7 @@ export function PrivacyPage() {
         <h1 className="font-display mt-1 text-3xl font-bold text-[#24201B] sm:text-4xl">
           プライバシーポリシー
         </h1>
-        <p className="font-num mt-2 text-xs text-[#8A8075]">制定日：2026年12月28日</p>
+        <p className="font-num mt-2 text-xs text-[#8A8075]">最終改定日：2026年12月30日</p>
 
         <div className="mt-8 space-y-8 rounded-3xl border border-[#E6DFD3] bg-white p-6 text-sm leading-relaxed text-[#453E36] shadow-xs sm:p-8 sm:text-base">
           <section>

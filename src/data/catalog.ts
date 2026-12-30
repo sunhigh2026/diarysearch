@@ -1,9 +1,9 @@
-import diariesJson from './diaries.json';
-import reviewsJson from './reviews.json';
+import itemsJson from './diary/items.json';
+import reviewsJson from './diary/reviews.json';
 import type { DiaryApp, ReviewLink } from '../types/diary';
 import type { EngagementClient } from '../types/engagement';
 
-const ALL_DIARIES = diariesJson as DiaryApp[];
+const ALL_DIARIES = itemsJson as DiaryApp[];
 const ALL_REVIEWS = reviewsJson as ReviewLink[];
 
 /**
@@ -22,7 +22,6 @@ export function getFeaturedDiaries(limit = 4): DiaryApp[] {
   const candidates = PUBLISHED_DIGITAL_DIARIES.filter(
     (app) => app.isFeatured || Boolean(app.reviewMarkdown)
   );
-  // 実機レビューありを先頭側に軽く優先しつつ、更新日順を維持
   candidates.sort((a, b) => {
     const revA = a.reviewMarkdown ? 1 : 0;
     const revB = b.reviewMarkdown ? 1 : 0;

@@ -12,6 +12,7 @@ interface SpecRow {
 
 const SPEC_ROWS: SpecRow[] = [
   { label: '開発者', render: (app) => app.developer },
+  { label: '開発元地域', render: (app) => app.origin },
   {
     label: '区分',
     render: (app) => {
@@ -107,7 +108,7 @@ export function CompareModal() {
                       <div className="mt-3 flex items-start justify-between gap-2">
                         <div>
                           <Link
-                            to={`/app/${app.id}`}
+                            to={`/diary/${app.id}`}
                             onClick={closeModal}
                             className="text-base font-bold text-[#24201B] hover:text-[#AE4924]"
                           >
@@ -159,7 +160,7 @@ export function CompareModal() {
                     >
                       <div className="flex flex-wrap gap-2">
                         <Link
-                          to={`/app/${app.id}`}
+                          to={`/diary/${app.id}`}
                           onClick={closeModal}
                           className="rounded-lg bg-[#24201B] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#C85A32]"
                         >

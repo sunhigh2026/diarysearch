@@ -17,7 +17,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5C544B]">
-              デジタル日記アプリ・Web日記サービスに特化した検索・比較ポータルです。汎用ノートや手書きPDF手帳は対象外とし、長く続けられる「日記専用サービス」を中立的に整理しています。
+              日本語UIに対応したこだわりアプリ・Webサービスをジャンル別に徹底比較するシリーズ型ポータルです。第1弾「デジタル日記アプリ図鑑（/diary）」では、汎用ノートや手書きPDF手帳を除いた日記専用サービスを中立的に整理しています。
             </p>
             <p className="mt-3 text-xs text-[#8A8075]">
               運営：{SITE_CONFIG.operatorName} ／ 運営者開発アプリ：
@@ -33,12 +33,20 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="text-xs font-bold tracking-wider text-[#8A8075]">コンテンツ</h2>
+            <h2 className="text-xs font-bold tracking-wider text-[#8A8075]">シリーズ・ページ</h2>
             <ul className="mt-3 space-y-2.5 text-sm text-[#5C544B]">
               <li>
                 <Link to="/" className="hover:text-[#AE4924]">
-                  図鑑トップ
+                  総合トップ
                 </Link>
+              </li>
+              <li>
+                <Link to="/diary" className="hover:text-[#AE4924]">
+                  デジタル日記アプリ図鑑
+                </Link>
+              </li>
+              <li className="text-[#8A8075]">
+                学習・暗記アプリ図鑑（準備中）
               </li>
               <li>
                 <Link to="/articles" className="hover:text-[#AE4924]">

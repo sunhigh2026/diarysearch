@@ -1,4 +1,10 @@
-import type { CatalogFilterState } from '../types/diary';
+import type { CatalogFilterState, OriginFilter } from '../types/diary';
+
+export const ORIGIN_FILTER_OPTIONS: ReadonlyArray<{ value: OriginFilter; label: string }> = [
+  { value: '', label: 'すべて' },
+  { value: '日本発', label: '日本発のみ' },
+  { value: '海外製', label: '海外製のみ' },
+] as const;
 
 export const MAIN_TYPES = [
   '一言・つぶやき',
@@ -40,6 +46,7 @@ export const EXPORT_FORMATS = [
   '不明',
 ] as const;
 
+// 掲載対象自体を「日本語UI対応のみ」としているため、9項目を正とする
 export const FEATURES = [
   'オフライン対応',
   'パスコード・生体ロック',
@@ -50,7 +57,6 @@ export const FEATURES = [
   'ウィジェット',
   '地図・歩数連携',
   '広告なし',
-  '日本語UI',
 ] as const;
 
 export const PRICING_OPTIONS = [
@@ -170,6 +176,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
 
 export const EMPTY_FILTER_STATE: CatalogFilterState = {
   q: '',
+  origin: '',
   mainTypes: [],
   inputStyles: [],
   platforms: [],

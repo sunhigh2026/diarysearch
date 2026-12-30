@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EMPTY_FILTER_STATE } from '../config/taxonomy';
-import type { CatalogFilterState, DiaryApp, SortOption } from '../types/diary';
+import type { CatalogFilterState, DiaryApp, OriginFilter, SortOption } from '../types/diary';
 import { countActiveFilters, filterApps, sortApps } from '../utils/filterApps';
 
 export type ArrayFilterKey =
@@ -14,6 +14,7 @@ export type ArrayFilterKey =
   | 'pricing';
 
 const VALID_SORTS: SortOption[] = ['updated', 'name', 'omikuji'];
+const VALID_ORIGINS: OriginFilter[] = ['日本発', '海外製'];
 
 function readList(params: URLSearchParams, key: string): string[] {
   const values = params
@@ -30,8 +31,14 @@ function parseFiltersFromParams(params: URLSearchParams): CatalogFilterState {
     ? (rawSort as SortOption)
     : 'updated';
 
+  const rawOrigin = params.get('origin') ?? '';
+  const origin: OriginFilter = VALID_ORIGINS.includes(rawOrigin as OriginFilter)
+    ? (rawOrigin as OriginFilter)
+    : '';
+
   return {
     q: params.get('q') ?? '',
+    origin,
     mainTypes: readList(params, 'type'),
     inputStyles: readList(params, 'input'),
     platforms: readList(params, 'os'),
@@ -49,6 +56,7 @@ function parseFiltersFromParams(params: URLSearchParams): CatalogFilterState {
 function serializeFiltersToParams(state: CatalogFilterState): URLSearchParams {
   const params = new URLSearchParams();
   if (state.q.trim()) params.set('q', state.q.trim());
+  if (state.origin) params.set('origin', state.origin);
   for (const item of state.mainTypes) params.append('type', item);
   for (const item of state.inputStyles) params.append('input', item);
   for (const item of state.platforms) params.append('os', item);
@@ -87,6 +95,13 @@ export function useCatalogFilters(allApps: DiaryApp[]) {
   const setQuery = useCallback(
     (q: string) => {
       updateFilters((prev) => ({ ...prev, q, fromQuiz: false }));
+    },
+    [updateFilters]
+  );
+
+  const setOrigin = useCallback(
+    (origin: OriginFilter) => {
+      updateFilters((prev) => ({ ...prev, origin, fromQuiz: false }));
     },
     [updateFilters]
   );
@@ -144,6 +159,7 @@ export function useCatalogFilters(allApps: DiaryApp[]) {
     applyFilters,
     updateFilters,
     setQuery,
+    setOrigin,
     toggleArrayFilter,
     toggleBooleanFilter,
     setSort,

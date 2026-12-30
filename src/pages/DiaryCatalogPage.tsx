@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Check,
   Compass,
   Dices,
@@ -22,7 +23,7 @@ import { useCatalogFilters } from '../hooks/useCatalogFilters';
 import type { CatalogFilterState, SortOption } from '../types/diary';
 import { getActiveFilterChips } from '../utils/filterApps';
 
-export function HomePage() {
+export function DiaryCatalogPage() {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
@@ -35,6 +36,7 @@ export function HomePage() {
     applyFilters,
     updateFilters,
     setQuery,
+    setOrigin,
     toggleArrayFilter,
     toggleBooleanFilter,
     setSort,
@@ -71,19 +73,19 @@ export function HomePage() {
     }
   };
 
-  const websiteJsonLd = useMemo(
+  const itemListJsonLd = useMemo(
     () => ({
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: SITE_CONFIG.siteName,
-      url: SITE_CONFIG.siteUrl,
-      description:
-        'デジタル日記アプリ・Web日記サービスに特化した検索・比較ポータル。',
-      inLanguage: 'ja',
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_CONFIG.operatorName,
-      },
+      '@type': 'ItemList',
+      name: 'デジタル日記アプリ図鑑',
+      url: `${SITE_CONFIG.siteUrl}/diary`,
+      numberOfItems: PUBLISHED_DIGITAL_DIARIES.length,
+      itemListElement: PUBLISHED_DIGITAL_DIARIES.map((app, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: app.name,
+        url: `${SITE_CONFIG.siteUrl}/diary/${app.id}`,
+      })),
     }),
     []
   );
@@ -91,46 +93,51 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title={`${SITE_CONFIG.siteName} ${SITE_CONFIG.tagline}`}
-        description="デジタル日記アプリ・Web日記サービスに特化した検索・比較ポータル。入力スタイル・データ出力・保存先・料金などの多軸絞り込み、30秒タイプ診断、実機レビューで自分に合う一冊が見つかります。"
-        path="/"
-        jsonLd={websiteJsonLd}
+        title={`デジタル日記アプリ図鑑｜${SITE_CONFIG.siteName}`}
+        description="日本語UI対応のデジタル日記アプリ・Web日記サービスを、開発元地域・入力スタイル・データ出力・保存先・料金で比較できる検索図鑑。30秒タイプ診断と横並び比較機能付き。"
+        path="/diary"
+        jsonLd={itemListJsonLd}
       />
 
-      {/* Editorial Hero */}
+      {/* Diary Genre Hero */}
       <section className="border-b border-[#EAE3D7] bg-white/70">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <nav aria-label="パンくずリスト" className="mb-4 flex items-center gap-2 text-xs text-[#8A8075]">
+            <Link to="/" className="inline-flex items-center gap-1 hover:text-[#AE4924]">
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              総合トップ
+            </Link>
+            <span>/</span>
+            <span className="font-medium text-[#24201B]">デジタル日記アプリ図鑑</span>
+          </nav>
+
           <div className="max-w-3xl">
-            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#24201B] sm:text-4xl lg:text-5xl">
-              続けたくなる一冊が見つかる、
-              <br className="hidden sm:inline" />
-              デジタル日記の図鑑。
+            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#24201B] sm:text-4xl">
+              デジタル日記アプリ図鑑
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#5C544B] sm:text-base">
-              {SITE_CONFIG.siteName}は、汎用ノートや手書きPDF手帳を除いた
-              <strong className="font-bold text-[#24201B]">「デジタル日記アプリ・Web日記専用」</strong>
-              の検索・比較ポータルです。入力スタイルやデータ出力の自由度、実機レビューから自分に合うサービスを探せます。
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C544B] sm:text-base">
+              日本語UI対応のデジタル日記アプリ・Web日記サービスだけを厳選（汎用ノートや手書きPDF手帳は除外）。開発元地域・入力スタイル・データ出力・料金などの条件から、続けやすい一冊を比較できます。
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="#quiz"
-                id="hero-cta-quiz"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#AE4924]"
+                id="diary-cta-quiz"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#AE4924]"
               >
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 30秒タイプ診断をする
               </a>
               <a
                 href="#catalog"
-                id="hero-cta-catalog"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4C8B4] bg-white px-6 py-3 text-sm font-bold text-[#24201B] transition-colors hover:border-[#24201B]"
+                id="diary-cta-catalog"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D4C8B4] bg-white px-5 py-2.5 text-sm font-bold text-[#24201B] transition-colors hover:border-[#24201B]"
               >
-                図鑑一覧を見る
+                一覧から絞り込む
               </a>
             </div>
 
-            <dl className="mt-8 flex flex-wrap gap-6 border-t border-[#EAE3D7] pt-5 text-sm">
+            <dl className="mt-7 flex flex-wrap gap-6 border-t border-[#EAE3D7] pt-4 text-sm">
               <div>
                 <dt className="text-xs text-[#8A8075]">掲載中のデジタル日記</dt>
                 <dd className="font-num mt-0.5 text-xl font-bold text-[#24201B]">
@@ -141,7 +148,7 @@ export function HomePage() {
               <div>
                 <dt className="text-xs text-[#8A8075]">絞り込み軸</dt>
                 <dd className="font-num mt-0.5 text-xl font-bold text-[#24201B]">
-                  9<span className="ml-1 text-xs font-medium text-[#5C544B]">軸＋検索</span>
+                  10<span className="ml-1 text-xs font-medium text-[#5C544B]">軸＋検索</span>
                 </dd>
               </div>
               <div>
@@ -149,14 +156,6 @@ export function HomePage() {
                 <dd className="font-num mt-0.5 text-xl font-bold text-[#24201B]">
                   最大3<span className="ml-1 text-xs font-medium text-[#5C544B]">件</span>
                 </dd>
-              </div>
-              <div className="sm:ml-auto sm:self-end">
-                <Link
-                  to="/about"
-                  className="text-xs font-medium text-[#5C544B] underline decoration-[#D4C8B4] underline-offset-4 hover:text-[#AE4924]"
-                >
-                  掲載基準と運営方針を見る →
-                </Link>
               </div>
             </dl>
           </div>
@@ -175,7 +174,7 @@ export function HomePage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AdSlot slotId="home-mid" className="my-4" />
+        <AdSlot slotId="diary-mid" className="my-4" />
       </div>
 
       {/* Main Catalog */}
@@ -191,7 +190,7 @@ export function HomePage() {
               id="catalog-heading"
               className="font-display mt-1 text-2xl font-bold tracking-tight text-[#24201B] sm:text-3xl"
             >
-              デジタル日記アプリ図鑑
+              条件で探すデジタル日記一覧
             </h2>
           </div>
           <p className="text-xs text-[#8A8075]">
@@ -203,6 +202,7 @@ export function HomePage() {
           <FilterSidebar
             filters={filters}
             activeCount={activeFilterCount}
+            onSetOrigin={setOrigin}
             onToggleArray={toggleArrayFilter}
             onToggleBool={toggleBooleanFilter}
             onReset={resetFilters}
@@ -225,7 +225,7 @@ export function HomePage() {
                     id="catalog-search-input"
                     value={filters.q}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="アプリ名・開発者・機能・特徴で検索（例：Markdown 音声）"
+                    placeholder="アプリ名・開発者・機能・特徴で検索（例：日本発 Markdown）"
                     className="w-full rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] py-2.5 pl-10 pr-4 text-sm text-[#24201B] placeholder:text-[#9A9085] focus:border-[#C85A32] focus:bg-white focus:outline-none"
                   />
                 </div>
@@ -293,7 +293,6 @@ export function HomePage() {
                 </div>
               </div>
 
-              {/* Count & active chips */}
               <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#F0EAE0] pt-3">
                 <p className="font-num text-sm text-[#5C544B]">
                   {filters.fromQuiz && (
@@ -340,7 +339,7 @@ export function HomePage() {
                   条件に一致する日記アプリが見つかりませんでした
                 </p>
                 <p className="mt-2 text-sm text-[#6B6258]">
-                  こだわり機能や保存先の条件を少し緩めるか、検索キーワードを変更してみてください。
+                  こだわり機能や開発元地域の条件を少し緩めるか、検索キーワードを変更してみてください。
                 </p>
                 <button
                   type="button"

@@ -39,7 +39,7 @@ export function FeaturedSection({ apps }: FeaturedSectionProps) {
         {apps.map((app) => (
           <Link
             key={app.id}
-            to={`/app/${app.id}`}
+            to={`/diary/${app.id}`}
             className="editorial-card group flex flex-col overflow-hidden rounded-2xl focus:outline-none"
           >
             <MiniUiMockup app={app} />

@@ -34,5 +34,5 @@ npm run preview        # ビルド成果物のプレビュー
 
 - **GoogleフォームURL**：`src/config/site.ts` の `SITE_CONFIG.forms`（ヘッダー「掲載・修正依頼」メニュー・フッター・`/about`・`/privacy` に一括反映）
 - **GA4測定ID / 将来のAdSense ID**：`.env` に `VITE_GA_ID` / `VITE_ADSENSE_CLIENT` を設定（`.env.example` 参照）
-- **Cloudflare Workers Static Assets**：`wrangler.jsonc` を用意済み（将来D1接続用のコメントひな形付き）
-- **Cloudflare Pages**：`public/_redirects` に SPA フォールバック（`/* /index.html 200`）を用意済み
+- **Cloudflare Workers Static Assets**：`wrangler.jsonc` の `not_found_handling: "single-page-application"` でSPAフォールバックに対応済み（将来D1接続用のコメントひな形付き）
+- **Cloudflare Pages**：`404.html` を置かない構成のため、`_redirects` 不要で自動的にSPAフォールバックが機能します（`/* /index.html 200` は Cloudflare の検証で無限ループエラー `[code: 100324]` になるため配置しません）

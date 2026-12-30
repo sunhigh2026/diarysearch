@@ -1,0 +1,416 @@
+[
+  {
+    "id": "logpia",
+    "status": "published",
+    "medium": "digital",
+    "name": "Logpia",
+    "developer": "Hidapia Studio",
+    "isIndie": true,
+    "isSelfDev": true,
+    "isFeatured": true,
+    "summary": "短いつぶやきから日々のライフログまで軽やかに残せるWeb・PWA対応のデジタル日記アプリ。Googleドライブ連携やAI振り返り、柔軟なデータ書き出しを備え、長く手元に記録を残せます。",
+    "mainTypes": [
+      "一言・つぶやき",
+      "ライフログ",
+      "継続・習慣",
+      "AI分析・連携"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "Web",
+      "PWA",
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON"
+    ],
+    "features": [
+      "オフライン対応",
+      "過去振り返り",
+      "AI要約・分析",
+      "広告なし",
+      "日本語UI"
+    ],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-28",
+    "urlOfficial": "https://logpia.hidapia.com/",
+    "urlWeb": "https://logpia.hidapia.com/",
+    "reviewMarkdown": "### 運営者が日常運用して気づいたポイント\n\nLogpiaは、**SNSのように一言でサッと残せる手軽さ**と、**自分の手元に記録をバックアップできる安心感**を重視して開発しています。\n\n- 朝の移動中は一言・気分スタンプだけで軽く残す\n- 週末にAI要約や過去振り返りで1週間を眺める\n- 定期的にMarkdownやJSONで手元にエクスポートしておく\n\n他社アプリにも「製本できるDay One」「買い切り＆ローカル重視のDiarium」「メール返信で続くDabble Me」など明確な強みがあります。ご自身の書き方・保存方針に合うものをフラットに見比べてみてください。",
+    "editorialMeta": {
+      "testedOn": "2026-12-28",
+      "verdict": "「毎日続く軽さ」と「あとから自分の手元にデータを残せる安心感」の両立を目指した、運営者自身も毎日使っている日記アプリです。",
+      "pros": [
+        "ブラウザから開いてすぐ書けるPWA対応で、スマホとPCをまたいでも同じテンポで記録できる",
+        "MarkdownやCSV・JSON形式で書き出せるため、サービス終了リスクを気にせず長く使える",
+        "広告が表示されず、記録や振り返りに集中できる静かな画面設計"
+      ],
+      "cons": [
+        "紙製本（印刷ブック）の自動注文機能には未対応",
+        "運営者自身が開発しているため、評価は中立性のため他社アプリと同一スペック基準で比較してください"
+      ]
+    }
+  },
+  {
+    "id": "day-one",
+    "status": "published",
+    "medium": "digital",
+    "name": "Day One",
+    "developer": "Automattic",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": true,
+    "summary": "世界中で愛用されている定番のデジタル日記アプリ。長文執筆・写真や音声添付・位置情報の自動記録に加え、E2E暗号化や製本サービスまで幅広く対応しています。",
+    "mainTypes": [
+      "じっくり長文",
+      "ライフログ",
+      "音声・写真",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac",
+      "Windows",
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML",
+      "紙印刷・製本"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "E2E暗号化",
+      "過去振り返り",
+      "ウィジェット",
+      "地図・歩数連携",
+      "広告なし",
+      "日本語UI"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-25",
+    "urlOfficial": "https://dayoneapp.com/",
+    "reviewMarkdown": "### 実際に使ってみて感じたこと\n\nDay Oneの強みは、**「記録する気持ちよさ」と「残したあとの安心感」のバランス**にあります。\n\n- 長文でも読みやすいエディタと、日付・天気・位置情報の自動付与が快適\n- 旅行やイベントの写真をまとめて貼って振り返るアルバム日記のような使い方に最適\n- 将来もし別アプリへ移行したくなっても、MarkdownやJSONで持ち出せる安心感がある\n\n月額コストを抑えたい場合は、買い切り型の **Diarium** や完全無料で始められるアプリと横並び比較してから決めるのがおすすめです。",
+    "editorialMeta": {
+      "testedOn": "2026-12-25",
+      "verdict": "写真・音声・位置情報まで美しく残したい人にとって、今なおベンチマークとなる完成度の高い定番デジタル日記です。",
+      "pros": [
+        "iOS・Android・Mac・Windows・Webまで主要環境をほぼ網羅し、同期がとてもスムーズ",
+        "Markdown・JSON・PDF・製本印刷まで、出口（エクスポート）の選択肢が極めて豊富",
+        "「この日の思い出（On This Day）」の体験が自然で、書くモチベーションを保ちやすい"
+      ],
+      "cons": [
+        "フル機能・複数端末同期を活かすにはサブスクリプション契約が前提になる",
+        "利用開始にはアカウント作成が必要"
+      ]
+    }
+  },
+  {
+    "id": "muute",
+    "status": "published",
+    "medium": "digital",
+    "name": "muute（ミュート）",
+    "developer": "Midnight Inc.",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": true,
+    "summary": "AIが自分の感情や思考パターンを可視化してくれるジャーナリングアプリ。書き出した言葉をもとにAIからフィードバックが届くため、メンタル整理や自己理解に向いています。",
+    "mainTypes": [
+      "感情・メンタル",
+      "AI分析・連携",
+      "一言・つぶやき"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "AI対話・チャット",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "不可"
+    ],
+    "features": [
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "AI要約・分析",
+      "広告なし",
+      "日本語UI"
+    ],
+    "pricing": [
+      "完全無料",
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-22",
+    "urlOfficial": "https://muute.jp/"
+  },
+  {
+    "id": "daylio",
+    "status": "published",
+    "medium": "digital",
+    "name": "Daylio（デイリオ）",
+    "developer": "Habitics",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "文章を書かずに「気分アイコン」と「行動スタンプ」を選ぶだけで毎日を記録できるマイクロ日記アプリ。月間グラフや習慣の振り返りが直感的に楽しめます。",
+    "mainTypes": [
+      "感情・メンタル",
+      "継続・習慣",
+      "一言・つぶやき"
+    ],
+    "inputStyles": [
+      "気分・スタンプ",
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "CSV・JSON",
+      "PDF・HTML"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "ウィジェット",
+      "日本語UI"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-20",
+    "urlOfficial": "https://daylio.net/"
+  },
+  {
+    "id": "diarium",
+    "status": "published",
+    "medium": "digital",
+    "name": "Diarium（ディアリウム）",
+    "developer": "Timo Partl",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": true,
+    "summary": "買い切り型でクロスプラットフォーム同期に強い高機能日記アプリ。端末ローカルやGoogleドライブ・iCloud経由で同期でき、MarkdownやPDFなど多彩な書き出しに対応します。",
+    "mainTypes": [
+      "じっくり長文",
+      "ライフログ",
+      "音声・写真"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Mac",
+      "Windows"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "過去振り返り",
+      "地図・歩数連携",
+      "広告なし",
+      "日本語UI"
+    ],
+    "pricing": [
+      "買い切り"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-18",
+    "urlOfficial": "https://diariumapp.com/"
+  },
+  {
+    "id": "journal-it",
+    "status": "published",
+    "medium": "digital",
+    "name": "Journal it!",
+    "developer": "Hai Tran",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "日記・タスク・習慣トラッカーをひとつにまとめられるオールインワン型ジャーナルアプリ。タイムラインやカレンダーで日々の予定と振り返りを並べて確認できます。",
+    "mainTypes": [
+      "日記＋ToDo",
+      "ライフログ",
+      "じっくり長文"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "写真・動画",
+      "気分・スタンプ"
+    ],
+    "platforms": [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド",
+      "Googleドライブ・シート"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "E2E暗号化",
+      "過去振り返り",
+      "日本語UI"
+    ],
+    "pricing": [
+      "無料＋広告",
+      "サブスク",
+      "買い切り"
+    ],
+    "accountRequired": "任意",
+    "lastVerified": "2026-12-15",
+    "urlOfficial": "https://home.journalit.app/"
+  },
+  {
+    "id": "dabble-me",
+    "status": "published",
+    "medium": "digital",
+    "name": "Dabble Me",
+    "developer": "Dabble Me",
+    "isIndie": true,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "毎日届くリマインドメールに返信するだけで日記が貯まるユニークなWeb日記サービス。過去の同じ日の記録がメール内に添えられるため、自然と続ける仕組みが作れます。",
+    "mainTypes": [
+      "じっくり長文",
+      "継続・習慣"
+    ],
+    "inputStyles": [
+      "メール返信",
+      "テキスト",
+      "写真・動画"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "storage": [
+      "独自クラウド"
+    ],
+    "exportFormats": [
+      "テキスト・Markdown",
+      "CSV・JSON",
+      "PDF・HTML"
+    ],
+    "features": [
+      "過去振り返り",
+      "広告なし"
+    ],
+    "pricing": [
+      "サブスク"
+    ],
+    "accountRequired": "必須",
+    "lastVerified": "2026-12-12",
+    "urlOfficial": "https://dabble.me/"
+  },
+  {
+    "id": "apple-journal",
+    "status": "published",
+    "medium": "digital",
+    "name": "Apple ジャーナル",
+    "developer": "Apple Inc.",
+    "isIndie": false,
+    "isSelfDev": false,
+    "isFeatured": false,
+    "summary": "iPhoneの写真・場所・ワークアウト・聴いた音楽などをもとに書くきっかけを提案してくれるApple純正日記アプリ。端末保護とiCloud暗号化で安心して使えます。",
+    "mainTypes": [
+      "ライフログ",
+      "音声・写真",
+      "じっくり長文"
+    ],
+    "inputStyles": [
+      "テキスト",
+      "音声入力・文字起こし",
+      "写真・動画"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "storage": [
+      "端末ローカル",
+      "iCloud"
+    ],
+    "exportFormats": [
+      "PDF・HTML"
+    ],
+    "features": [
+      "オフライン対応",
+      "パスコード・生体ロック",
+      "E2E暗号化",
+      "地図・歩数連携",
+      "広告なし",
+      "日本語UI"
+    ],
+    "pricing": [
+      "完全無料"
+    ],
+    "accountRequired": "不要",
+    "lastVerified": "2026-12-10",
+    "urlOfficial": "https://www.apple.com/jp/ios/",
+    "urlIos": "https://apps.apple.com/jp/app/journal/id6447391597"
+  }
+]

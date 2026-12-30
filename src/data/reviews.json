@@ -1,0 +1,18 @@
+[
+  {
+    "appId": "day-one",
+    "title": "Day Oneを1年以上使い続けて感じたメリットとデータ出力の安心感",
+    "media": "note（サンプル）",
+    "url": "https://dayoneapp.com/",
+    "comment": "写真・音声・位置情報の自動記録と書き出しの柔軟さが続けやすさに直結しています。",
+    "isPaid": false
+  },
+  {
+    "appId": "diarium",
+    "title": "買い切り日記アプリDiariumのGoogleドライブ同期とCSVバックアップ実践メモ",
+    "media": "note（サンプル）",
+    "url": "https://diariumapp.com/",
+    "comment": "サブスク疲れしない買い切り価格と、PC・スマホ間でのデータ所有権の高さを詳しく検証した記事の例です。",
+    "isPaid": true
+  }
+]

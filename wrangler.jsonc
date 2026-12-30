@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "diarysearch",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+  // 将来 Cloudflare D1（投票・ランキング）を導入する場合は以下を有効化します
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "diarysearch-db",
+  //     "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+  //   }
+  // ]
+}

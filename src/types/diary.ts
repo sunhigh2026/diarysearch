@@ -1,0 +1,95 @@
+export type DiaryMedium = 'digital' | 'paper';
+export type DiaryStatus = 'published' | 'draft' | 'archived';
+
+export interface DiaryScreenshot {
+  src: string;
+  caption: string;
+  credit: string;
+}
+
+export interface EditorialMeta {
+  testedOn?: string;
+  verdict?: string;
+  pros?: string[];
+  cons?: string[];
+}
+
+export interface DiaryApp {
+  id: string;
+  status: DiaryStatus;
+  medium: DiaryMedium;
+  name: string;
+  developer: string;
+  isIndie: boolean;
+  isSelfDev: boolean;
+  isFeatured: boolean;
+  summary: string;
+  mainTypes: string[];
+  inputStyles: string[];
+  platforms: string[];
+  storage: string[];
+  exportFormats: string[];
+  features: string[];
+  pricing: string[];
+  accountRequired: string;
+  urlOfficial?: string;
+  urlIos?: string;
+  urlAndroid?: string;
+  urlWeb?: string;
+  lastVerified: string;
+  // 将来の拡張フィールド（許可付きアイコン・実機レビュー本文・スクリーンショット）
+  iconUrl?: string;
+  reviewMarkdown?: string;
+  screenshots?: DiaryScreenshot[];
+  editorialMeta?: EditorialMeta;
+}
+
+export interface ReviewLink {
+  appId: string;
+  title: string;
+  media: string;
+  url: string;
+  comment: string;
+  isPaid: boolean;
+}
+
+export interface ArticleSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  tip?: string;
+  cta?: {
+    label: string;
+    to: string;
+  };
+}
+
+export interface ColumnArticle {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  publishedAt: string;
+  updatedAt: string;
+  readingTime: string;
+  lead: string;
+  sections: ArticleSection[];
+}
+
+export type SortOption = 'updated' | 'name' | 'omikuji';
+
+export interface CatalogFilterState {
+  q: string;
+  mainTypes: string[];
+  inputStyles: string[];
+  platforms: string[];
+  storage: string[];
+  exportFormats: string[];
+  features: string[];
+  pricing: string[];
+  noAccountOnly: boolean;
+  indieOnly: boolean;
+  sort: SortOption;
+  fromQuiz: boolean;
+}

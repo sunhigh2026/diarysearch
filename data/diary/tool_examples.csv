@@ -1,0 +1,4 @@
+ID,ステータス,ツール名,運用スタイル,記事タイトル,媒体名,URL,ひとこと紹介,有料記事,更新日
+sample-notion-daily-db,draft,Notion,デイリーノート|データベース管理|テンプレ配布あり,【サンプル】Notionデータベースで毎日1分の日記テンプレートを運用する手順,note（サンプル）,https://example.com/diary-methods/notion-daily-db,（差し替え用サンプル）ボタン1つで今日のページを生成し、気分プロパティとタグで月次振り返りを仕組み化する実例です。,FALSE,2026-12-30
+sample-obsidian-ai-review,draft,Obsidian,デイリーノート|AI振り返り|ローカルMarkdown,【サンプル】ObsidianのデイリーノートとローカルMarkdownをAIで週次振り返りする運用例,Zenn（サンプル）,https://example.com/diary-methods/obsidian-ai-review,（差し替え用サンプル）端末ローカルにMarkdownで日記を蓄積しつつ、週末にAIへ要約・気づき抽出を任せるワークフローです。,TRUE,12/29/2026
+sample-apple-notes-quick,draft,Appleメモ,一言・箇条書き|テンプレ不要|標準アプリ活用,【サンプル】専用アプリを増やさずAppleメモのピン留め1枚だけで3年続けた日記術,個人ブログ（サンプル）,https://example.com/diary-methods/apple-notes-quick,（差し替え用サンプル）新しいアプリを入れず、OS標準メモの先頭に日付と3行メモを積み上げる最小構成の続け方です。,FALSE,2026-12-28

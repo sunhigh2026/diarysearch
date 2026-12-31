@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sample-notion-daily-db",
+    "status": "draft",
+    "tool": "Notion",
+    "styles": [
+      "デイリーノート",
+      "データベース管理",
+      "テンプレ配布あり"
+    ],
+    "title": "【サンプル】Notionデータベースで毎日1分の日記テンプレートを運用する手順",
+    "sourceName": "note（サンプル）",
+    "url": "https://example.com/diary-methods/notion-daily-db",
+    "comment": "（差し替え用サンプル）ボタン1つで今日のページを生成し、気分プロパティとタグで月次振り返りを仕組み化する実例です。",
+    "isPaid": false,
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "sample-obsidian-ai-review",
+    "status": "draft",
+    "tool": "Obsidian",
+    "styles": [
+      "デイリーノート",
+      "AI振り返り",
+      "ローカルMarkdown"
+    ],
+    "title": "【サンプル】ObsidianのデイリーノートとローカルMarkdownをAIで週次振り返りする運用例",
+    "sourceName": "Zenn（サンプル）",
+    "url": "https://example.com/diary-methods/obsidian-ai-review",
+    "comment": "（差し替え用サンプル）端末ローカルにMarkdownで日記を蓄積しつつ、週末にAIへ要約・気づき抽出を任せるワークフローです。",
+    "isPaid": true,
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "sample-apple-notes-quick",
+    "status": "draft",
+    "tool": "Appleメモ",
+    "styles": [
+      "一言・箇条書き",
+      "テンプレ不要",
+      "標準アプリ活用"
+    ],
+    "title": "【サンプル】専用アプリを増やさずAppleメモのピン留め1枚だけで3年続けた日記術",
+    "sourceName": "個人ブログ（サンプル）",
+    "url": "https://example.com/diary-methods/apple-notes-quick",
+    "comment": "（差し替え用サンプル）新しいアプリを入れず、OS標準メモの先頭に日付と3行メモを積み上げる最小構成の続け方です。",
+    "isPaid": false,
+    "updatedAt": "2026-12-28"
+  }
+]

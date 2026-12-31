@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BookMarked, Check, Plus, Sparkles } from 'lucide-react';
+import { ArrowRight, BookMarked, Check, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { isSafeMediaUrl } from '../config/embed';
 import { useCompare } from '../context/CompareContext';
@@ -29,12 +29,20 @@ export function AppCard({ app }: AppCardProps) {
   const useCompactHeader = hasValidIcon || Boolean(app.hideFallbackMock);
   const primaryPrice = app.pricing.find((p) => p !== '不明');
 
+  const metaParts = [
+    app.status === 'draft' ? '下書き' : null,
+    app.isSelfDev ? '運営者開発' : null,
+    app.origin !== '不明' ? app.origin : null,
+    app.isIndie ? '個人開発' : null,
+    app.accountRequired === '不要' ? '登録不要' : null,
+  ].filter(Boolean) as string[];
+
   return (
     <article
-      className="editorial-card flex h-full flex-col overflow-hidden rounded-2xl"
+      className="modern-card group/card flex h-full flex-col overflow-hidden rounded-2xl"
       data-app-id={app.id}
     >
-      {/* iconUrl 未設定 かつ hideFallbackMock=false のときのみコンパクトなタイプ別ミニUIモックを表示 */}
+      {/* iconUrl 未設定 かつ hideFallbackMock=false のときのみコンパクトなワイヤーフレーム風モックを表示 */}
       {!useCompactHeader && (
         <Link to={`/diary/${app.id}`} className="block focus:outline-none">
           <MiniUiMockup app={app} />
@@ -42,46 +50,41 @@ export function AppCard({ app }: AppCardProps) {
       )}
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* Status / neutrality badges — Logpia uses the exact same card layout */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {app.status === 'draft' && (
-            <span className="inline-flex items-center rounded-full border border-dashed border-[#D4C8B4] bg-[#FAF7F2] px-2 py-0.5 text-[11px] font-medium text-[#8A8075]">
-              下書き
-            </span>
-          )}
-          {app.isSelfDev && (
-            <span className="inline-flex items-center rounded-full border border-[#D4C8B4] bg-[#F3EDE3] px-2 py-0.5 text-[11px] font-bold text-[#5C544B]">
-              運営者開発
-            </span>
-          )}
-          {app.reviewMarkdown && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#FCEEE8] px-2 py-0.5 text-[11px] font-bold text-[#AE4924]">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              実機レビュー
-            </span>
-          )}
-          {app.origin !== '不明' && (
-            <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                app.origin === '日本発'
-                  ? 'bg-[#FDF3DF] text-[#8A5D17]'
-                  : 'bg-[#EEF2FA] text-[#3F5C8E]'
-              }`}
-            >
-              {app.origin}
-            </span>
-          )}
-          {app.isIndie && (
-            <span className="inline-flex items-center rounded-full bg-[#F5F1EA] px-2 py-0.5 text-[11px] font-medium text-[#5C544B]">
-              個人開発
-            </span>
-          )}
-          {app.accountRequired === '不要' && (
-            <span className="inline-flex items-center rounded-full bg-[#E8F3EE] px-2 py-0.5 text-[11px] font-medium text-[#2F6F5E]">
-              登録不要
-            </span>
-          )}
-        </div>
+        {/* De-noised monochrome metadata line with tiny accent dots */}
+        {(metaParts.length > 0 || app.reviewMarkdown) && (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-zinc-500">
+            {app.reviewMarkdown && (
+              <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
+                実機レビュー
+              </span>
+            )}
+            {app.isSelfDev && (
+              <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-900">
+                <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" aria-hidden="true" />
+                運営者開発
+              </span>
+            )}
+            {app.status === 'draft' && (
+              <span className="inline-flex items-center rounded-md border border-dashed border-zinc-300 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500">
+                下書き
+              </span>
+            )}
+            {metaParts
+              .filter((item) => item !== '運営者開発' && item !== '下書き')
+              .map((item) => (
+                <span key={item} className="inline-flex items-center gap-1">
+                  <span
+                    className={`h-1 w-1 rounded-full ${
+                      item === '登録不要' ? 'bg-blue-600' : 'bg-zinc-300'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {item}
+                </span>
+              ))}
+          </div>
+        )}
 
         {/* Header: iconUrlあり / hideFallbackMock時は角丸アイコン＋メタ、通常時はフル幅見出し */}
         {useCompactHeader ? (
@@ -98,104 +101,98 @@ export function AppCard({ app }: AppCardProps) {
                   alt=""
                   onError={() => setIconFailed(true)}
                   loading="lazy"
-                  className="h-12 w-12 rounded-2xl border border-[#E6DFD3] bg-white object-cover shadow-xs"
+                  className="h-11 w-11 rounded-xl border border-zinc-200 bg-white object-cover"
                 />
               ) : (
-                <span className="font-display flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E6DFD3] bg-[#F3EDE3] text-base font-bold text-[#5C544B]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-sm font-semibold text-zinc-700">
                   {getInitialMonogram(app.name)}
                 </span>
               )}
             </Link>
 
             <div className="min-w-0 flex-1">
-              <h3 className="jp-phrase-wrap text-[15px] font-bold leading-snug text-[#24201B] sm:text-base">
+              <h3 className="jp-phrase-wrap text-[15px] font-semibold leading-snug tracking-tight text-zinc-950 sm:text-base">
                 <Link
                   to={`/diary/${app.id}`}
-                  className="transition-colors hover:text-[#AE4924]"
+                  className="transition-colors hover:text-blue-600"
                 >
                   {app.name}
                 </Link>
               </h3>
-              <p className="mt-0.5 truncate text-xs text-[#8A8075]">
+              <p className="mt-0.5 truncate text-xs text-zinc-500">
                 {app.developer}
                 {app.origin !== '不明' ? ` · ${app.origin}` : ''}
                 {primaryPrice ? ` · ${primaryPrice}` : ''}
               </p>
-              <span className="font-num mt-1 inline-block rounded-md bg-[#F3EDE3] px-1.5 py-0.5 text-[10px] font-medium text-[#8A8075]">
+              <span className="font-num mt-1 inline-block text-[10px] font-medium text-zinc-400">
                 {app.lastVerified}
               </span>
             </div>
           </div>
         ) : (
           <div className="mt-2.5">
-            <h3 className="jp-phrase-wrap text-[15px] font-bold leading-snug text-[#24201B] sm:text-base">
+            <h3 className="jp-phrase-wrap text-[15px] font-semibold leading-snug tracking-tight text-zinc-950 sm:text-base">
               <Link
                 to={`/diary/${app.id}`}
-                className="transition-colors hover:text-[#AE4924]"
+                className="transition-colors hover:text-blue-600"
               >
                 {app.name}
               </Link>
             </h3>
             <div className="mt-1 flex items-center justify-between gap-2">
-              <p className="truncate text-xs text-[#8A8075]">{app.developer}</p>
-              <span className="font-num shrink-0 rounded-md bg-[#F3EDE3] px-1.5 py-0.5 text-[10px] font-medium text-[#8A8075]">
+              <p className="truncate text-xs text-zinc-500">{app.developer}</p>
+              <span className="font-num shrink-0 text-[10px] font-medium text-zinc-400">
                 {app.lastVerified}
               </span>
             </div>
           </div>
         )}
 
-        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#5C544B]">
+        <p className="mt-2.5 line-clamp-2 text-[13px] leading-relaxed text-zinc-600">
           {app.summary}
         </p>
 
-        {/* Feature pills */}
-        <div className="mt-3.5 flex flex-wrap gap-1.5">
+        {/* Unified monochrome taxonomy tags */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {app.mainTypes.slice(0, 2).map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-[#FDF3DF] px-2.5 py-0.5 text-[11px] font-medium text-[#8A5D17]"
+              className="rounded-md border border-zinc-200/60 bg-zinc-100/80 px-2 py-0.5 text-[11px] font-medium text-zinc-700"
             >
               {tag}
             </span>
           ))}
           {app.inputStyles
             .filter((style) => style !== '不明')
-            .slice(0, 2)
+            .slice(0, 1)
             .map((style) => (
               <span
                 key={style}
-                className="rounded-full bg-[#EDF3FA] px-2.5 py-0.5 text-[11px] font-medium text-[#36567D]"
+                className="rounded-md border border-zinc-200/60 bg-white px-2 py-0.5 text-[11px] font-medium text-zinc-600"
               >
                 {style}
               </span>
             ))}
-          {app.pricing
-            .filter((price) => price !== '不明')
-            .slice(0, 1)
-            .map((price) => (
-              <span
-                key={price}
-                className="rounded-full bg-[#F9ECEA] px-2.5 py-0.5 text-[11px] font-medium text-[#92433B]"
-              >
-                {price}
-              </span>
-            ))}
+          {primaryPrice && (
+            <span className="rounded-md border border-zinc-200/60 bg-white px-2 py-0.5 text-[11px] font-medium text-zinc-900">
+              {primaryPrice}
+            </span>
+          )}
         </div>
 
         <div className="mt-auto pt-4">
           {app.priceDetail && (
             <p
-              className="mb-2 truncate rounded-lg bg-[#FAF7F2] px-2.5 py-1 text-[11px] text-[#6B6258]"
+              className="font-num mb-2 truncate rounded-lg border border-zinc-200/70 bg-[#FAFAFA] px-2.5 py-1 text-[11px] text-zinc-600"
               title={app.priceDetail}
             >
               {app.priceDetail}
             </p>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F0EAE0] pt-3 text-xs text-[#8A8075]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3 text-xs text-zinc-500">
             <span className="truncate">{app.platforms.slice(0, 4).join(' / ')}</span>
             {externalReviewCount > 0 && (
-              <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#2F6F5E]">
+              <span className="font-num inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-blue-600">
                 <BookMarked className="h-3 w-3" aria-hidden="true" />
                 記事 {externalReviewCount}件
               </span>
@@ -208,10 +205,10 @@ export function AppCard({ app }: AppCardProps) {
               id={`compare-toggle-${app.id}`}
               onClick={() => toggleCompare(app.id)}
               aria-pressed={selected}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
                 selected
-                  ? 'border-[#2F6F5E] bg-[#E8F3EE] text-[#2F6F5E]'
-                  : 'border-[#E6DFD3] bg-[#FAF7F2] text-[#5C544B] hover:border-[#C85A32] hover:text-[#AE4924]'
+                  ? 'border-blue-200 bg-blue-50 text-blue-700'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950'
               }`}
             >
               {selected ? (
@@ -228,10 +225,13 @@ export function AppCard({ app }: AppCardProps) {
             </button>
             <Link
               to={`/diary/${app.id}`}
-              className="inline-flex items-center justify-center gap-1 rounded-xl bg-[#24201B] px-3.5 py-2 text-xs font-bold text-[#FAF7F2] transition-colors hover:bg-[#C85A32]"
+              className="inline-flex items-center justify-center gap-1 rounded-xl bg-zinc-950 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800"
             >
               詳細
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/card:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>

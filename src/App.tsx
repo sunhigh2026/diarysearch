@@ -6,6 +6,7 @@ import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ArticlesListPage } from './pages/ArticlesListPage';
 import { DiaryCatalogPage } from './pages/DiaryCatalogPage';
 import { DiaryDetailPage } from './pages/DiaryDetailPage';
+import { DiaryMethodsPage } from './pages/DiaryMethodsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PortalHomePage } from './pages/PortalHomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -18,6 +19,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<PortalHomePage />} />
             <Route path="/diary" element={<DiaryCatalogPage />} />
+            <Route path="/diary/methods" element={<DiaryMethodsPage />} />
             <Route path="/diary/:id" element={<DiaryDetailPage />} />
             <Route path="/articles" element={<ArticlesListPage />} />
             <Route path="/articles/:slug" element={<ArticleDetailPage />} />

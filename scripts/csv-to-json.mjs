@@ -15,6 +15,8 @@ const EDITORIAL_JSON_PATH =
   process.env.EDITORIAL_JSON || path.join(ROOT_DIR, 'data', 'diary', 'editorial-reviews.json');
 const MEDIA_JSON_PATH =
   process.env.MEDIA_JSON || path.join(ROOT_DIR, 'data', 'diary', 'media.json');
+const TOOL_EXAMPLES_CSV_PATH =
+  process.env.TOOL_EXAMPLES_CSV || path.join(ROOT_DIR, 'data', 'diary', 'tool_examples.csv');
 const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data', 'diary');
 const INCLUDE_DRAFT = /^(1|true)$/i.test((process.env.INCLUDE_DRAFT || '').trim());
 
@@ -59,6 +61,27 @@ const REQUIRED_REVIEW_HEADERS = [
   'ひとこと',
   '有料記事',
 ];
+
+const REQUIRED_TOOL_EXAMPLE_HEADERS = [
+  'ID',
+  'ステータス',
+  'ツール名',
+  '運用スタイル',
+  '記事タイトル',
+  '媒体名',
+  'URL',
+  'ひとこと紹介',
+  '有料記事',
+  '更新日',
+];
+
+const VALID_GENERAL_TOOLS = new Set([
+  'Notion',
+  'Obsidian',
+  'Appleメモ',
+  'Googleスプレッドシート',
+  'その他',
+]);
 
 const VALID_STATUSES = new Set(['published', 'draft', 'archived']);
 const STATUS_PRIORITY = { published: 3, draft: 2, archived: 1 };
@@ -839,6 +862,188 @@ function buildReviewsData(allUniqueIds, warnings) {
   return reviews;
 }
 
+function mergeDuplicateToolExample(existing, incoming) {
+  const merged = { ...existing };
+
+  if (STATUS_PRIORITY[incoming.status] > STATUS_PRIORITY[existing.status]) {
+    merged.status = incoming.status;
+  }
+
+  for (const key of ['title', 'sourceName', 'url', 'comment']) {
+    if (!merged[key] && incoming[key]) {
+      merged[key] = incoming[key];
+    }
+  }
+
+  if (merged.tool === 'その他' && incoming.tool !== 'その他') {
+    merged.tool = incoming.tool;
+  }
+
+  merged.styles = Array.from(new Set([...(existing.styles || []), ...(incoming.styles || [])]));
+  merged.isPaid = Boolean(existing.isPaid || incoming.isPaid);
+
+  if (incoming.updatedAt > existing.updatedAt) {
+    merged.updatedAt = incoming.updatedAt;
+  }
+
+  return merged;
+}
+
+function buildToolExamplesData(warnings) {
+  const emptyResult = {
+    outputToolExamples: [],
+    counts: { published: 0, draft: 0, archived: 0 },
+    rawRows: 0,
+    duplicateMergedCount: 0,
+  };
+
+  if (!fs.existsSync(TOOL_EXAMPLES_CSV_PATH)) {
+    return emptyResult;
+  }
+
+  const raw = fs.readFileSync(TOOL_EXAMPLES_CSV_PATH, 'utf8');
+  if (!raw.replace(/^\uFEFF/, '').trim()) {
+    return emptyResult;
+  }
+
+  const rows = parseCsv(raw);
+  if (rows.length === 0) {
+    return emptyResult;
+  }
+
+  const headers = rows[0].map((h) => h.trim());
+  const headerIndex = new Map();
+  headers.forEach((h, idx) => {
+    if (h) headerIndex.set(h, idx);
+  });
+
+  const missingHeaders = REQUIRED_TOOL_EXAMPLE_HEADERS.filter((h) => !headerIndex.has(h));
+  if (missingHeaders.length > 0) {
+    throw new Error(
+      `tool_examples.csv に必須ヘッダーが不足しています: ${missingHeaders.join(', ')}`
+    );
+  }
+
+  if (rows.length === 1) {
+    return emptyResult;
+  }
+
+  const getCell = (row, headerName) => {
+    const idx = headerIndex.get(headerName);
+    if (idx === undefined) return '';
+    return (row[idx] ?? '').trim();
+  };
+
+  const exampleMap = new Map();
+  let rawRows = 0;
+  let duplicateMergedCount = 0;
+
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i];
+    const rowNum = i + 1;
+    rawRows++;
+    const id = getCell(row, 'ID');
+    const context = `data/diary/tool_examples.csv line ${rowNum}${id ? ` (${id})` : ''}`;
+
+    if (!id) {
+      throw new Error(`[${context}] 「ID」が空です。`);
+    }
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(id)) {
+      throw new Error(
+        `[${context}] 「ID」は小文字英数字・ハイフン・アンダースコアのみで指定してください: "${id}"`
+      );
+    }
+
+    const status = getCell(row, 'ステータス');
+    if (!VALID_STATUSES.has(status)) {
+      throw new Error(
+        `[${context}] 「ステータス」は published / draft / archived のいずれかで指定してください: "${status}"`
+      );
+    }
+
+    const rawTool = getCell(row, 'ツール名');
+    if (!rawTool) {
+      throw new Error(`[${context}] 「ツール名」が空です。`);
+    }
+    let tool = rawTool;
+    if (!VALID_GENERAL_TOOLS.has(rawTool)) {
+      warnings.push(
+        `[${context}] 未定義のツール名 "${rawTool}" が指定されたため "その他" として扱います。`
+      );
+      tool = 'その他';
+    }
+
+    const rawStyles = getCell(row, '運用スタイル');
+    const styles = rawStyles
+      ? Array.from(
+          new Set(
+            rawStyles
+              .split('|')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          )
+        )
+      : [];
+
+    const title = getCell(row, '記事タイトル');
+    if (!title) throw new Error(`[${context}] 「記事タイトル」が空です。`);
+
+    const sourceName = getCell(row, '媒体名');
+    if (!sourceName) throw new Error(`[${context}] 「媒体名」が空です。`);
+
+    const url = parseUrl(getCell(row, 'URL'), 'URL', context, true);
+    const comment = getCell(row, 'ひとこと紹介');
+    const isPaid = parseBoolean(getCell(row, '有料記事'), '有料記事', rowNum, false);
+    const updatedAt = normalizeDate(getCell(row, '更新日'), context);
+
+    const entry = {
+      id,
+      status,
+      tool,
+      styles,
+      title,
+      sourceName,
+      url,
+      comment,
+      isPaid,
+      updatedAt,
+    };
+
+    if (exampleMap.has(id)) {
+      duplicateMergedCount++;
+      warnings.push(
+        `[tool_examples duplicate] ID "${id}" が重複しているため、空欄でない列を統合して1件にまとめます（line ${rowNum}）。`
+      );
+      exampleMap.set(id, mergeDuplicateToolExample(exampleMap.get(id), entry));
+    } else {
+      exampleMap.set(id, entry);
+    }
+  }
+
+  const counts = { published: 0, draft: 0, archived: 0 };
+  const outputToolExamples = [];
+
+  for (const item of exampleMap.values()) {
+    counts[item.status]++;
+    if (item.status === 'published' || (INCLUDE_DRAFT && item.status === 'draft')) {
+      outputToolExamples.push(item);
+    }
+  }
+
+  outputToolExamples.sort((a, b) => {
+    const dateDiff = b.updatedAt.localeCompare(a.updatedAt);
+    if (dateDiff !== 0) return dateDiff;
+    return a.title.localeCompare(b.title, 'ja');
+  });
+
+  return {
+    outputToolExamples,
+    counts,
+    rawRows,
+    duplicateMergedCount,
+  };
+}
+
 function main() {
   const warnings = [];
   const {
@@ -852,6 +1057,7 @@ function main() {
     appStoreIdCount,
   } = buildMasterData(warnings);
   const reviews = buildReviewsData(allUniqueIds, warnings);
+  const toolExamplesResult = buildToolExamplesData(warnings);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(
@@ -862,6 +1068,11 @@ function main() {
   fs.writeFileSync(
     path.join(OUT_DIR, 'reviews.json'),
     `${JSON.stringify(reviews, null, 2)}\n`,
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'tool-examples.json'),
+    `${JSON.stringify(toolExamplesResult.outputToolExamples, null, 2)}\n`,
     'utf8'
   );
 
@@ -875,6 +1086,11 @@ function main() {
   );
   console.log(
     `  出力件数: ${outputApps.length}件${INCLUDE_DRAFT ? ' (INCLUDE_DRAFT=true)' : ' (publishedのみ)'} / appStoreId抽出: ${appStoreIdCount}件 / media.json反映: ${mediaMergedCount}件 / レビュー記事リンク: ${reviews.length}件`
+  );
+  const teCounts = toolExamplesResult.counts;
+  const teTotalUnique = teCounts.published + teCounts.draft + teCounts.archived;
+  console.log(
+    `  汎用ツール実例: CSV行数: ${toolExamplesResult.rawRows}件 / ユニーク総件数: ${teTotalUnique}件 (published: ${teCounts.published}件 / draft: ${teCounts.draft}件 / archived: ${teCounts.archived}件) -> 出力: ${toolExamplesResult.outputToolExamples.length}件`
   );
   console.log(`  出力先: ${OUT_DIR}`);
 

@@ -36,11 +36,11 @@ export function Layout({ children }: { children: ReactNode }) {
   const { compareApps, noticeMessage } = useCompare();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF7F2] text-[#24201B]">
+    <div className="flex min-h-screen flex-col bg-white text-zinc-950">
       <AnalyticsAndScrollManager />
       <Header />
 
-      <main className={`flex-1 ${compareApps.length > 0 ? 'pb-24' : ''}`}>{children}</main>
+      <main className={`flex-1 ${compareApps.length > 0 ? 'pb-28' : ''}`}>{children}</main>
 
       <Footer />
 
@@ -48,7 +48,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#24201B] px-5 py-2.5 text-sm font-medium text-[#FAF7F2] shadow-lg"
+          className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
         >
           {noticeMessage}
         </div>

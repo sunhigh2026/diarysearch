@@ -62,6 +62,26 @@ export interface ReviewLink {
   isPaid: boolean;
 }
 
+export type GeneralToolName =
+  | 'Notion'
+  | 'Obsidian'
+  | 'Appleメモ'
+  | 'Googleスプレッドシート'
+  | 'その他';
+
+export interface ToolExample {
+  id: string;
+  status: DiaryStatus;
+  tool: GeneralToolName;
+  styles: string[];
+  title: string;
+  sourceName: string;
+  url: string;
+  comment: string;
+  isPaid: boolean;
+  updatedAt: string;
+}
+
 export interface ArticleSection {
   id: string;
   heading: string;

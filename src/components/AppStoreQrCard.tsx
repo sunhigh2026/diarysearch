@@ -52,8 +52,8 @@ export function AppStoreQrCard({
   if (!showOfficialQr && !generatedQr) return null;
 
   return (
-    <div className="mt-4 hidden items-center gap-3.5 rounded-2xl border border-[#EAE3D7] bg-[#FAF7F2] px-4 py-3 md:flex">
-      <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-xl border border-[#E6DFD3] bg-white p-1.5">
+    <div className="mt-5 hidden items-center gap-3.5 rounded-xl border border-zinc-200/80 bg-[#FAFAFA] px-4 py-3 md:flex">
+      <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white p-1.5">
         {showOfficialQr ? (
           <img
             src={qrImageUrl}
@@ -71,22 +71,22 @@ export function AppStoreQrCard({
               shapeRendering="crispEdges"
             >
               <rect width={generatedQr.size} height={generatedQr.size} fill="#FFFFFF" />
-              <path d={generatedQr.path} fill="#24201B" />
+              <path d={generatedQr.path} fill="#09090B" />
             </svg>
           )
         )}
       </div>
 
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#24201B]">
-          <QrCode className="h-3.5 w-3.5 text-[#C85A32]" aria-hidden="true" />
+        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-950">
+          <QrCode className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
           スマホでApp Storeを開く
         </p>
-        <p className="mt-1 text-[11px] leading-relaxed text-[#6B6258]">
+        <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
           スマホのカメラで読み取るとストアページが直接開きます。
         </p>
         {resolvedAppId && (
-          <p className="font-num mt-0.5 text-[10px] text-[#8A8075]">
+          <p className="font-num mt-0.5 text-[10px] text-zinc-400">
             App ID: {resolvedAppId}
           </p>
         )}

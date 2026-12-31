@@ -16,7 +16,7 @@ export function AdSlot({ slotId, className = '' }: AdSlotProps) {
 
   return (
     <div
-      className={`rounded-2xl border border-dashed border-[#D4C8B4] bg-[#F3EDE3]/60 px-4 py-3 text-center text-xs text-[#8A8075] ${className}`}
+      className={`rounded-xl border border-dashed border-zinc-200 bg-[#FAFAFA] px-4 py-3 text-center text-xs text-zinc-400 ${className}`}
       data-ad-client={SITE_CONFIG.adsenseClient}
       data-ad-slot={slotId}
       aria-label="スポンサーリンク"

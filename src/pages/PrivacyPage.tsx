@@ -11,16 +11,18 @@ export function PrivacyPage() {
         path="/privacy"
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <p className="text-xs font-bold tracking-wider text-[#C85A32]">PRIVACY POLICY</p>
-        <h1 className="font-display mt-1 text-3xl font-bold text-[#24201B] sm:text-4xl">
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-600">
+          Privacy Policy
+        </p>
+        <h1 className="font-display mt-1 text-3xl font-bold text-zinc-950 sm:text-4xl">
           プライバシーポリシー
         </h1>
-        <p className="font-num mt-2 text-xs text-[#8A8075]">最終改定日：2026年12月30日</p>
+        <p className="font-num mt-2 text-xs text-zinc-500">最終改定日：2026年12月30日</p>
 
-        <div className="mt-8 space-y-8 rounded-3xl border border-[#E6DFD3] bg-white p-6 text-sm leading-relaxed text-[#453E36] shadow-xs sm:p-8 sm:text-base">
+        <div className="mt-8 space-y-8 rounded-2xl border border-zinc-200/80 bg-white p-6 text-sm leading-relaxed text-zinc-700 shadow-xs sm:p-8 sm:text-[15px]">
           <section>
-            <h2 className="font-display text-xl font-bold text-[#24201B]">
+            <h2 className="font-display text-lg font-semibold text-zinc-950 sm:text-xl">
               1. 個人情報の取り扱いについて
             </h2>
             <p className="mt-2.5">
@@ -29,7 +31,7 @@ export function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-[#24201B]">
+            <h2 className="font-display text-lg font-semibold text-zinc-950 sm:text-xl">
               2. アクセス解析ツールについて（GA4）
             </h2>
             <p className="mt-2.5">
@@ -41,7 +43,7 @@ export function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-[#24201B]">
+            <h2 className="font-display text-lg font-semibold text-zinc-950 sm:text-xl">
               3. 広告配信と Cookie の利用について（将来の導入を含む）
             </h2>
             <p className="mt-2.5">
@@ -53,7 +55,7 @@ export function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-[#24201B]">
+            <h2 className="font-display text-lg font-semibold text-zinc-950 sm:text-xl">
               4. 外部リンクおよび掲載情報の免責事項
             </h2>
             <p className="mt-2.5">
@@ -65,7 +67,7 @@ export function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-[#24201B]">
+            <h2 className="font-display text-lg font-semibold text-zinc-950 sm:text-xl">
               5. 著作権・修正および削除のご連絡先
             </h2>
             <p className="mt-2.5">
@@ -75,10 +77,10 @@ export function PrivacyPage() {
               href={SITE_CONFIG.forms.correctionRequest}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#D4C8B4] bg-[#FAF7F2] px-4 py-2 text-xs font-bold text-[#24201B] hover:border-[#C85A32] hover:text-[#AE4924]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100"
             >
               修正・削除・お問い合わせフォーム
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
             </a>
           </section>
         </div>

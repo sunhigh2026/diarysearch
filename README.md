@@ -7,9 +7,10 @@
 
 - `/` — 図鑑ポータル総合トップ（`/diary` メインカード・人気フィルターショートカット・今後の追加予定）
 - `/diary` — 日記アプリコンシェルジュ（注目ピックアップ・30秒タイプ診断・開発元地域を含む10軸フィルター・おみくじ並び替え・最大3件比較）
+- `/diary/methods` — 汎用ツールで続ける日記実例（Notion・Obsidian・Appleメモ・Googleスプレッドシート等の運用実例リンク・ガイドカード・スタイル絞り込み）
 - `/diary/:id` — 個別アプリ詳細ページ（全スペック・外部リンク・App Store QR・公式埋め込み・運営者実機レビュー・みんなのレビュー記事リンク）
 - `/articles` / `/articles/:slug` — 比較・選び方コラム
-- `/about` — サイトの目的・掲載基準（日本語UI対応のみ、`/diary` では汎用ノート・手書きPDF手帳を除外）・運営者情報・中立性方針
+- `/about` — サイトの目的・掲載基準（日本語UI対応のみ、`/diary` では汎用ノート・手書きPDF手帳を除外し、別コーナー `/diary/methods` で汎用ツール実例を紹介）・運営者情報・中立性方針
 - `/privacy` — GA4・将来のAdSense広告Cookie対応プライバシーポリシー
 
 ## コマンド
@@ -29,9 +30,10 @@ npm run preview                       # ビルド成果物のプレビュー
 
 1. スプレッドシートのCSVを `data/diary/master.csv`（24列・日本語ヘッダー厳守、`開発元地域`・`料金詳細` 含む）へ上書きします。
 2. 任意のレビュー記事リンクを `data/diary/reviews.csv`（6列：`アプリID,記事タイトル,媒体名,URL,ひとこと,有料記事`）へ上書きします（空ファイルまたはヘッダーのみでもエラーになりません）。
-3. 運営者の実機レビュー本文・良かった点/注意点・将来の許可付きスクショ（`src`, `caption`, `credit`）は `data/diary/editorial-reviews.json` にアプリIDをキーとして追加します。
-4. 公式アイコン・Apple公式埋め込みURL・公式バッジ画像・QR画像・実機スクショは `data/diary/media.json` に追記します（CSV列ズレ防止のため別ファイル管理。空 `{}` や未定義IDがあってもエラーになりません）。
-5. `npm run build` を実行するとバリデーション・重複ID統合・タグ混在補正・日付正規化（`MM/DD/YYYY` -> `YYYY-MM-DD`）・`appStoreId` 抽出・`media.json` マージ・`public/sitemap.xml` 更新まで一括実行されます。`draft` 行も確認したい場合は `INCLUDE_DRAFT=true` を付けてください。
+3. 汎用ツール実例リンクを `data/diary/tool_examples.csv`（10列：`ID,ステータス,ツール名,運用スタイル,記事タイトル,媒体名,URL,ひとこと紹介,有料記事,更新日`）へ上書きします。`src/data/diary/tool-examples.json` へ変換され、空ファイルやファイル未配置でもエラーになりません（`master.csv` と同様に通常ビルドは `published` のみ、`INCLUDE_DRAFT=true` 時は `draft` も出力）。
+4. 運営者の実機レビュー本文・良かった点/注意点・将来の許可付きスクショ（`src`, `caption`, `credit`）は `data/diary/editorial-reviews.json` にアプリIDをキーとして追加します。
+5. 公式アイコン・Apple公式埋め込みURL・公式バッジ画像・QR画像・実機スクショは `data/diary/media.json` に追記します（CSV列ズレ防止のため別ファイル管理。空 `{}` や未定義IDがあってもエラーになりません）。
+6. `npm run build` を実行するとバリデーション・重複ID統合・タグ混在補正・日付正規化（`MM/DD/YYYY` -> `YYYY-MM-DD`）・`appStoreId` 抽出・`media.json` マージ・`tool-examples.json` 変換・`public/sitemap.xml` 更新まで一括実行されます。`draft` 行も確認したい場合は `INCLUDE_DRAFT=true` を付けてください。
 
 ## 公式メディア・App Store マーケティングツールの貼り付け手順
 

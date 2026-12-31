@@ -434,8 +434,14 @@ function validateMediaAssetUrl(value, fieldName, appId, warnings, { requireHttps
 
 function parseEditorialMetaFromObject(obj, contextLabel) {
   const meta = {};
-  if (typeof obj.testedOn === 'string' && obj.testedOn.trim()) {
-    meta.testedOn = normalizeDate(obj.testedOn, contextLabel);
+  const rawDate =
+    typeof obj.testedOn === 'string' && obj.testedOn.trim()
+      ? obj.testedOn
+      : typeof obj.verifiedAt === 'string' && obj.verifiedAt.trim()
+        ? obj.verifiedAt
+        : '';
+  if (rawDate) {
+    meta.testedOn = normalizeDate(rawDate, contextLabel);
   }
   if (typeof obj.verdict === 'string' && obj.verdict.trim()) {
     meta.verdict = obj.verdict.trim();
@@ -935,17 +941,21 @@ function buildMasterData(warnings) {
       let mergedFolderField = false;
       if (folderReview.reviewMarkdown) {
         app.reviewMarkdown = folderReview.reviewMarkdown;
+        if (Object.keys(folderReview.editorialMeta).length > 0) {
+          app.editorialMeta = folderReview.editorialMeta;
+        } else {
+          delete app.editorialMeta;
+        }
         mergedFolderField = true;
-      }
-      if (folderReview.screenshots.length > 0) {
-        app.screenshots = folderReview.screenshots;
-        mergedFolderField = true;
-      }
-      if (Object.keys(folderReview.editorialMeta).length > 0) {
+      } else if (Object.keys(folderReview.editorialMeta).length > 0) {
         app.editorialMeta = {
           ...(app.editorialMeta || {}),
           ...folderReview.editorialMeta,
         };
+        mergedFolderField = true;
+      }
+      if (folderReview.screenshots.length > 0) {
+        app.screenshots = folderReview.screenshots;
         mergedFolderField = true;
       }
       if (mergedFolderField) {

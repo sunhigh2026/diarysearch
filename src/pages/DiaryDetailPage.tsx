@@ -1,12 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   Globe,
   Monitor,
   Plus,
   Smartphone,
+  ZoomIn,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { AdSlot } from '../components/AdSlot';
@@ -16,6 +19,7 @@ import { AppStoreQrCard } from '../components/AppStoreQrCard';
 import { CommunityReviewsSection } from '../components/CommunityReviewsSection';
 import { MiniUiMockup } from '../components/MiniUiMockup';
 import { OperatorReviewSection } from '../components/OperatorReviewSection';
+import { ScreenshotLightbox } from '../components/ScreenshotLightbox';
 import { SeoHead } from '../components/SeoHead';
 import { isAllowedEmbedUrl, isSafeMediaUrl } from '../config/embed';
 import { SITE_CONFIG } from '../config/site';
@@ -27,6 +31,14 @@ export function DiaryDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { isSelected, toggleCompare } = useCompare();
   const [iconFailed, setIconFailed] = useState(false);
+  const [heroShotIndex, setHeroShotIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setHeroShotIndex(0);
+    setLightboxIndex(null);
+    setIconFailed(false);
+  }, [id]);
 
   const app = id ? getDiaryById(id) : undefined;
   const reviews = useMemo(() => (app ? getReviewsByAppId(app.id, 5) : []), [app]);
@@ -55,9 +67,11 @@ export function DiaryDetailPage() {
 
   const selected = isSelected(app.id);
   const canShowAppleEmbed = isAllowedEmbedUrl(app.appleEmbedUrl);
-  const firstSafeScreenshot = (app.screenshots || []).find((shot) =>
+  const safeScreenshots = (app.screenshots || []).filter((shot) =>
     isSafeMediaUrl(shot.src)
   );
+  const currentHeroIndex = safeScreenshots.length > 0 ? heroShotIndex % safeScreenshots.length : 0;
+  const activeHeroShot = safeScreenshots[currentHeroIndex];
   const hasValidIcon = isSafeMediaUrl(app.iconUrl) && !iconFailed;
 
   const specRows: Array<{ label: string; values: string[] | string; isNumeric?: boolean }> = [
@@ -100,7 +114,7 @@ export function DiaryDetailPage() {
 
         <article className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-xs sm:p-8">
           <div className="grid gap-7 md:grid-cols-12 md:items-start">
-            {/* Preview column: 1. official allowed iframe, 2. first screenshot, 3. wireframe mockup */}
+            {/* Preview column: 1. official allowed iframe, 2. compact phone-framed screenshot switcher, 3. wireframe mockup */}
             <div className="md:col-span-5">
               {canShowAppleEmbed ? (
                 <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-[#FAFAFA]">
@@ -113,27 +127,92 @@ export function DiaryDetailPage() {
                     className="h-[320px] w-full bg-white sm:h-[360px]"
                   />
                 </div>
-              ) : firstSafeScreenshot ? (
-                <figure className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-[#FAFAFA]">
-                  <img
-                    src={firstSafeScreenshot.src}
-                    alt={firstSafeScreenshot.caption || `${app.name} のスクリーンショット`}
-                    className="w-full object-cover"
-                    loading="lazy"
-                  />
-                  {(firstSafeScreenshot.caption || firstSafeScreenshot.credit) && (
-                    <figcaption className="border-t border-zinc-100 px-3 py-2 text-[11px] text-zinc-600">
-                      {firstSafeScreenshot.caption && (
-                        <span className="block font-medium text-zinc-900">
-                          {firstSafeScreenshot.caption}
-                        </span>
-                      )}
-                      {firstSafeScreenshot.credit && (
-                        <span className="block text-[10px] text-zinc-500">
-                          出典：{firstSafeScreenshot.credit}
-                        </span>
-                      )}
+              ) : activeHeroShot ? (
+                <figure className="flex flex-col items-center rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4">
+                  <div className="relative flex w-full items-center justify-center">
+                    {safeScreenshots.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroShotIndex(
+                            (currentHeroIndex - 1 + safeScreenshots.length) % safeScreenshots.length
+                          )
+                        }
+                        aria-label="前のスクリーンショットを表示"
+                        className="absolute left-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-xs transition-colors hover:bg-white hover:text-zinc-950"
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      id="hero-screenshot-trigger"
+                      onClick={() => setLightboxIndex(currentHeroIndex)}
+                      aria-label={`${activeHeroShot.caption || `${app.name} のスクリーンショット`} を拡大表示`}
+                      className="group relative overflow-hidden rounded-[22px] border border-zinc-200 bg-white p-1.5 shadow-sm transition-transform duration-200 hover:scale-[1.01]"
+                    >
+                      <img
+                        src={activeHeroShot.src}
+                        alt={activeHeroShot.caption || `${app.name} のスクリーンショット`}
+                        className="block max-h-[340px] w-auto max-w-full rounded-[16px] bg-white object-contain"
+                      />
+                      <span
+                        className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        aria-hidden="true"
+                      >
+                        <ZoomIn className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+
+                    {safeScreenshots.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroShotIndex((currentHeroIndex + 1) % safeScreenshots.length)
+                        }
+                        aria-label="次のスクリーンショットを表示"
+                        className="absolute right-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200/80 bg-white/90 text-zinc-600 shadow-xs transition-colors hover:bg-white hover:text-zinc-950"
+                      >
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+
+                  {activeHeroShot.caption && (
+                    <figcaption
+                      className="mt-3 line-clamp-1 w-full px-2 text-center text-xs text-zinc-600"
+                      title={activeHeroShot.caption}
+                    >
+                      {activeHeroShot.caption}
                     </figcaption>
+                  )}
+
+                  {safeScreenshots.length > 1 && (
+                    <div
+                      className="mt-2.5 flex items-center justify-center gap-1.5"
+                      role="tablist"
+                      aria-label="スクリーンショット切替"
+                    >
+                      {safeScreenshots.map((shot, idx) => {
+                        const isActive = idx === currentHeroIndex;
+                        return (
+                          <button
+                            key={`${shot.src}-${idx}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-label={`スクリーンショット ${idx + 1} を表示`}
+                            onClick={() => setHeroShotIndex(idx)}
+                            className={`h-2 rounded-full transition-all ${
+                              isActive
+                                ? 'w-5 bg-[var(--accent)]'
+                                : 'w-2 bg-zinc-300 hover:bg-zinc-400'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
                   )}
                 </figure>
               ) : (
@@ -335,7 +414,10 @@ export function DiaryDetailPage() {
         </section>
 
         <div className="mt-8">
-          <OperatorReviewSection app={app} />
+          <OperatorReviewSection
+            app={app}
+            onOpenLightbox={(idx) => setLightboxIndex(idx)}
+          />
         </div>
 
         <div className="mt-8">
@@ -357,6 +439,14 @@ export function DiaryDetailPage() {
           </section>
         )}
       </div>
+
+      <ScreenshotLightbox
+        screenshots={safeScreenshots}
+        activeIndex={lightboxIndex}
+        appName={app.name}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={(nextIndex) => setLightboxIndex(nextIndex)}
+      />
     </>
   );
 }

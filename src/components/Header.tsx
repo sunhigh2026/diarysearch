@@ -46,7 +46,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-[var(--paper)]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           id="nav-brand-logo"
@@ -70,7 +70,7 @@ export function Header() {
         </Link>
 
         <nav
-          className="hidden min-w-0 items-center gap-1 lg:flex"
+          className="hidden min-w-0 items-center gap-1 pr-1 lg:flex xl:gap-2"
           aria-label="メインナビゲーション"
         >
           {NAV_ITEMS.map((item) => (
@@ -79,7 +79,7 @@ export function Header() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `shrink-0 whitespace-nowrap rounded-[var(--r-btn)] px-3 py-2 text-[13px] leading-[1.3] transition-colors ${
+                `shrink-0 whitespace-nowrap rounded-[var(--r-btn)] px-2 py-2 text-[13px] leading-[1.3] transition-colors xl:px-3 ${
                   isActive
                     ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
                     : 'font-medium text-[var(--ink-2)] hover:text-[var(--accent)]'
@@ -90,14 +90,14 @@ export function Header() {
             </NavLink>
           ))}
 
-          <div ref={formsMenuRef} className="relative ml-2 shrink-0">
+          <div ref={formsMenuRef} className="relative ml-1 shrink-0 xl:ml-2">
             <button
               type="button"
               id="header-forms-toggle"
               aria-expanded={formsOpen}
               aria-haspopup="menu"
               onClick={() => setFormsOpen((prev) => !prev)}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--r-btn)] border-0 bg-transparent px-3 py-2 text-[13px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:text-[var(--accent)]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--r-btn)] border-0 bg-transparent px-2 py-2 text-[13px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:text-[var(--accent)] xl:px-3"
             >
               掲載・修正依頼
               <ChevronDown

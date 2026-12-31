@@ -21,10 +21,10 @@ export const GENRES: GenreDefinition[] = [
     status: 'live',
     badge: '公開中 v1.0',
     path: '/diary',
-    name: 'デジタル日記アプリ図鑑',
-    shortName: '日記アプリ図鑑',
+    name: '日記アプリコンシェルジュ',
+    shortName: '日記アプリコンシェルジュ',
     description:
-      '汎用ノート（Notion・Obsidian等）や手書きPDF手帳を除いた、日本語UI対応のデジタル日記・Web日記サービス専用の比較図鑑。入力スタイルやデータ保存先・出力DLまで横断比較できます。',
+      '汎用ノート（Notion・Obsidian等）や手書きPDF手帳を除いた、日本語UI対応のデジタル日記・Web日記サービス専用の比較・案内コーナー。入力スタイルやデータ保存先・出力DLまで横断比較できます。',
     shortcuts: [
       {
         label: '音声入力で書ける',

@@ -77,7 +77,7 @@ export function DiaryCatalogPage() {
     () => ({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'デジタル日記アプリ図鑑',
+      name: '日記アプリコンシェルジュ',
       url: `${SITE_CONFIG.siteUrl}/diary`,
       numberOfItems: PUBLISHED_DIGITAL_DIARIES.length,
       itemListElement: PUBLISHED_DIGITAL_DIARIES.map((app, index) => ({
@@ -93,7 +93,7 @@ export function DiaryCatalogPage() {
   return (
     <>
       <SeoHead
-        title={`デジタル日記アプリ図鑑｜${SITE_CONFIG.siteName}`}
+        title={`日記アプリコンシェルジュ｜${SITE_CONFIG.siteName}`}
         description="日本語UI対応のデジタル日記アプリ・Web日記サービスを、開発元地域・入力スタイル・データ出力・保存先・料金で比較できる検索図鑑。30秒タイプ診断と横並び比較機能付き。"
         path="/diary"
         jsonLd={itemListJsonLd}
@@ -108,12 +108,12 @@ export function DiaryCatalogPage() {
               総合トップ
             </Link>
             <span>/</span>
-            <span className="font-medium text-[#24201B]">デジタル日記アプリ図鑑</span>
+            <span className="font-medium text-[#24201B]">日記アプリコンシェルジュ</span>
           </nav>
 
           <div className="max-w-3xl">
             <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#24201B] sm:text-4xl">
-              デジタル日記アプリ図鑑
+              日記アプリコンシェルジュ
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C544B] sm:text-base">
               日本語UI対応のデジタル日記アプリ・Web日記サービスだけを厳選（汎用ノートや手書きPDF手帳は除外）。開発元地域・入力スタイル・データ出力・料金などの条件から、続けやすい一冊を比較できます。

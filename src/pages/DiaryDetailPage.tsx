@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -12,10 +12,13 @@ import {
 import { Link, useParams } from 'react-router-dom';
 import { AdSlot } from '../components/AdSlot';
 import { AppCard } from '../components/AppCard';
+import { AppleStoreButton } from '../components/AppleStoreButton';
+import { AppStoreQrCard } from '../components/AppStoreQrCard';
 import { CommunityReviewsSection } from '../components/CommunityReviewsSection';
 import { MiniUiMockup } from '../components/MiniUiMockup';
 import { OperatorReviewSection } from '../components/OperatorReviewSection';
 import { SeoHead } from '../components/SeoHead';
+import { isAllowedEmbedUrl, isSafeMediaUrl } from '../config/embed';
 import { SITE_CONFIG } from '../config/site';
 import { useCompare } from '../context/CompareContext';
 import { getDiaryById, getRelatedDiaries, getReviewsByAppId } from '../data/catalog';
@@ -24,6 +27,7 @@ import { NotFoundPage } from './NotFoundPage';
 export function DiaryDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { isSelected, toggleCompare } = useCompare();
+  const [iconFailed, setIconFailed] = useState(false);
 
   const app = id ? getDiaryById(id) : undefined;
   const reviews = useMemo(() => (app ? getReviewsByAppId(app.id, 5) : []), [app]);
@@ -51,6 +55,11 @@ export function DiaryDetailPage() {
   }
 
   const selected = isSelected(app.id);
+  const canShowAppleEmbed = isAllowedEmbedUrl(app.appleEmbedUrl);
+  const firstSafeScreenshot = (app.screenshots || []).find((shot) =>
+    isSafeMediaUrl(shot.src)
+  );
+  const hasValidIcon = isSafeMediaUrl(app.iconUrl) && !iconFailed;
 
   const specRows: Array<{ label: string; values: string[] | string; pillTone?: string }> = [
     { label: '開発元地域', values: app.origin },
@@ -67,17 +76,10 @@ export function DiaryDetailPage() {
     { label: '情報確認・更新日', values: app.lastVerified },
   ];
 
-  const externalLinks = [
-    app.urlOfficial && { label: '公式サイト', url: app.urlOfficial, icon: Globe },
-    app.urlIos && { label: 'App Store', url: app.urlIos, icon: Smartphone },
-    app.urlAndroid && { label: 'Google Play', url: app.urlAndroid, icon: Smartphone },
-    app.urlWeb && { label: 'Webアプリ', url: app.urlWeb, icon: Monitor },
-  ].filter(Boolean) as Array<{ label: string; url: string; icon: typeof Globe }>;
-
   return (
     <>
       <SeoHead
-        title={`${app.name}｜スペック・レビュー・比較｜デジタル日記アプリ図鑑`}
+        title={`${app.name}｜スペック・レビュー・比較｜日記アプリコンシェルジュ`}
         description={`${app.name}（${app.developer}・${app.origin}）の特徴、入力スタイル、対応OS、データ出力・保存先、料金体系、実機レビューと参考記事リンクをまとめた詳細ページです。`}
         path={`/diary/${app.id}`}
         jsonLd={jsonLd}
@@ -91,16 +93,53 @@ export function DiaryDetailPage() {
           <span>/</span>
           <Link to="/diary" className="inline-flex items-center gap-1 hover:text-[#AE4924]">
             <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            デジタル日記アプリ図鑑
+            日記アプリコンシェルジュ
           </Link>
           <span>/</span>
           <span className="font-medium text-[#24201B]">{app.name}</span>
         </nav>
 
         <article className="overflow-hidden rounded-3xl border border-[#E6DFD3] bg-white p-5 shadow-xs sm:p-8">
-          <div className="grid gap-6 md:grid-cols-12 md:items-center">
+          <div className="grid gap-6 md:grid-cols-12 md:items-start">
+            {/* Preview column: 1. official allowed iframe, 2. first screenshot, 3. fallback mockup */}
             <div className="md:col-span-5">
-              <MiniUiMockup app={app} size="lg" />
+              {canShowAppleEmbed ? (
+                <div className="overflow-hidden rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2]">
+                  <iframe
+                    src={app.appleEmbedUrl}
+                    title={`${app.name} 公式プレビュー`}
+                    sandbox="allow-scripts allow-same-origin allow-popups"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-[320px] w-full bg-white sm:h-[360px]"
+                  />
+                </div>
+              ) : firstSafeScreenshot ? (
+                <figure className="overflow-hidden rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2]">
+                  <img
+                    src={firstSafeScreenshot.src}
+                    alt={firstSafeScreenshot.caption || `${app.name} のスクリーンショット`}
+                    className="w-full object-cover"
+                    loading="lazy"
+                  />
+                  {(firstSafeScreenshot.caption || firstSafeScreenshot.credit) && (
+                    <figcaption className="px-3 py-2 text-[11px] text-[#5C544B]">
+                      {firstSafeScreenshot.caption && (
+                        <span className="block font-medium text-[#24201B]">
+                          {firstSafeScreenshot.caption}
+                        </span>
+                      )}
+                      {firstSafeScreenshot.credit && (
+                        <span className="block text-[10px] text-[#8A8075]">
+                          出典：{firstSafeScreenshot.credit}
+                        </span>
+                      )}
+                    </figcaption>
+                  )}
+                </figure>
+              ) : (
+                <MiniUiMockup app={app} size="lg" />
+              )}
             </div>
 
             <div className="md:col-span-7">
@@ -142,31 +181,74 @@ export function DiaryDetailPage() {
                 </span>
               </div>
 
-              <h1 className="font-display mt-3 text-2xl font-bold text-[#24201B] sm:text-3xl">
-                {app.name}
-              </h1>
-              <p className="mt-1 text-sm text-[#8A8075]">開発者：{app.developer}</p>
+              <div className="mt-3 flex items-center gap-3.5">
+                {hasValidIcon && (
+                  <img
+                    src={app.iconUrl}
+                    alt={`${app.name} アイコン`}
+                    onError={() => setIconFailed(true)}
+                    className="h-14 w-14 shrink-0 rounded-2xl border border-[#E6DFD3] bg-white object-cover shadow-xs"
+                  />
+                )}
+                <div className="min-w-0">
+                  <h1 className="font-display jp-phrase-wrap text-2xl font-bold text-[#24201B] sm:text-3xl">
+                    {app.name}
+                  </h1>
+                  <p className="mt-1 text-sm text-[#8A8075]">開発者：{app.developer}</p>
+                </div>
+              </div>
+
               <p className="mt-4 text-sm leading-relaxed text-[#453E36] sm:text-base">
                 {app.summary}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                {externalLinks.map((link) => {
-                  const Icon = link.icon;
-                  return (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#24201B] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#C85A32] sm:text-sm"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      {link.label}
-                      <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                    </a>
-                  );
-                })}
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                {app.urlOfficial && (
+                  <a
+                    href={app.urlOfficial}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#24201B] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#C85A32] sm:text-sm"
+                  >
+                    <Globe className="h-4 w-4" aria-hidden="true" />
+                    公式サイト
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </a>
+                )}
+
+                {app.urlIos && (
+                  <AppleStoreButton
+                    urlIos={app.urlIos}
+                    appName={app.name}
+                    appleBadgeImgUrl={app.appleBadgeImgUrl}
+                  />
+                )}
+
+                {app.urlAndroid && (
+                  <a
+                    href={app.urlAndroid}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#24201B] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#C85A32] sm:text-sm"
+                  >
+                    <Smartphone className="h-4 w-4" aria-hidden="true" />
+                    Google Play
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </a>
+                )}
+
+                {app.urlWeb && (
+                  <a
+                    href={app.urlWeb}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#24201B] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#C85A32] sm:text-sm"
+                  >
+                    <Monitor className="h-4 w-4" aria-hidden="true" />
+                    Webアプリ
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -191,6 +273,14 @@ export function DiaryDetailPage() {
                   )}
                 </button>
               </div>
+
+              {/* PC幅のみ：urlIosがあるアプリだけ App Store QRコード を自動表示 */}
+              <AppStoreQrCard
+                urlIos={app.urlIos}
+                appName={app.name}
+                appStoreId={app.appStoreId}
+                qrImageUrl={app.qrImageUrl}
+              />
             </div>
           </div>
         </article>

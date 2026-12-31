@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '../config/site';
 
 const NAV_ITEMS = [
   { to: '/', label: '総合トップ', end: true },
-  { to: '/diary', label: '日記アプリ図鑑', end: false },
+  { to: '/diary', label: '日記アプリコンシェルジュ', end: false },
   { to: '/articles', label: '選び方コラム', end: false },
   { to: '/about', label: 'このサイトについて', end: true },
 ];
@@ -46,17 +46,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6DFD3] bg-[#FAF7F2]/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           id="nav-brand-logo"
-          className="group flex items-center gap-2.5 text-[#24201B] focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[#24201B] focus:outline-none"
           onClick={() => {
             setMenuOpen(false);
             setFormsOpen(false);
           }}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C85A32] text-[#FAF7F2] shadow-sm transition-transform group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C85A32] text-[#FAF7F2] shadow-sm transition-transform group-hover:scale-105">
             <BookOpenText className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="flex flex-col leading-tight">
@@ -69,14 +69,15 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="メインナビゲーション">
+        {/* Breakpoint set to lg (1024px) with shrink-0 & whitespace-nowrap so right-edge button never clips */}
+        <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="メインナビゲーション">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                `shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors xl:px-3.5 xl:py-2 xl:text-sm ${
                   isActive
                     ? 'bg-[#FCEEE8] text-[#AE4924]'
                     : 'text-[#5C544B] hover:bg-[#F3EDE3] hover:text-[#24201B]'
@@ -87,18 +88,18 @@ export function Header() {
             </NavLink>
           ))}
 
-          <div ref={formsMenuRef} className="relative ml-2">
+          <div ref={formsMenuRef} className="relative ml-1.5 shrink-0 xl:ml-2">
             <button
               type="button"
               id="header-forms-toggle"
               aria-expanded={formsOpen}
               aria-haspopup="menu"
               onClick={() => setFormsOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#D4C8B4] bg-white px-4 py-1.5 text-sm font-medium text-[#24201B] transition-colors hover:border-[#C85A32] hover:text-[#AE4924]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#D4C8B4] bg-white px-3 py-1.5 text-[13px] font-medium text-[#24201B] transition-colors hover:border-[#C85A32] hover:text-[#AE4924] xl:px-4 xl:text-sm"
             >
               掲載・修正依頼
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${formsOpen ? 'rotate-180' : ''}`}
+                className={`h-3.5 w-3.5 shrink-0 transition-transform ${formsOpen ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
             </button>
@@ -106,7 +107,7 @@ export function Header() {
             {formsOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#E6DFD3] bg-white p-1.5 shadow-xl"
+                className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E6DFD3] bg-white p-1.5 shadow-xl"
               >
                 {FORM_LINKS.map((form) => (
                   <a
@@ -131,7 +132,7 @@ export function Header() {
           type="button"
           id="mobile-menu-toggle"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6DFD3] bg-white text-[#24201B] md:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6DFD3] bg-white text-[#24201B] lg:hidden"
           aria-expanded={menuOpen}
           aria-label="メニューを開閉する"
         >
@@ -141,7 +142,7 @@ export function Header() {
 
       {menuOpen && (
         <nav
-          className="border-t border-[#E6DFD3] bg-[#FAF7F2] px-4 py-3 md:hidden"
+          className="border-t border-[#E6DFD3] bg-[#FAF7F2] px-4 py-3 lg:hidden"
           aria-label="モバイルナビゲーション"
         >
           <div className="flex flex-col gap-1">

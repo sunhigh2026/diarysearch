@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { CheckCircle2, MinusCircle, PenLine } from 'lucide-react';
+import { CheckCircle2, Image as ImageIcon, MinusCircle, PenLine } from 'lucide-react';
+import { isSafeMediaUrl } from '../config/embed';
 import type { DiaryApp } from '../types/diary';
 
 function renderInlineBold(text: string): ReactNode[] {
@@ -78,7 +79,13 @@ interface OperatorReviewSectionProps {
 }
 
 export function OperatorReviewSection({ app }: OperatorReviewSectionProps) {
-  if (!app.reviewMarkdown) return null;
+  const safeScreenshots = (app.screenshots || []).filter((shot) =>
+    isSafeMediaUrl(shot.src)
+  );
+  const hasReview = Boolean(app.reviewMarkdown);
+  const hasScreenshots = safeScreenshots.length > 0;
+
+  if (!hasReview && !hasScreenshots) return null;
 
   return (
     <section
@@ -88,14 +95,18 @@ export function OperatorReviewSection({ app }: OperatorReviewSectionProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0EAE0] pb-4">
         <div className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FCEEE8] text-[#AE4924]">
-            <PenLine className="h-4 w-4" aria-hidden="true" />
+            {hasReview ? (
+              <PenLine className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ImageIcon className="h-4 w-4" aria-hidden="true" />
+            )}
           </span>
           <div>
             <h2
               id="operator-review-heading"
               className="font-display text-xl font-bold text-[#24201B]"
             >
-              運営者の実機レビュー
+              {hasReview ? '運営者の実機レビュー' : '実機スクリーンショット'}
             </h2>
             {app.editorialMeta?.testedOn && (
               <p className="font-num text-xs text-[#8A8075]">
@@ -111,13 +122,13 @@ export function OperatorReviewSection({ app }: OperatorReviewSectionProps) {
         )}
       </div>
 
-      {app.editorialMeta?.verdict && (
+      {hasReview && app.editorialMeta?.verdict && (
         <p className="mt-4 rounded-2xl bg-[#FAF7F2] px-4 py-3 text-sm font-medium leading-relaxed text-[#24201B]">
           {app.editorialMeta.verdict}
         </p>
       )}
 
-      {(app.editorialMeta?.pros?.length || app.editorialMeta?.cons?.length) && (
+      {hasReview && (app.editorialMeta?.pros?.length || app.editorialMeta?.cons?.length) && (
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {app.editorialMeta.pros && app.editorialMeta.pros.length > 0 && (
             <div className="rounded-2xl border border-[#D3E5DC] bg-[#F2F8F5] p-4">
@@ -148,14 +159,15 @@ export function OperatorReviewSection({ app }: OperatorReviewSectionProps) {
         </div>
       )}
 
-      <div className="mt-5">
-        <SimpleMarkdown markdown={app.reviewMarkdown} />
-      </div>
+      {app.reviewMarkdown && (
+        <div className="mt-5">
+          <SimpleMarkdown markdown={app.reviewMarkdown} />
+        </div>
+      )}
 
-      {/* 将来、許可付きの実機スクリーンショットを差し込むギャラリー枠 */}
-      {app.screenshots && app.screenshots.length > 0 && (
+      {hasScreenshots && (
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {app.screenshots.map((shot, idx) => (
+          {safeScreenshots.map((shot, idx) => (
             <figure
               key={`${shot.src}-${idx}`}
               className="overflow-hidden rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2]"
@@ -167,8 +179,14 @@ export function OperatorReviewSection({ app }: OperatorReviewSectionProps) {
                 loading="lazy"
               />
               <figcaption className="px-3.5 py-2.5 text-xs text-[#5C544B]">
-                <span className="block font-medium text-[#24201B]">{shot.caption}</span>
-                <span className="mt-0.5 block text-[11px] text-[#8A8075]">出典：{shot.credit}</span>
+                {shot.caption && (
+                  <span className="block font-medium text-[#24201B]">{shot.caption}</span>
+                )}
+                {shot.credit && (
+                  <span className="mt-0.5 block text-[11px] text-[#8A8075]">
+                    出典：{shot.credit}
+                  </span>
+                )}
               </figcaption>
             </figure>
           ))}

@@ -31,7 +31,7 @@ export function NotFoundPage() {
             to="/diary"
             className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C8B4] bg-white px-5 py-2.5 text-sm font-bold text-[#24201B] hover:border-[#C85A32] hover:text-[#AE4924]"
           >
-            デジタル日記アプリ図鑑へ
+            日記アプリコンシェルジュへ
           </Link>
         </div>
       </div>

@@ -57,7 +57,7 @@ export function PortalHomePage() {
     <>
       <SeoHead
         title={`${SITE_CONFIG.siteName}（${SITE_CONFIG.subBrand}）｜${SITE_CONFIG.tagline}`}
-        description="日本語UI対応のアプリ・Webサービスをジャンル別に徹底比較するシリーズ型ポータル。第1弾「デジタル日記アプリ図鑑」公開中。入力スタイル・開発元地域・データ出力・料金で検索できます。"
+        description="日本語UI対応のアプリ・Webサービスをジャンル別に徹底比較するシリーズ型ポータル。第1弾「日記アプリコンシェルジュ」公開中。入力スタイル・開発元地域・データ出力・料金で検索できます。"
         path="/"
         jsonLd={jsonLd}
       />
@@ -82,7 +82,7 @@ export function PortalHomePage() {
                 id="portal-hero-diary-cta"
                 className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#AE4924]"
               >
-                デジタル日記アプリ図鑑を開く
+                日記アプリコンシェルジュを開く
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link

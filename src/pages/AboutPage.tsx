@@ -25,7 +25,7 @@ export function AboutPage() {
               {SITE_CONFIG.siteName}（{SITE_CONFIG.subBrand}）は、ジャンルごとに厳選されたアプリ・Webサービスを「開発元地域」「入力スタイル」「データ保存先」「データ出力（エクスポート）の可否」「料金体系」「アカウント要否」などの実用的な軸で横断検索・比較できるシリーズ型ポータルサイトです。
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#453E36] sm:text-base">
-              第1弾として「デジタル日記アプリ図鑑（<Link to="/diary" className="font-medium text-[#AE4924] underline underline-offset-2">/diary</Link>）」を公開しており、今後は「学習・暗記アプリ図鑑（/study）」や「紙日記（形式=paper）」への拡張も予定しています。
+              第1弾として「日記アプリコンシェルジュ（<Link to="/diary" className="font-medium text-[#AE4924] underline underline-offset-2">/diary</Link>）」を公開しており、今後は「学習・暗記アプリ図鑑（/study）」や「紙日記（形式=paper）」への拡張も予定しています。
             </p>
           </section>
 
@@ -41,7 +41,7 @@ export function AboutPage() {
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ECD6D0] bg-[#FDF5F3] p-4">
-                <p className="font-bold text-[#9A4236]">/diary（デジタル日記アプリ図鑑）での除外対象</p>
+                <p className="font-bold text-[#9A4236]">/diary（日記アプリコンシェルジュ）での除外対象</p>
                 <p className="mt-1">
                   汎用ノート・ドキュメント管理ツール（Notion / Obsidian 等）や、手書き用PDF手帳テンプレートはv1.0では対象外としています。日付単位で記録と振り返りに特化した日記専用サービス同士の比較を分かりやすくするためです。
                 </p>

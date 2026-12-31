@@ -41,8 +41,13 @@ export interface DiaryApp {
   urlAndroid?: string;
   urlWeb?: string;
   lastVerified: string;
-  // 将来の拡張フィールド（許可付きアイコン・実機レビュー本文・スクリーンショット）
+  // 将来の拡張フィールド（公式アイコン・埋め込み・バッジ・QR・実機レビュー本文・スクリーンショット）
+  appStoreId?: string;
   iconUrl?: string;
+  appleEmbedUrl?: string;
+  appleBadgeImgUrl?: string;
+  qrImageUrl?: string;
+  hideFallbackMock?: boolean;
   reviewMarkdown?: string;
   screenshots?: DiaryScreenshot[];
   editorialMeta?: EditorialMeta;

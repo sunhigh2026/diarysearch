@@ -13,8 +13,16 @@ const REVIEWS_CSV_PATH =
   process.env.REVIEWS_CSV || path.join(ROOT_DIR, 'data', 'diary', 'reviews.csv');
 const EDITORIAL_JSON_PATH =
   process.env.EDITORIAL_JSON || path.join(ROOT_DIR, 'data', 'diary', 'editorial-reviews.json');
+const MEDIA_JSON_PATH =
+  process.env.MEDIA_JSON || path.join(ROOT_DIR, 'data', 'diary', 'media.json');
 const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data', 'diary');
 const INCLUDE_DRAFT = /^(1|true)$/i.test((process.env.INCLUDE_DRAFT || '').trim());
+
+const DEFAULT_EMBED_HOSTS = new Set([
+  'embed.apps.apple.com',
+  'apps.apple.com',
+  'tools.applemediaservices.com',
+]);
 
 const REQUIRED_MASTER_HEADERS = [
   'ID',
@@ -350,6 +358,51 @@ function loadEditorialReviews() {
   return parsed;
 }
 
+function loadMediaJson() {
+  if (!fs.existsSync(MEDIA_JSON_PATH)) {
+    return {};
+  }
+  const raw = fs.readFileSync(MEDIA_JSON_PATH, 'utf8').trim();
+  if (!raw) return {};
+  const parsed = JSON.parse(raw);
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new Error('data/diary/media.json はオブジェクト形式である必要があります。');
+  }
+  return parsed;
+}
+
+function extractAppStoreId(urlIos) {
+  if (!urlIos) return undefined;
+  const match = urlIos.match(/\/id(\d+)/);
+  return match ? match[1] : undefined;
+}
+
+function validateMediaAssetUrl(value, fieldName, appId, warnings, { requireHttps = false } = {}) {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+
+  if (!requireHttps && /^\/(?!\/)/.test(trimmed)) {
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') {
+      warnings.push(
+        `[media.json:${appId}] ${fieldName} は https:// で始まる必要があります（無視しました）: "${trimmed}"`
+      );
+      return undefined;
+    }
+    return parsed.toString();
+  } catch {
+    warnings.push(
+      `[media.json:${appId}] ${fieldName} のURL形式が不正です（無視しました）: "${trimmed}"`
+    );
+    return undefined;
+  }
+}
+
 function buildMasterData(warnings) {
   if (!fs.existsSync(MASTER_CSV_PATH)) {
     throw new Error(`master.csv が見つかりません: ${MASTER_CSV_PATH}`);
@@ -375,10 +428,13 @@ function buildMasterData(warnings) {
   }
 
   const editorialMap = loadEditorialReviews();
+  const mediaMap = loadMediaJson();
   const appMap = new Map();
   let rawDataRows = 0;
   let duplicateMergedCount = 0;
   let markdownFixCount = 0;
+  let mediaMergedCount = 0;
+  let appStoreIdCount = 0;
   const defaultCounts = {
     origin: 0,
     isFeatured: 0,
@@ -581,10 +637,108 @@ function buildMasterData(warnings) {
       }
     }
 
+    // App Store URL から appStoreId を自動抽出
+    const extractedId = extractAppStoreId(app.urlIos);
+    if (extractedId) {
+      app.appStoreId = extractedId;
+      appStoreIdCount++;
+    }
+
+    // data/diary/media.json を安全にマージ（空文字は既存値を上書きしない）
+    const media = mediaMap[id];
+    if (media && typeof media === 'object' && !Array.isArray(media)) {
+      let mergedAnyField = false;
+
+      const iconUrl = validateMediaAssetUrl(media.iconUrl, 'iconUrl', id, warnings);
+      if (iconUrl) {
+        app.iconUrl = iconUrl;
+        mergedAnyField = true;
+      }
+
+      const appleEmbedUrl = validateMediaAssetUrl(
+        media.appleEmbedUrl,
+        'appleEmbedUrl',
+        id,
+        warnings,
+        { requireHttps: true }
+      );
+      if (appleEmbedUrl) {
+        const embedHost = new URL(appleEmbedUrl).hostname.toLowerCase();
+        if (!DEFAULT_EMBED_HOSTS.has(embedHost)) {
+          warnings.push(
+            `[media.json:${id}] appleEmbedUrl のホスト "${embedHost}" は既定の ALLOWED_EMBED_HOSTS に未登録です（表示するには src/config/embed.ts へ追記してください）。`
+          );
+        }
+        app.appleEmbedUrl = appleEmbedUrl;
+        mergedAnyField = true;
+      }
+
+      const appleBadgeImgUrl = validateMediaAssetUrl(
+        media.appleBadgeImgUrl,
+        'appleBadgeImgUrl',
+        id,
+        warnings
+      );
+      if (appleBadgeImgUrl) {
+        app.appleBadgeImgUrl = appleBadgeImgUrl;
+        mergedAnyField = true;
+      }
+
+      const qrImageUrl = validateMediaAssetUrl(media.qrImageUrl, 'qrImageUrl', id, warnings);
+      if (qrImageUrl) {
+        app.qrImageUrl = qrImageUrl;
+        mergedAnyField = true;
+      }
+
+      if (Array.isArray(media.screenshots)) {
+        const validShots = media.screenshots
+          .map((shot) => {
+            if (!shot || typeof shot !== 'object') return null;
+            const src = validateMediaAssetUrl(shot.src, 'screenshots[].src', id, warnings);
+            if (!src) return null;
+            return {
+              src,
+              caption: typeof shot.caption === 'string' ? shot.caption.trim() : '',
+              credit: typeof shot.credit === 'string' ? shot.credit.trim() : '',
+            };
+          })
+          .filter(Boolean);
+        if (validShots.length > 0) {
+          app.screenshots = validShots;
+          mergedAnyField = true;
+        }
+      }
+
+      if (typeof media.reviewMarkdown === 'string' && media.reviewMarkdown.trim()) {
+        app.reviewMarkdown = media.reviewMarkdown.trim();
+        mergedAnyField = true;
+      }
+
+      if (typeof media.hideFallbackMock === 'boolean') {
+        app.hideFallbackMock = media.hideFallbackMock;
+        if (media.hideFallbackMock) {
+          mergedAnyField = true;
+        }
+      }
+
+      if (mergedAnyField) {
+        mediaMergedCount++;
+      }
+    }
+
     const shouldInclude =
       app.status === 'published' || (INCLUDE_DRAFT && app.status === 'draft');
     if (shouldInclude) {
       outputApps.push(app);
+    }
+  }
+
+  for (const mediaId of Object.keys(mediaMap)) {
+    if (mediaId.startsWith('_')) continue;
+    if (!allUniqueIds.has(mediaId)) {
+      warnings.push(
+        `[media.json] アプリID "${mediaId}" は master.csv に見つかりません（無視しました）。`
+      );
     }
   }
 
@@ -608,6 +762,8 @@ function buildMasterData(warnings) {
     rawDataRows,
     duplicateMergedCount,
     markdownFixCount,
+    mediaMergedCount,
+    appStoreIdCount,
   };
 }
 
@@ -692,6 +848,8 @@ function main() {
     rawDataRows,
     duplicateMergedCount,
     markdownFixCount,
+    mediaMergedCount,
+    appStoreIdCount,
   } = buildMasterData(warnings);
   const reviews = buildReviewsData(allUniqueIds, warnings);
 
@@ -716,7 +874,7 @@ function main() {
     `✓ build:data [diary] 完了 — CSV行数: ${rawDataRows}件 / 重複統合: ${duplicateMergedCount}件 / タグ補正: ${markdownFixCount}件 / ユニーク総件数: ${totalUnique}件 (published: ${counts.published}件 / draft: ${counts.draft}件 / archived: ${counts.archived}件)`
   );
   console.log(
-    `  出力件数: ${outputApps.length}件${INCLUDE_DRAFT ? ' (INCLUDE_DRAFT=true)' : ' (publishedのみ)'} / レビュー記事リンク: ${reviews.length}件`
+    `  出力件数: ${outputApps.length}件${INCLUDE_DRAFT ? ' (INCLUDE_DRAFT=true)' : ' (publishedのみ)'} / appStoreId抽出: ${appStoreIdCount}件 / media.json反映: ${mediaMergedCount}件 / レビュー記事リンク: ${reviews.length}件`
   );
   console.log(`  出力先: ${OUT_DIR}`);
 

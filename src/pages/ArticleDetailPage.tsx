@@ -146,7 +146,7 @@ export function ArticleDetailPage() {
             to="/diary#catalog"
             className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#AE4924]"
           >
-            デジタル日記アプリ図鑑で探す
+            日記アプリコンシェルジュで探す
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

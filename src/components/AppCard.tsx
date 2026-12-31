@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { ArrowRight, BookMarked, Check, Plus, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { isSafeMediaUrl } from '../config/embed';
 import { useCompare } from '../context/CompareContext';
 import { getReviewCountByAppId } from '../data/catalog';
 import type { DiaryApp } from '../types/diary';
@@ -9,19 +11,35 @@ interface AppCardProps {
   app: DiaryApp;
 }
 
+function getInitialMonogram(name: string): string {
+  const cleaned = name.trim();
+  if (!cleaned) return '日';
+  const chars = Array.from(cleaned);
+  const firstTwo = chars.slice(0, 2).join('');
+  return /^[A-Za-z0-9]{2}$/.test(firstTwo) ? firstTwo.toUpperCase() : chars[0];
+}
+
 export function AppCard({ app }: AppCardProps) {
   const { isSelected, toggleCompare } = useCompare();
+  const [iconFailed, setIconFailed] = useState(false);
+
   const selected = isSelected(app.id);
   const externalReviewCount = getReviewCountByAppId(app.id);
+  const hasValidIcon = isSafeMediaUrl(app.iconUrl) && !iconFailed;
+  const useCompactHeader = hasValidIcon || Boolean(app.hideFallbackMock);
+  const primaryPrice = app.pricing.find((p) => p !== '不明');
 
   return (
     <article
       className="editorial-card flex h-full flex-col overflow-hidden rounded-2xl"
       data-app-id={app.id}
     >
-      <Link to={`/diary/${app.id}`} className="block focus:outline-none">
-        <MiniUiMockup app={app} />
-      </Link>
+      {/* iconUrl 未設定 かつ hideFallbackMock=false のときのみコンパクトなタイプ別ミニUIモックを表示 */}
+      {!useCompactHeader && (
+        <Link to={`/diary/${app.id}`} className="block focus:outline-none">
+          <MiniUiMockup app={app} />
+        </Link>
+      )}
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         {/* Status / neutrality badges — Logpia uses the exact same card layout */}
@@ -65,9 +83,52 @@ export function AppCard({ app }: AppCardProps) {
           )}
         </div>
 
-        <div className="mt-2.5 flex items-start justify-between gap-2">
-          <div>
-            <h3 className="text-lg font-bold leading-snug text-[#24201B]">
+        {/* Header: iconUrlあり / hideFallbackMock時は角丸アイコン＋メタ、通常時はフル幅見出し */}
+        {useCompactHeader ? (
+          <div className="mt-3 flex items-start gap-3">
+            <Link
+              to={`/diary/${app.id}`}
+              className="shrink-0 focus:outline-none"
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              {hasValidIcon ? (
+                <img
+                  src={app.iconUrl}
+                  alt=""
+                  onError={() => setIconFailed(true)}
+                  loading="lazy"
+                  className="h-12 w-12 rounded-2xl border border-[#E6DFD3] bg-white object-cover shadow-xs"
+                />
+              ) : (
+                <span className="font-display flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E6DFD3] bg-[#F3EDE3] text-base font-bold text-[#5C544B]">
+                  {getInitialMonogram(app.name)}
+                </span>
+              )}
+            </Link>
+
+            <div className="min-w-0 flex-1">
+              <h3 className="jp-phrase-wrap text-[15px] font-bold leading-snug text-[#24201B] sm:text-base">
+                <Link
+                  to={`/diary/${app.id}`}
+                  className="transition-colors hover:text-[#AE4924]"
+                >
+                  {app.name}
+                </Link>
+              </h3>
+              <p className="mt-0.5 truncate text-xs text-[#8A8075]">
+                {app.developer}
+                {app.origin !== '不明' ? ` · ${app.origin}` : ''}
+                {primaryPrice ? ` · ${primaryPrice}` : ''}
+              </p>
+              <span className="font-num mt-1 inline-block rounded-md bg-[#F3EDE3] px-1.5 py-0.5 text-[10px] font-medium text-[#8A8075]">
+                {app.lastVerified}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-2.5">
+            <h3 className="jp-phrase-wrap text-[15px] font-bold leading-snug text-[#24201B] sm:text-base">
               <Link
                 to={`/diary/${app.id}`}
                 className="transition-colors hover:text-[#AE4924]"
@@ -75,12 +136,14 @@ export function AppCard({ app }: AppCardProps) {
                 {app.name}
               </Link>
             </h3>
-            <p className="mt-0.5 text-xs text-[#8A8075]">{app.developer}</p>
+            <div className="mt-1 flex items-center justify-between gap-2">
+              <p className="truncate text-xs text-[#8A8075]">{app.developer}</p>
+              <span className="font-num shrink-0 rounded-md bg-[#F3EDE3] px-1.5 py-0.5 text-[10px] font-medium text-[#8A8075]">
+                {app.lastVerified}
+              </span>
+            </div>
           </div>
-          <span className="font-num shrink-0 rounded-md bg-[#F3EDE3] px-1.5 py-0.5 text-[10px] font-medium text-[#8A8075]">
-            {app.lastVerified}
-          </span>
-        </div>
+        )}
 
         <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#5C544B]">
           {app.summary}

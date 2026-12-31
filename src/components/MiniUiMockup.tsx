@@ -257,12 +257,18 @@ export function MiniUiMockup({ app, size = 'sm' }: MiniUiMockupProps) {
   return (
     <div
       className={`relative overflow-hidden ${meta.bg} ${
-        size === 'lg' ? 'h-52 rounded-2xl px-6 py-5 sm:h-60' : 'h-36 rounded-t-2xl px-4 py-3.5'
+        size === 'lg' ? 'h-52 rounded-2xl px-6 py-5 sm:h-60' : 'h-28 rounded-t-2xl px-3 py-2'
       }`}
       role="img"
       aria-label={`${app.name}の画面イメージ（${meta.label}）`}
     >
-      <div className={size === 'lg' ? 'h-full scale-110 transition-transform sm:scale-125' : 'h-full'}>
+      <div
+        className={
+          size === 'lg'
+            ? 'h-full scale-110 transition-transform sm:scale-125'
+            : 'h-full origin-center scale-[0.84]'
+        }
+      >
         {variant === 'email' && <EmailMock />}
         {variant === 'ai-chat' && <AiChatMock />}
         {variant === 'checklist' && <ChecklistMock />}

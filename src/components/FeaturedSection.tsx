@@ -56,7 +56,7 @@ export function FeaturedSection({ apps }: FeaturedSectionProps) {
                 )}
               </div>
 
-              <h3 className="mt-2 text-base font-bold text-[#24201B] group-hover:text-[#AE4924]">
+              <h3 className="jp-phrase-wrap mt-2 text-[15px] font-bold leading-snug text-[#24201B] group-hover:text-[#AE4924]">
                 {app.name}
               </h3>
               <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5C544B]">

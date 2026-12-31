@@ -38,9 +38,15 @@
     color: var(--color-ink);
   }
 
-  h1, h2, h3 {
+  h1, h2 {
     text-wrap: balance;
   }
+}
+
+.jp-phrase-wrap {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .font-display {

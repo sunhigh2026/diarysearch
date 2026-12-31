@@ -16,6 +16,8 @@ export const SITE_CONFIG = {
     recommendReview: 'https://docs.google.com/forms/',
     correctionRequest: 'https://docs.google.com/forms/',
   },
+  // Apple公式バッジ画像を public/badges/ に配置した場合（例: '/badges/app-store-ja.svg'）、全iOSアプリ共通の既定画像として使用されます
+  appleBadgeDefaultUrl: '',
   gaId: import.meta.env.VITE_GA_ID?.trim() || '',
   adsenseClient: import.meta.env.VITE_ADSENSE_CLIENT?.trim() || '',
 } as const;

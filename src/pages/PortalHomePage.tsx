@@ -13,7 +13,11 @@ import { SeoHead } from '../components/SeoHead';
 import { LIVE_DIARY_GENRE, UPCOMING_GENRES } from '../config/genres';
 import { SITE_CONFIG } from '../config/site';
 import { ARTICLES } from '../data/articles';
-import { getFeaturedDiaries, PUBLISHED_DIGITAL_DIARIES } from '../data/catalog';
+import {
+  getFeaturedDiaries,
+  hasOperatorReview,
+  PUBLISHED_DIGITAL_DIARIES,
+} from '../data/catalog';
 
 export function PortalHomePage() {
   const previewApps = useMemo(() => getFeaturedDiaries(3), []);
@@ -171,6 +175,11 @@ export function PortalHomePage() {
                     >
                       <MiniUiMockup app={app} />
                       <div className="px-3 py-2.5">
+                        {hasOperatorReview(app) && (
+                          <span className="mb-1 inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
+                            実機レビューあり
+                          </span>
+                        )}
                         <p className="truncate text-xs font-semibold text-zinc-950 group-hover:text-blue-600">
                           {app.name}
                         </p>

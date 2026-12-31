@@ -20,7 +20,7 @@ import { SeoHead } from '../components/SeoHead';
 import { isAllowedEmbedUrl, isSafeMediaUrl } from '../config/embed';
 import { SITE_CONFIG } from '../config/site';
 import { useCompare } from '../context/CompareContext';
-import { getDiaryById, getRelatedDiaries, getReviewsByAppId } from '../data/catalog';
+import { getDiaryById, getRelatedDiaries, getReviewsByAppId, hasOperatorReview } from '../data/catalog';
 import { NotFoundPage } from './NotFoundPage';
 
 export function DiaryDetailPage() {
@@ -154,10 +154,10 @@ export function DiaryDetailPage() {
                     運営者開発
                   </span>
                 )}
-                {app.reviewMarkdown && (
+                {hasOperatorReview(app) && (
                   <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
-                    運営者レビューあり
+                    実機レビューあり
                   </span>
                 )}
                 {app.origin !== '不明' && (

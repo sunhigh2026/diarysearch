@@ -102,35 +102,38 @@ export function DiaryCatalogPage() {
 
       <DiarySubNav />
 
-      {/* Diary Hero with radial-faded dot grid */}
-      <section className="relative overflow-hidden border-b border-zinc-200/80 bg-white">
-        <div
-          className="hero-grid-bg pointer-events-none absolute inset-0 opacity-65"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-          <nav aria-label="パンくずリスト" className="mb-5 flex items-center gap-2 text-xs text-zinc-500">
-            <Link to="/" className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950">
-              <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+      {/* Warm Editorial Hero on --paper (no borders, no grid) */}
+      <section className="bg-[var(--paper)]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <nav
+            aria-label="パンくずリスト"
+            className="mb-6 flex items-center gap-2 text-[13px] leading-[1.3] text-[var(--ink-3)]"
+          >
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent)]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               総合トップ
             </Link>
-            <span className="text-zinc-300">/</span>
-            <span className="font-medium text-zinc-900">日記アプリコンシェルジュ</span>
+            <span>/</span>
+            <span className="font-medium text-[var(--ink-2)]">日記アプリコンシェルジュ</span>
           </nav>
 
           <div className="max-w-3xl">
-            <h1 className="font-display text-3xl font-bold leading-tight text-zinc-950 sm:text-4xl lg:text-5xl">
+            <h1 className="font-display text-[36px] font-bold leading-[1.3] text-[var(--ink)]">
               日記アプリコンシェルジュ
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+            <p className="mt-4 max-w-2xl text-[16px] leading-[1.75] text-[var(--ink-2)]">
               日本語UI対応のデジタル日記アプリ・Web日記サービスだけを厳選（汎用ノートや手書きPDF手帳は除外）。開発元地域・入力スタイル・データ出力・料金などの条件から、続けやすい一冊を比較できます。
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* THE ONE solid filled CTA button on this page */}
               <a
                 href="#quiz"
                 id="diary-cta-quiz"
-                className="group inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-800"
+                className="group inline-flex items-center gap-2 rounded-[var(--r-btn)] bg-[var(--accent)] px-6 py-3 text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90"
               >
                 30秒タイプ診断をする
                 <ArrowRight
@@ -141,30 +144,36 @@ export function DiaryCatalogPage() {
               <a
                 href="#catalog"
                 id="diary-cta-catalog"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-100"
+                className="inline-flex items-center gap-2 rounded-[var(--r-btn)] bg-transparent px-4 py-3 text-[16px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:text-[var(--accent)]"
               >
                 一覧から絞り込む
               </a>
             </div>
 
-            <dl className="mt-8 inline-flex flex-wrap items-center divide-x divide-zinc-200 border-t border-zinc-200/80 pt-5 text-sm">
-              <div className="pr-6">
-                <dt className="text-[11px] font-medium text-zinc-500">掲載中のデジタル日記</dt>
-                <dd className="font-num mt-0.5 text-xl font-semibold text-zinc-950">
+            <dl className="mt-10 flex flex-wrap items-center gap-8">
+              <div>
+                <dt className="text-[13px] font-medium leading-[1.3] text-[var(--ink-3)]">
+                  掲載中のデジタル日記
+                </dt>
+                <dd className="font-num mt-2 text-[18px] font-semibold leading-[1.3] text-[var(--ink)]">
                   {PUBLISHED_DIGITAL_DIARIES.length}
-                  <span className="ml-1 text-xs font-normal text-zinc-500">件</span>
+                  <span className="ml-1 text-[13px] font-normal text-[var(--ink-3)]">件</span>
                 </dd>
               </div>
-              <div className="px-6">
-                <dt className="text-[11px] font-medium text-zinc-500">絞り込み軸</dt>
-                <dd className="font-num mt-0.5 text-xl font-semibold text-zinc-950">
-                  10<span className="ml-1 text-xs font-normal text-zinc-500">軸＋検索</span>
+              <div>
+                <dt className="text-[13px] font-medium leading-[1.3] text-[var(--ink-3)]">
+                  絞り込み軸
+                </dt>
+                <dd className="font-num mt-2 text-[18px] font-semibold leading-[1.3] text-[var(--ink)]">
+                  10<span className="ml-1 text-[13px] font-normal text-[var(--ink-3)]">軸＋検索</span>
                 </dd>
               </div>
-              <div className="pl-6">
-                <dt className="text-[11px] font-medium text-zinc-500">横並び比較</dt>
-                <dd className="font-num mt-0.5 text-xl font-semibold text-zinc-950">
-                  最大3<span className="ml-1 text-xs font-normal text-zinc-500">件</span>
+              <div>
+                <dt className="text-[13px] font-medium leading-[1.3] text-[var(--ink-3)]">
+                  横並び比較
+                </dt>
+                <dd className="font-num mt-2 text-[18px] font-semibold leading-[1.3] text-[var(--ink)]">
+                  最大3<span className="ml-1 text-[13px] font-normal text-[var(--ink-3)]">件</span>
                 </dd>
               </div>
             </dl>
@@ -188,14 +197,14 @@ export function DiaryCatalogPage() {
         <Link
           to="/diary/methods"
           id="diary-methods-banner"
-          className="group mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-[#FAFAFA] px-4 py-3 text-xs text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-white sm:text-[13px]"
+          className="group mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-card)] bg-[var(--card)] px-6 py-5 text-[16px] leading-[1.75] text-[var(--ink-2)] shadow-[var(--shadow)] transition-transform duration-200 hover:-translate-y-0.5"
         >
           <span>
-            <span className="font-semibold text-zinc-950">専用アプリ以外で続ける選択肢：</span>
+            <span className="font-semibold text-[var(--ink)]">専用アプリ以外で続ける選択肢：</span>
             Notion・Obsidianで日記をつける人の実例を見る
           </span>
           <ArrowRight
-            className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-950"
+            className="h-4 w-4 shrink-0 text-[var(--accent)] transition-transform duration-200 group-hover:translate-x-0.5"
             aria-hidden="true"
           />
         </Link>
@@ -205,21 +214,21 @@ export function DiaryCatalogPage() {
       <section
         id="catalog"
         aria-labelledby="catalog-heading"
-        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-600">
+            <p className="text-[13px] font-semibold leading-[1.3] text-[var(--accent)]">
               Catalog
             </p>
             <h2
               id="catalog-heading"
-              className="font-display mt-1 text-2xl font-bold text-zinc-950 sm:text-3xl"
+              className="font-display mt-2 text-[24px] font-bold leading-[1.3] text-[var(--ink)]"
             >
               条件で探すデジタル日記一覧
             </h2>
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-[13px] leading-[1.75] text-[var(--ink-3)]">
             ※ 運営者開発アプリ（Logpia）も他社と同じデザイン・基準で掲載しています
           </p>
         </div>
@@ -238,12 +247,12 @@ export function DiaryCatalogPage() {
           />
 
           <div className="min-w-0 flex-1">
-            {/* Clean search & sort toolbar */}
-            <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-xs">
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <div className="relative flex-1 rounded-xl border border-zinc-200 bg-white transition-all focus-within:border-zinc-900 focus-within:ring-2 focus-within:ring-zinc-900/5">
+            {/* Search & sort toolbar (only input & select keep 1px --line border) */}
+            <div className="rounded-[var(--r-card)] bg-[var(--card)] p-5 shadow-[var(--shadow)] sm:p-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="relative flex-1">
                   <Search
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]"
                     aria-hidden="true"
                   />
                   <input
@@ -252,7 +261,7 @@ export function DiaryCatalogPage() {
                     value={filters.q}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="アプリ名・開発者・機能・特徴で検索（例：日本発 Markdown）"
-                    className="w-full rounded-xl bg-transparent py-2.5 pl-10 pr-4 text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none"
+                    className="w-full rounded-[var(--r-btn)] border border-[var(--line)] bg-[var(--paper)] py-3 pl-10 pr-4 text-[16px] leading-[1.3] text-[var(--ink)] placeholder:text-[var(--ink-3)]"
                   />
                 </div>
 
@@ -261,13 +270,13 @@ export function DiaryCatalogPage() {
                     type="button"
                     id="mobile-filter-open"
                     onClick={() => setMobileFilterOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100 lg:hidden"
+                    className="inline-flex items-center gap-2 rounded-[var(--r-btn)] border-0 bg-[var(--paper)] px-4 py-3 text-[13px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)] lg:hidden"
                   >
-                    <SlidersHorizontal className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+                    <SlidersHorizontal className="h-4 w-4 text-[var(--ink-3)]" aria-hidden="true" />
                     絞り込み
                     {activeFilterCount > 0 && (
-                      <span className="font-num rounded-full bg-zinc-950 px-1.5 py-0.5 text-[10px] text-white">
-                        {activeFilterCount}
+                      <span className="font-num font-semibold text-[var(--accent)]">
+                        ({activeFilterCount})
                       </span>
                     )}
                   </button>
@@ -279,7 +288,7 @@ export function DiaryCatalogPage() {
                     id="catalog-sort-select"
                     value={filters.sort}
                     onChange={(e) => setSort(e.target.value as SortOption)}
-                    className="rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-xs font-medium text-zinc-900 transition-colors focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/5"
+                    className="rounded-[var(--r-btn)] border border-[var(--line)] bg-[var(--card)] px-3 py-3 text-[13px] font-medium leading-[1.3] text-[var(--ink)]"
                   >
                     <option value="updated">更新日が新しい順</option>
                     <option value="name">名前順</option>
@@ -291,7 +300,7 @@ export function DiaryCatalogPage() {
                       type="button"
                       id="omikuji-reroll"
                       onClick={rerollOmikuji}
-                      className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100"
+                      className="inline-flex items-center gap-2 rounded-[var(--r-btn)] border-0 bg-[var(--accent-soft)] px-4 py-3 text-[13px] font-semibold leading-[1.3] text-[var(--accent)] transition-opacity hover:opacity-80"
                     >
                       <Dices className="h-4 w-4" aria-hidden="true" />
                       もう一度ひく
@@ -301,17 +310,17 @@ export function DiaryCatalogPage() {
                   <button
                     type="button"
                     onClick={handleCopyShareUrl}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+                    className="inline-flex items-center gap-2 rounded-[var(--r-btn)] border-0 bg-transparent px-3 py-3 text-[13px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:text-[var(--accent)]"
                     title="現在の絞り込み条件URLをコピー"
                   >
                     {copiedUrl ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
-                        <span className="text-blue-600">コピー済み</span>
+                        <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                        <span className="text-[var(--accent)]">コピー済み</span>
                       </>
                     ) : (
                       <>
-                        <Share2 className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+                        <Share2 className="h-4 w-4 text-[var(--ink-3)]" aria-hidden="true" />
                         条件をシェア
                       </>
                     )}
@@ -319,16 +328,16 @@ export function DiaryCatalogPage() {
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3">
-                <p className="font-num text-xs text-zinc-600 sm:text-sm">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <p className="font-num text-[13px] leading-[1.3] text-[var(--ink-2)]">
                   {filters.fromQuiz && (
-                    <span className="mr-1.5 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                    <span className="mr-2 rounded-[var(--r-chip)] bg-[var(--accent-soft)] px-3 py-1 font-semibold text-[var(--accent)]">
                       診断結果
                     </span>
                   )}
-                  該当 <strong className="text-base font-semibold text-zinc-950">{filteredApps.length}</strong> 件
+                  該当 <strong className="text-[18px] font-semibold text-[var(--ink)]">{filteredApps.length}</strong> 件
                   {filters.sort === 'omikuji' && filteredApps.length > 3 && (
-                    <span className="ml-1.5 text-xs text-blue-600">（ランダム3件を表示中）</span>
+                    <span className="ml-2 text-[var(--accent)]">（ランダム3件を表示中）</span>
                   )}
                 </p>
 
@@ -337,10 +346,10 @@ export function DiaryCatalogPage() {
                     key={chip.key}
                     type="button"
                     onClick={() => updateFilters(chip.remove)}
-                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-200"
+                    className="inline-flex items-center gap-1 rounded-[var(--r-chip)] border-0 bg-[var(--accent-soft)] px-3 py-1 text-[13px] font-medium leading-[1.3] text-[var(--ink)] transition-opacity hover:opacity-80"
                   >
                     <span>{chip.label}</span>
-                    <X className="h-3 w-3 text-zinc-500" aria-hidden="true" />
+                    <X className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                   </button>
                 ))}
 
@@ -349,9 +358,9 @@ export function DiaryCatalogPage() {
                     type="button"
                     id="catalog-reset-all"
                     onClick={resetFilters}
-                    className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+                    className="ml-auto inline-flex items-center gap-1 border-0 bg-transparent text-[13px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:text-[var(--accent)]"
                   >
-                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
                     すべてリセット
                   </button>
                 )}
@@ -360,24 +369,24 @@ export function DiaryCatalogPage() {
 
             {/* Cards Grid */}
             {visibleApps.length === 0 ? (
-              <div className="mt-6 rounded-2xl border border-dashed border-zinc-300 bg-[#FAFAFA] px-6 py-16 text-center">
-                <p className="text-base font-semibold text-zinc-950">
+              <div className="mt-6 rounded-[var(--r-card)] bg-[var(--card)] p-8 text-center shadow-[var(--shadow)]">
+                <p className="text-[18px] font-semibold leading-[1.3] text-[var(--ink)]">
                   条件に一致する日記アプリが見つかりませんでした
                 </p>
-                <p className="mt-2 text-sm text-zinc-500">
+                <p className="mt-3 text-[16px] leading-[1.75] text-[var(--ink-2)]">
                   こだわり機能や開発元地域の条件を少し緩めるか、検索キーワードを変更してみてください。
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+                  className="mt-6 inline-flex items-center gap-2 rounded-[var(--r-btn)] border-0 bg-[var(--accent-soft)] px-5 py-3 text-[16px] font-semibold leading-[1.3] text-[var(--accent)] transition-opacity hover:opacity-80"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   絞り込みをリセットする
                 </button>
               </div>
             ) : (
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
                 {visibleApps.map((app) => (
                   <AppCard key={app.id} app={app} />
                 ))}

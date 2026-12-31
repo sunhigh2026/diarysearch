@@ -15,6 +15,12 @@ const EDITORIAL_JSON_PATH =
   process.env.EDITORIAL_JSON || path.join(ROOT_DIR, 'data', 'diary', 'editorial-reviews.json');
 const MEDIA_JSON_PATH =
   process.env.MEDIA_JSON || path.join(ROOT_DIR, 'data', 'diary', 'media.json');
+const REVIEWS_DIR_PRIMARY =
+  process.env.REVIEWS_DIR || path.join(ROOT_DIR, 'data', 'diary', 'reviews');
+const REVIEWS_DIR_FALLBACK = process.env.REVIEWS_DIR ? null : path.join(ROOT_DIR, 'reviews');
+const PUBLIC_REVIEWS_DIR =
+  process.env.PUBLIC_REVIEWS_DIR || path.join(ROOT_DIR, 'public', 'reviews');
+const REVIEW_IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|avif)$/i;
 const TOOL_EXAMPLES_CSV_PATH =
   process.env.TOOL_EXAMPLES_CSV || path.join(ROOT_DIR, 'data', 'diary', 'tool_examples.csv');
 const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data', 'diary');
@@ -426,6 +432,178 @@ function validateMediaAssetUrl(value, fieldName, appId, warnings, { requireHttps
   }
 }
 
+function parseEditorialMetaFromObject(obj, contextLabel) {
+  const meta = {};
+  if (typeof obj.testedOn === 'string' && obj.testedOn.trim()) {
+    meta.testedOn = normalizeDate(obj.testedOn, contextLabel);
+  }
+  if (typeof obj.verdict === 'string' && obj.verdict.trim()) {
+    meta.verdict = obj.verdict.trim();
+  }
+  if (Array.isArray(obj.pros)) {
+    meta.pros = obj.pros.filter((p) => typeof p === 'string' && p.trim());
+  }
+  if (Array.isArray(obj.cons)) {
+    meta.cons = obj.cons.filter((c) => typeof c === 'string' && c.trim());
+  }
+  return meta;
+}
+
+function loadFolderReviews(warnings) {
+  const folderReviewMap = new Map();
+  const scanRoots = [REVIEWS_DIR_FALLBACK, REVIEWS_DIR_PRIMARY].filter(Boolean);
+
+  for (const root of scanRoots) {
+    if (!fs.existsSync(root)) continue;
+    const stat = fs.statSync(root);
+    if (!stat.isDirectory()) continue;
+
+    const entries = fs
+      .readdirSync(root, { withFileTypes: true })
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+    for (const dirent of entries) {
+      if (!dirent.isDirectory()) continue;
+      const appId = dirent.name;
+      if (appId.startsWith('.') || appId.startsWith('_')) continue;
+
+      if (!/^[a-z0-9][a-z0-9_-]*$/.test(appId)) {
+        warnings.push(
+          `[reviews folder] 不正なフォルダ名 "${appId}" をスキップしました（${root}）。`
+        );
+        continue;
+      }
+
+      const dirPath = path.join(root, appId);
+      const imageFiles = fs
+        .readdirSync(dirPath, { withFileTypes: true })
+        .filter((f) => f.isFile() && REVIEW_IMAGE_EXT_RE.test(f.name))
+        .map((f) => f.name)
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+      const imageFileSet = new Set(imageFiles);
+
+      const reviewJsonPath = path.join(dirPath, 'review.json');
+      const hasReviewJson = fs.existsSync(reviewJsonPath);
+
+      if (!hasReviewJson && imageFiles.length === 0) {
+        continue;
+      }
+
+      const entry = {
+        dirPath,
+        imageFiles,
+        reviewMarkdown: undefined,
+        editorialMeta: {},
+        screenshots: [],
+      };
+
+      if (hasReviewJson) {
+        const raw = fs.readFileSync(reviewJsonPath, 'utf8').replace(/^\uFEFF/, '').trim();
+        let parsed = {};
+        if (raw) {
+          parsed = JSON.parse(raw);
+          if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+            throw new Error(`${reviewJsonPath} はオブジェクト形式である必要があります。`);
+          }
+        }
+
+        if (typeof parsed.reviewMarkdown === 'string' && parsed.reviewMarkdown.trim()) {
+          entry.reviewMarkdown = parsed.reviewMarkdown.trim();
+        }
+
+        entry.editorialMeta = parseEditorialMetaFromObject(parsed, `${reviewJsonPath} (${appId})`);
+
+        if (Array.isArray(parsed.screenshots) && parsed.screenshots.length > 0) {
+          const resolvedShots = [];
+          for (const shot of parsed.screenshots) {
+            if (!shot || typeof shot !== 'object') continue;
+            const rawRef =
+              typeof shot.file === 'string' && shot.file.trim()
+                ? shot.file.trim()
+                : typeof shot.src === 'string' && shot.src.trim()
+                  ? shot.src.trim()
+                  : '';
+            if (!rawRef) continue;
+
+            let resolvedSrc;
+            if (/^https:\/\//i.test(rawRef) || /^\/(?!\/)/.test(rawRef)) {
+              resolvedSrc = validateMediaAssetUrl(rawRef, 'review.json screenshots[]', appId, warnings);
+            } else {
+              const cleaned = rawRef.replace(/^\.\//, '');
+              if (!cleaned || cleaned.includes('..') || /[\\/]/.test(cleaned)) {
+                warnings.push(
+                  `[reviews/${appId}] 不正な画像ファイル指定 "${rawRef}" をスキップしました。`
+                );
+                continue;
+              }
+              if (!imageFileSet.has(cleaned)) {
+                warnings.push(
+                  `[reviews/${appId}] 画像ファイル "${cleaned}" がフォルダ内に見つかりません（スキップしました）。`
+                );
+                continue;
+              }
+              resolvedSrc = `/reviews/${appId}/${cleaned}`;
+            }
+
+            if (resolvedSrc) {
+              resolvedShots.push({
+                src: resolvedSrc,
+                caption: typeof shot.caption === 'string' ? shot.caption.trim() : '',
+                credit: typeof shot.credit === 'string' ? shot.credit.trim() : '',
+              });
+            }
+          }
+          entry.screenshots = resolvedShots;
+        } else if (imageFiles.length > 0) {
+          entry.screenshots = imageFiles.map((file) => ({
+            src: `/reviews/${appId}/${file}`,
+            caption: '',
+            credit: '',
+          }));
+        }
+      } else if (imageFiles.length > 0) {
+        entry.screenshots = imageFiles.map((file) => ({
+          src: `/reviews/${appId}/${file}`,
+          caption: '',
+          credit: '',
+        }));
+      }
+
+      if (folderReviewMap.has(appId)) {
+        warnings.push(
+          `[reviews folder] アプリID "${appId}" が複数フォルダにあるため、${dirPath} を優先します。`
+        );
+      }
+      folderReviewMap.set(appId, entry);
+    }
+  }
+
+  return folderReviewMap;
+}
+
+function syncPublicReviewImages(folderReviewMap, allUniqueIds) {
+  const shouldSync = !Boolean(process.env.OUT_DIR) || Boolean(process.env.PUBLIC_REVIEWS_DIR);
+  if (!shouldSync) return 0;
+
+  if (fs.existsSync(PUBLIC_REVIEWS_DIR)) {
+    fs.rmSync(PUBLIC_REVIEWS_DIR, { recursive: true, force: true });
+  }
+
+  let copiedCount = 0;
+  for (const [appId, entry] of folderReviewMap.entries()) {
+    if (!allUniqueIds.has(appId)) continue;
+    if (entry.imageFiles.length === 0) continue;
+
+    const destDir = path.join(PUBLIC_REVIEWS_DIR, appId);
+    fs.mkdirSync(destDir, { recursive: true });
+    for (const file of entry.imageFiles) {
+      fs.copyFileSync(path.join(entry.dirPath, file), path.join(destDir, file));
+      copiedCount++;
+    }
+  }
+  return copiedCount;
+}
+
 function buildMasterData(warnings) {
   if (!fs.existsSync(MASTER_CSV_PATH)) {
     throw new Error(`master.csv が見つかりません: ${MASTER_CSV_PATH}`);
@@ -452,11 +630,13 @@ function buildMasterData(warnings) {
 
   const editorialMap = loadEditorialReviews();
   const mediaMap = loadMediaJson();
+  const folderReviewMap = loadFolderReviews(warnings);
   const appMap = new Map();
   let rawDataRows = 0;
   let duplicateMergedCount = 0;
   let markdownFixCount = 0;
   let mediaMergedCount = 0;
+  let folderReviewsMergedCount = 0;
   let appStoreIdCount = 0;
   const defaultCounts = {
     origin: 0,
@@ -749,6 +929,30 @@ function buildMasterData(warnings) {
       }
     }
 
+    // 1アプリ=1フォルダ形式の実機レビューをマージ（media.json / editorial-reviews.json より優先）
+    const folderReview = folderReviewMap.get(id);
+    if (folderReview) {
+      let mergedFolderField = false;
+      if (folderReview.reviewMarkdown) {
+        app.reviewMarkdown = folderReview.reviewMarkdown;
+        mergedFolderField = true;
+      }
+      if (folderReview.screenshots.length > 0) {
+        app.screenshots = folderReview.screenshots;
+        mergedFolderField = true;
+      }
+      if (Object.keys(folderReview.editorialMeta).length > 0) {
+        app.editorialMeta = {
+          ...(app.editorialMeta || {}),
+          ...folderReview.editorialMeta,
+        };
+        mergedFolderField = true;
+      }
+      if (mergedFolderField) {
+        folderReviewsMergedCount++;
+      }
+    }
+
     const shouldInclude =
       app.status === 'published' || (INCLUDE_DRAFT && app.status === 'draft');
     if (shouldInclude) {
@@ -764,6 +968,16 @@ function buildMasterData(warnings) {
       );
     }
   }
+
+  for (const reviewId of folderReviewMap.keys()) {
+    if (!allUniqueIds.has(reviewId)) {
+      warnings.push(
+        `[reviews folder] アプリID "${reviewId}" は master.csv に見つかりません（無視しました）。`
+      );
+    }
+  }
+
+  const copiedReviewImagesCount = syncPublicReviewImages(folderReviewMap, allUniqueIds);
 
   outputApps.sort((a, b) => {
     const dateDiff = b.lastVerified.localeCompare(a.lastVerified);
@@ -786,6 +1000,9 @@ function buildMasterData(warnings) {
     duplicateMergedCount,
     markdownFixCount,
     mediaMergedCount,
+    folderReviewsDetected: folderReviewMap.size,
+    folderReviewsMergedCount,
+    copiedReviewImagesCount,
     appStoreIdCount,
   };
 }
@@ -1054,6 +1271,9 @@ function main() {
     duplicateMergedCount,
     markdownFixCount,
     mediaMergedCount,
+    folderReviewsDetected,
+    folderReviewsMergedCount,
+    copiedReviewImagesCount,
     appStoreIdCount,
   } = buildMasterData(warnings);
   const reviews = buildReviewsData(allUniqueIds, warnings);
@@ -1086,6 +1306,9 @@ function main() {
   );
   console.log(
     `  出力件数: ${outputApps.length}件${INCLUDE_DRAFT ? ' (INCLUDE_DRAFT=true)' : ' (publishedのみ)'} / appStoreId抽出: ${appStoreIdCount}件 / media.json反映: ${mediaMergedCount}件 / レビュー記事リンク: ${reviews.length}件`
+  );
+  console.log(
+    `  実機レビューフォルダ: 検出: ${folderReviewsDetected}件 / マージ反映: ${folderReviewsMergedCount}件 / コピー画像: ${copiedReviewImagesCount}枚`
   );
   const teCounts = toolExamplesResult.counts;
   const teTotalUnique = teCounts.published + teCounts.draft + teCounts.archived;

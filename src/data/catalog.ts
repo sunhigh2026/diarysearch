@@ -26,15 +26,19 @@ export function getReviewCountByAppId(appId: string): number {
   return ALL_REVIEWS.filter((review) => review.appId === appId).length;
 }
 
+export function hasOperatorReview(app: DiaryApp): boolean {
+  return Boolean(app.reviewMarkdown) || Boolean(app.screenshots && app.screenshots.length > 0);
+}
+
 export function getFeaturedDiaries(limit = 4): DiaryApp[] {
   if (PUBLISHED_DIGITAL_DIARIES.length === 0) return [];
 
   const primary = PUBLISHED_DIGITAL_DIARIES.filter(
-    (app) => app.isFeatured || Boolean(app.reviewMarkdown)
+    (app) => hasOperatorReview(app) || app.isFeatured
   );
   primary.sort((a, b) => {
-    const revA = a.reviewMarkdown ? 1 : 0;
-    const revB = b.reviewMarkdown ? 1 : 0;
+    const revA = hasOperatorReview(a) ? 1 : 0;
+    const revB = hasOperatorReview(b) ? 1 : 0;
     if (revB !== revA) return revB - revA;
     const featA = a.isFeatured ? 1 : 0;
     const featB = b.isFeatured ? 1 : 0;

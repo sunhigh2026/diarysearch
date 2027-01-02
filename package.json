@@ -7,6 +7,7 @@
     "dev": "vite",
     "build:data": "node scripts/csv-to-json.mjs",
     "build:sitemap": "node scripts/generate-sitemap.mjs",
+    "fetch:icons": "node scripts/fetch-appstore-icons.mjs",
     "build": "npm run build:data && tsc --noEmit && vite build",
     "preview": "vite preview"
   },

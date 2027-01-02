@@ -44,7 +44,8 @@
     "urlOfficial": "https://diary.harukary.com/",
     "urlIos": "https://apps.apple.com/jp/app/100%E5%B9%B4%E6%97%A5%E8%A8%98-%E9%80%A3%E7%94%A8%E6%97%A5%E8%A8%98/id6778656624",
     "urlAndroid": "https://play.google.com/store/apps/details?id=app.haruclaw.hundredyeardiary&hl=ja",
-    "appStoreId": "6778656624"
+    "appStoreId": "6778656624",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/83/85/00/8385008e-7f64-25ac-ddd6-315bb31d1b0f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "10-years-diary-lft",
@@ -96,7 +97,8 @@
     "urlOfficial": "https://lft-farm.com/apps/ten-years-diary/",
     "urlIos": "https://apps.apple.com/jp/app/10%E5%B9%B4%E6%97%A5%E8%A8%98-%E6%AF%8E%E6%97%A5%E3%81%AE%E8%A8%98%E9%8C%B2%E3%81%A8%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A/id6746846382",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.lftfarm.tenyearsdiary&hl=ja",
-    "appStoreId": "6746846382"
+    "appStoreId": "6746846382",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/3c/98/c33c98bb-501e-379e-68ab-ddca32fd703e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "3gyo-nikki-seiji-nagano",
@@ -136,7 +138,8 @@
     "lastVerified": "2026-12-30",
     "urlOfficial": "https://marble.zatunen.com/index.html",
     "urlIos": "https://apps.apple.com/jp/app/3%E8%A1%8C%E6%97%A5%E8%A8%98/id1161808671",
-    "appStoreId": "1161808671"
+    "appStoreId": "1161808671",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/e4/6d/de/e46dde3c-a05c-6697-df1d-5cbac01f4597/AppIcon-0-1x_U007emarketing-0-5-0-85-220-0.png/512x512bb.jpg"
   },
   {
     "id": "three-year-diary-revedge",
@@ -181,7 +184,8 @@
     "lastVerified": "2026-12-30",
     "urlOfficial": "https://revedge.jp/three-year-diary",
     "urlIos": "https://apps.apple.com/jp/app/3%E5%B9%B4%E6%97%A5%E8%A8%98-%E5%8E%BB%E5%B9%B4%E3%81%AE%E4%BB%8A%E6%97%A5%E3%81%A8%E4%B8%A6%E3%81%B9%E3%81%A6%E8%AA%AD%E3%82%81%E3%82%8B%E6%97%A5%E8%A8%98%E5%B8%B3/id6757706879",
-    "appStoreId": "6757706879"
+    "appStoreId": "6757706879",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0c/b9/b3/0cb9b337-f3b1-79b6-04ff-cbf23676a89d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "awarefy",
@@ -227,7 +231,8 @@
     "urlIos": "https://apps.apple.com/jp/app/awarefy-ai%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC-%E8%87%AA%E5%B7%B1%E7%90%86%E8%A7%A3-%E3%82%BB%E3%83%AB%E3%83%95%E3%82%B1%E3%82%A2/id1513802951",
     "urlAndroid": "https://play.google.com/store/apps/details?id=app.awarefy.awarefyapp&hl=ja",
     "urlWeb": "https://app.awarefy.com/login",
-    "appStoreId": "1513802951"
+    "appStoreId": "1513802951",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/e2/31/a0e2314f-9d2d-218a-5b89-36aed9c7fe64/AppIcon-prod-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "cotty-days",
@@ -268,7 +273,8 @@
     "lastVerified": "2026-12-30",
     "urlOfficial": "https://www.cotty.io/days",
     "urlIos": "https://apps.apple.com/jp/app/cotty-days-3%E5%B9%B4%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA/id6776506254",
-    "appStoreId": "6776506254"
+    "appStoreId": "6776506254",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0c/fe/05/0cfe05e9-ba25-9c94-36f9-0e47febb519b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "dailytxt",
@@ -373,6 +379,7 @@
       "testedOn": "2026-12-31"
     },
     "appStoreId": "1044867788",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/cd/b0/79cdb061-bfdd-02e4-7d35-7d81d67f3974/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
     "screenshots": [
       {
         "src": "/reviews/day-one/1.png",
@@ -438,7 +445,8 @@
     "urlOfficial": "https://daybook.app/",
     "urlIos": "https://apps.apple.com/jp/app/daybook-journal-diary/id1332489182",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.bigheadtechies.diary",
-    "appStoreId": "1332489182"
+    "appStoreId": "1332489182",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/78/45/e178454f-8027-5664-834f-a40f837daee1/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "deep-journal",
@@ -533,7 +541,8 @@
     "urlOfficial": "https://diariumapp.com/en",
     "urlIos": "https://apps.apple.com/jp/app/diarium-%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA-%E5%86%99%E7%9C%9F%E6%97%A5%E8%A8%98/id1436044299",
     "urlAndroid": "https://play.google.com/store/apps/details?id=partl.Diarium&hl=ja",
-    "appStoreId": "1436044299"
+    "appStoreId": "1436044299",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/ff/40/edff40cf-c6d4-09b2-d263-081b4886858e/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "diarly",
@@ -573,7 +582,8 @@
     "priceDetail": "月500円 / 年2,300〜3,000円、AI+ 月300円（iOSストア表示）",
     "urlOfficial": "https://diarly.app/ja",
     "urlIos": "https://apps.apple.com/jp/app/diarly-%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC-%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%81%A7%E5%AE%88%E3%82%8B%E6%97%A5%E8%A8%98/id1387167765",
-    "appStoreId": "1387167765"
+    "appStoreId": "1387167765",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/01/9f/c6019fc4-83d4-e89e-f753-850c2798111d/icon-indigo-1-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "diaro",
@@ -626,7 +636,8 @@
     "urlIos": "https://apps.apple.com/jp/app/diaro-%E6%97%A5%E8%A8%98-%E3%83%A1%E3%83%A2-%E8%A8%98%E9%8C%B2/id882519460",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.pixelcrater.Diaro&hl=ja",
     "urlWeb": "https://diaroapp.com/signin",
-    "appStoreId": "882519460"
+    "appStoreId": "882519460",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/23/77/be/2377beae-9307-acd3-7fcf-6950ba0e3057/AppIcon-0-0-1x_U007emarketing-0-10-0-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "emol",
@@ -672,7 +683,8 @@
     "urlOfficial": "https://emol.jp/app/",
     "urlIos": "https://apps.apple.com/jp/app/emol-%E3%82%A8%E3%83%A2%E3%83%AB-ai%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%82%B1%E3%82%A2-%E8%AA%8D%E7%9F%A5%E8%A1%8C%E5%8B%95%E7%99%82%E6%B3%95-%E7%9D%A1%E7%9C%A0/id1342105183",
     "urlAndroid": "https://play.google.com/store/apps/details?id=jp.co.emol&hl=ja",
-    "appStoreId": "1342105183"
+    "appStoreId": "1342105183",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/af/0f/dcaf0f4c-8107-7fb7-b19f-2490dbfcffb1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "feeldiary",
@@ -713,7 +725,8 @@
     "urlOfficial": "https://kys6960.github.io/FeelDiary/",
     "urlIos": "https://apps.apple.com/jp/app/id6830363020",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.sonsuiwon.fillgrid",
-    "appStoreId": "6830363020"
+    "appStoreId": "6830363020",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/6c/40/666c4079-bce9-cb1a-69bd-837578853cdd/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "firstseed-planner",
@@ -758,7 +771,8 @@
     "lastVerified": "2026-12-30",
     "urlOfficial": "https://firstseed.io/jp/planner/",
     "urlIos": "https://apps.apple.com/jp/app/firstseed%E6%89%8B%E5%B8%B3-%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC-%E3%83%A1%E3%83%A2%E5%B8%B3/id6802022248",
-    "appStoreId": "6802022248"
+    "appStoreId": "6802022248",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/27/0f/ca/270fca00-07b7-269c-0cb9-af6b6fd6be31/planner-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "hinoto",
@@ -801,7 +815,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/hinoto-ai%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AA%E3%83%B3%E3%82%B0-%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E6%97%A5%E8%A8%98/id6751840529",
     "urlAndroid": "https://play.google.com/store/apps/details?id=ai.hinoto.android&hl=ja",
-    "appStoreId": "6751840529"
+    "appStoreId": "6751840529",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0c/7b/69/0c7b69b6-dfb8-f583-2c8a-a5559c51cdc6/hinotologo-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "journal-mandala",
@@ -896,7 +911,8 @@
     "urlOfficial": "https://journey.cloud/membership",
     "urlIos": "https://apps.apple.com/jp/app/journey-%E6%97%A5%E8%A8%98-%E3%83%8E%E3%83%BC%E3%83%88-%E8%A8%98%E9%8C%B2/id1300202543",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.journey.app",
-    "appStoreId": "1300202543"
+    "appStoreId": "1300202543",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/69/e3/a069e304-ac06-2597-2141-f8208188665a/Journey_Glass_Icon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "kokorune",
@@ -976,7 +992,8 @@
     "urlOfficial": "https://www.mylifenote.ai/ja",
     "urlIos": "https://apps.apple.com/jp/app/life-note-ai%E6%97%A5%E8%A8%98-%E6%89%8B%E5%B8%B3/id6740916037",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.lifenote.app",
-    "appStoreId": "6740916037"
+    "appStoreId": "6740916037",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/31/ad/66/31ad66dd-8981-c197-4a33-bce772d0f53f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "lifebear",
@@ -1019,7 +1036,8 @@
     "urlOfficial": "https://lifebear.com/",
     "urlIos": "https://apps.apple.com/jp/app/lifebear-%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E6%89%8B%E5%B8%B3%E3%81%A7%E4%BA%88%E5%AE%9A%E8%A1%A8%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E7%AE%A1%E7%90%86/id538340426",
     "urlAndroid": "https://play.google.com/store/apps/details?id=jp.co.lifebear&hl=ja",
-    "appStoreId": "538340426"
+    "appStoreId": "538340426",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/46/18/14461869-bf6d-63d5-846e-3d9296600c4c/AppIcons-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "logpia",
@@ -1120,7 +1138,8 @@
     "urlOfficial": "https://mynikki.life/",
     "urlIos": "https://apps.apple.com/jp/app/my%E6%97%A5%E8%A8%98-%E5%AF%9D%E3%82%8B%E3%81%BE%E3%81%885%E5%88%86%E9%96%93%E6%97%A5%E8%A8%98%E5%B8%B3/id1040960062",
     "urlAndroid": "https://play.google.com/store/apps/details?id=jp.hyperlab.mydiary&hl=ja",
-    "appStoreId": "1040960062"
+    "appStoreId": "1040960062",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5c/f2/25/5cf2254a-a6b4-ed1d-a727-0d9571879006/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "nexusdiary",
@@ -1159,7 +1178,8 @@
     "urlOfficial": "https://ryo-lab.dev/nexusdiary/",
     "urlIos": "https://apps.apple.com/jp/app/nexusdiary-%E9%96%8B%E7%99%BA%E8%80%85%E5%90%91%E3%81%91ai%E6%97%A5%E8%A8%98/id6760608268",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.nexusdiary.nexus_diary&hl=ja",
-    "appStoreId": "6760608268"
+    "appStoreId": "6760608268",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/29/76/a3/2976a367-c987-bdb0-160c-aff32b53e680/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "rednotebook",
@@ -1237,7 +1257,8 @@
     "urlIos": "https://apps.apple.com/jp/app/rosebud-ai-journal-diary/id6451135127",
     "urlAndroid": "https://play.google.com/store/apps/details?id=co.justimagine.rosebud",
     "urlWeb": "https://my.rosebud.app/",
-    "appStoreId": "6451135127"
+    "appStoreId": "6451135127",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/aa/e4/b4aae427-6327-fb16-7515-5b172664a99d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "storyie",
@@ -1284,7 +1305,8 @@
     "urlIos": "https://apps.apple.com/jp/app/storyie-ai%E6%97%A5%E8%A8%98%E5%B8%B3-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB/id6742196309",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.storyie.app&hl=ja",
     "urlWeb": "https://storyie.com/",
-    "appStoreId": "6742196309"
+    "appStoreId": "6742196309",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/68/96/be689609-6f4f-af0e-83c0-536fe4c66a29/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "wdiary",
@@ -1364,7 +1386,8 @@
     "accountRequired": "不要",
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/year-in-pixels-%E6%B0%97%E5%88%86%E6%97%A5%E8%A8%98/id1563639917",
-    "appStoreId": "1563639917"
+    "appStoreId": "1563639917",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/0e/ad/940eadcc-fb56-07fb-c920-7d2a00a89d77/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "yell-u",
@@ -1408,7 +1431,8 @@
     "urlOfficial": "https://nolty.jp/yellu/",
     "urlIos": "https://apps.apple.com/jp/app/ai%E3%81%A8%E5%AF%BE%E8%A9%B1%E3%81%A7%E3%81%A4%E3%81%A5%E3%82%8B%E6%97%A5%E8%A8%98-yell-u-%E3%82%A8%E3%83%BC%E3%83%AB-%E3%83%A6%E3%83%BC/id6754167653",
     "urlAndroid": "https://play.google.com/store/apps/details?id=jp.co.jmam.yellu.app",
-    "appStoreId": "6754167653"
+    "appStoreId": "6754167653",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/81/43/51/814351d6-cae6-359b-1e10-d7dfb06d2de5/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "kataria",
@@ -1444,7 +1468,8 @@
     "accountRequired": "不要",
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/id6832378337",
-    "appStoreId": "6832378337"
+    "appStoreId": "6832378337",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/20/1b/d9201bcd-55ff-d68c-464f-85c8e127ba72/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "kikukuma-nikki",
@@ -1488,7 +1513,8 @@
     "priceDetail": "プレミアム 月550円 / 年6,000円（別情報でPlus月400円/Pro月1,000円表記もあり要再確認）",
     "urlOfficial": "https://kikukuma.peoplenote.app/",
     "urlIos": "https://apps.apple.com/jp/app/%E3%81%8D%E3%81%8F%E3%82%AF%E3%83%9E%E6%97%A5%E8%A8%98-%E6%97%A5%E8%A8%98-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AA%E3%83%B3%E3%82%B0-ai%E9%9F%B3%E5%A3%B0%E6%97%A5%E8%A8%98/id6757602908",
-    "appStoreId": "6757602908"
+    "appStoreId": "6757602908",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/33/8f/fd/338ffddb-9d63-45ad-efc8-514ada29a01b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "grid-diary",
@@ -1537,7 +1563,8 @@
     "urlOfficial": "https://griddiaryapp.com/",
     "urlIos": "https://apps.apple.com/jp/app/%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%E6%97%A5%E8%A8%98-%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB-%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC/id1392523148",
     "urlAndroid": "https://play.google.com/store/apps/details?id=io.sumi.griddiary2&hl=ja",
-    "appStoreId": "1392523148"
+    "appStoreId": "1392523148",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/59/72/de/5972de9a-1bdc-972e-1e1c-cd7427c7c753/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "koenotane",
@@ -1575,7 +1602,8 @@
     "priceDetail": "無料のみ",
     "urlOfficial": "https://www.tamaforge.com/apps/koenotane",
     "urlIos": "https://apps.apple.com/jp/app/%E3%81%93%E3%81%88%E3%81%AE%E3%81%9F%E3%81%AD/id6812386940?platform=mac",
-    "appStoreId": "6812386940"
+    "appStoreId": "6812386940",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f0/1d/e2/f01de279-f8de-5684-97d8-4a141362da83/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "gonen-nikki",
@@ -1622,7 +1650,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E3%81%94%E3%81%AD%E3%82%93%E6%97%A5%E8%A8%98-5%E5%B9%B4%E6%97%A5%E8%A8%98-1%E8%A1%8C%E9%80%A3%E7%94%A8%E6%97%A5%E8%A8%98/id6789850580",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.furimatch.gonen&hl=ja",
-    "appStoreId": "6789850580"
+    "appStoreId": "6789850580",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/95/5d/a7/955da788-4286-b755-6a2c-1ad70e958ca5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "apple-journal",
@@ -1669,7 +1698,8 @@
     "lastVerified": "2026-12-30",
     "priceDetail": "無料のみ",
     "urlIos": "https://apps.apple.com/jp/app/%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%8A%E3%83%AB/id6447391597",
-    "appStoreId": "6447391597"
+    "appStoreId": "6447391597",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/ac/78/21ac7835-8a35-8137-b912-890e3d7f1043/journalCalistoga-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "simple-diary-komorebi",
@@ -1721,6 +1751,7 @@
     "urlIos": "https://apps.apple.com/jp/app/%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E6%97%A5%E8%A8%98-%E5%86%99%E7%9C%9F%E3%82%92%E8%B2%BC%E3%82%8C%E3%82%8B%E6%97%A5%E8%A8%98%E5%B8%B3%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC/id1388195923",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.komorebi.diary&hl=ja",
     "appStoreId": "1388195923",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/9b/6f/a59b6fa3-a945-447b-e973-be0a83987649/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
     "reviewMarkdown": "### ひとこと総評\n余計な機能を省き、文章を書いて画像を貼るだけの本当にシンプルな日記帳を求めている人に向いています。\n\n### 実際に触ってよかった点\n- **迷わず書けるシンプルな構成**：文章入力と画像添付だけで日記を作れるため、多機能なアプリが苦手な人でも扱いやすい設計です。\n- **無料でもテーマカラーを変更可能**：無料版のままでもテーマカラーを切り替えられ、最低限の見た目カスタマイズを楽しめます。\n\n### 気になった点・好みが分かれそうな点\n- **タイトル欄の境界がわかりづらい**：タイトル部分が太字になる仕様のようですが、入力欄の区切りがわかりにくく、意図せず太字になってしまう点が気になりました。\n\n### 無料版と有料プランの違い\n無料版でも文章・画像での記録とテーマカラー変更に対応しています。月額360円の有料プランにすると広告が非表示になり、バックアップデータの出力対応やテーマカラーの追加が解放されます。\n\n※検証環境：Android版／確認日：2026-12-31",
     "editorialMeta": {
       "testedOn": "2026-12-31"
@@ -1788,7 +1819,8 @@
     "urlOfficial": "https://yoobool.com/moodpress/",
     "urlIos": "https://apps.apple.com/jp/app/%E3%82%B9%E3%83%88%E3%83%AC%E3%82%B9%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-moodpress/id1552180803",
     "urlAndroid": "https://play.google.com/store/apps/details/Moodpress_Mood_Diary_Tracker?id=com.selfcare.diary.mood.tracker.moodpress&hl=ja",
-    "appStoreId": "1552180803"
+    "appStoreId": "1552180803",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/95/23/6b952396-24a2-6a3e-c08c-576dbeca9a18/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "tsubuyaki-nikki-muraoka",
@@ -1833,7 +1865,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E3%81%A4%E3%81%B6%E3%82%84%E3%81%8D%E6%97%A5%E8%A8%98-%E7%B0%A1%E5%8D%98%E3%81%AA%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA-%E4%B8%80%E8%A8%80%E6%97%A5%E8%A8%98/id1575315251",
     "urlAndroid": "https://play.google.com/store/apps/details?id=instant.diary&hl=ja",
-    "appStoreId": "1575315251"
+    "appStoreId": "1575315251",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5b/09/f4/5b09f4a2-442e-0abd-87f8-6edb9b3c07fa/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "daylio",
@@ -1888,6 +1921,7 @@
     "urlIos": "https://apps.apple.com/jp/app/%E3%83%87%E3%82%A4%E3%83%AA%E3%82%AA%E6%97%A5%E8%A8%98-%E6%B0%97%E5%88%86-%E7%BF%92%E6%85%A3-%E6%AF%8E%E6%97%A5%E3%82%92%E7%B0%A1%E5%8D%98%E3%81%AB%E8%A8%98%E9%8C%B2%E3%81%A7%E3%81%8D%E3%82%8B%E6%97%A5%E8%A8%98%E5%B8%B3/id1194023242",
     "urlAndroid": "https://play.google.com/store/apps/details?id=net.daylio&hl=ja",
     "appStoreId": "1194023242",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/16/00/6c/16006c82-8af3-d382-aeb8-ac3c282be5b9/AppIcon-green-new-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
     "reviewMarkdown": "### ひとこと総評\n文章をじっくり書くよりも、その日の気分や感情を絵文字で手軽に記録しながら習慣も管理したい人に向いています。\n\n### 実際に触ってよかった点\n- **絵文字と感情選択で直感的に記録できる**：かわいい絵文字から5段階を選び、続けて「うれしい」「心配」といった感情を選択する流れで、感情記録をメインに気軽に残せます。\n- **メモ・メディア添付と習慣トラッカー**：クイックメモ欄に日記を書き添えられるほか、画像や音声ファイルの添付、習慣トラッカー機能も備えています。\n\n### 気になった点・好みが分かれそうな点\n- **文章メインの日記には不向き**：感情や習慣の記録が中心の設計のため、長文やテキスト主体でしっかり書きたい用途には向いていません。\n\n### 無料版と有料プランの違い\n今回の確認では、5段階の絵文字・感情選択、クイックメモ、画像・音声添付、習慣トラッカー機能を利用できました。有料プランの構成や追加機能は今回のメモでは未確認です。\n\n※検証環境：Android版／確認日：2026-12-31",
     "editorialMeta": {
       "testedOn": "2026-12-31"
@@ -1948,7 +1982,8 @@
     "accountRequired": "不要",
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E3%83%9D%E3%82%B8%E3%83%86%E3%82%A3%E3%83%96%E3%83%8E%E3%83%BC%E3%83%88-%E5%B0%8F%E3%81%95%E3%81%AA%E5%B9%B8%E3%81%9B%E3%82%92%E8%A6%8B%E3%81%A4%E3%81%91%E3%82%8B%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E6%97%A5%E8%A8%98/id6739060716",
-    "appStoreId": "6739060716"
+    "appStoreId": "6739060716",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c3/26/7a/c3267a88-93c0-40d0-7442-3115b799f310/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/512x512bb.jpg"
   },
   {
     "id": "my-diary-habitics",
@@ -1996,7 +2031,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC-%E9%8D%B5%E4%BB%98%E3%81%8D%E6%97%A5%E8%A8%98%E5%B8%B3-%E5%86%99%E7%9C%9F%E3%81%A8%E6%B0%97%E5%88%86%E3%81%AE%E8%A8%98%E9%8C%B2/id6587567066",
     "urlAndroid": "https://play.google.com/store/apps/details?id=mydiary.diary.journal.lock.mood.tracker.free.secret&hl=ja",
-    "appStoreId": "6587567066"
+    "appStoreId": "6587567066",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/fd/e6/a2fde6eb-6d44-ebea-cff4-3c13019bcfe4/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "mymory",
@@ -2043,7 +2079,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%A2%E3%83%AA-%E5%BF%83%E3%82%92%E3%82%B1%E3%82%A2%E3%81%99%E3%82%8B%E6%97%A5%E8%A8%98/id6503250569",
     "urlAndroid": "https://play.google.com/store/apps/details?id=de.nuttyco.mymory&hl=ja",
-    "appStoreId": "6503250569"
+    "appStoreId": "6503250569",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/37/8d/1b378de3-2dd8-0a93-63a5-c3e828b78a8c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "my-wonderful-days",
@@ -2082,7 +2119,8 @@
     "accountRequired": "不要",
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%83%87%E3%82%A4%E3%82%BA-my-wonderful-days/id434356065",
-    "appStoreId": "434356065"
+    "appStoreId": "434356065",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/f1/91/d0f191ab-95c2-40aa-f92b-d4af9ad40a1c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "my-diary-betterapp",
@@ -2134,7 +2172,8 @@
     "urlOfficial": "https://www.betterapptech.com/products/my-diary/",
     "urlIos": "https://apps.apple.com/jp/app/my-diary-journal-with-lock/id1579321589",
     "urlAndroid": "https://play.google.com/store/apps/details?id=mydiary.journal.diary.diarywithlock.diaryjournal.secretdiary&hl=ja",
-    "appStoreId": "1579321589"
+    "appStoreId": "1579321589",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b8/ed/7e/b8ed7ef9-b84f-0810-433d-4c08b9b44186/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "hitokoto-nikki-14chars",
@@ -2174,7 +2213,8 @@
     "lastVerified": "2026-12-30",
     "priceDetail": "無料のみ",
     "urlIos": "https://apps.apple.com/jp/app/%E4%B8%80%E8%A8%80%E6%97%A5%E8%A8%98/id6763487075",
-    "appStoreId": "6763487075"
+    "appStoreId": "6763487075",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/57/45/0a574522-7862-407b-d702-aa2dade13d4a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "hikidashi-nikki",
@@ -2225,7 +2265,8 @@
     "urlOfficial": "https://www.toastplanet.com/drawerjournal",
     "urlIos": "https://apps.apple.com/jp/app/%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%97%E6%97%A5%E8%A8%98-%E3%81%A4%E3%81%B6%E3%82%84%E3%81%8D%E3%82%92%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AB%E3%81%AB%E3%82%BF%E3%82%B0%E3%81%A7%E5%88%86%E9%A1%9E-%E6%97%A5%E8%A8%98%E3%82%92%E3%83%A1%E3%83%A2/id1553585038",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.yoshidayo.drawer_diary&hl=ja",
-    "appStoreId": "1553585038"
+    "appStoreId": "1553585038",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/ff/13/87ff137d-1172-e116-9bd1-467c292fbd60/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "kansha-nikki-ryota-suzuki",
@@ -2268,7 +2309,8 @@
     "accountRequired": "不要",
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E6%84%9F%E8%AC%9D%E6%97%A5%E8%A8%98-%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86-%E3%81%84%E3%81%84%E3%81%93%E3%81%A8%E3%83%A1%E3%83%A2-%E3%83%9D%E3%82%B8%E3%83%86%E3%82%A3%E3%83%96%E8%A8%98%E9%8C%B2/id6761506070",
-    "appStoreId": "6761506070"
+    "appStoreId": "6761506070",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/45/cc/9d45cc4a-5714-ca33-1d88-515a6079d9c0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "kazoku-diary",
@@ -2311,7 +2353,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E4%BA%A4%E6%8F%9B%E6%97%A5%E8%A8%98-%E5%AE%B6%E6%97%8F%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC-%E5%AE%B6%E6%97%8F%E3%82%84%E5%A4%AB%E5%A9%A6%E3%81%AE%E5%85%B1%E6%9C%89%E3%83%8E%E3%83%BC%E3%83%88/id1528947553",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.sekky.kibunya&hl=ja",
-    "appStoreId": "1528947553"
+    "appStoreId": "1528947553",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/aa/c9/7baac97d-0839-5957-841c-800855452d86/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "jibun-home-nikki",
@@ -2350,7 +2393,8 @@
     "accountRequired": "不明",
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E8%87%AA%E5%88%86%E3%81%BB%E3%82%81%E6%97%A5%E8%A8%98/id6786305663",
-    "appStoreId": "6786305663"
+    "appStoreId": "6786305663",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/2b/d5/d92bd586-a7c0-bf97-42bb-8af3c3df9559/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "shunkan-nikki",
@@ -2400,6 +2444,7 @@
     "urlIos": "https://apps.apple.com/jp/app/%E7%9E%AC%E9%96%93%E6%97%A5%E8%A8%98-moment-diary/id352263913",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.utagoe.momentdiary&hl=ja",
     "appStoreId": "352263913",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/f4/01/8ef40106-4e20-e678-3e5e-623525f26184/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
     "reviewMarkdown": "### ひとこと総評\n140字制限でXポスト感覚のまま気負わず短文を残したい人や、ステッカー・スキンで見た目の着せ替えを楽しみたい人に向いています。\n\n### 実際に触ってよかった点\n- **Xポスト感覚で続けやすい140字制限**：短文記録に特化しているため、長文を書くプレッシャーがなく思い立った瞬間に気軽に残せます。\n- **ステッカーやスキンで高いカスタマイズ性**：ステッカーやスキンのショップが用意されており、好きなキャラクターのステッカーを貼るなど見た目を自分好みにアレンジする楽しさがあります。\n\n### 気になった点・好みが分かれそうな点\n- **長文向けではなく、出力手段はメール**：140字制限の短文仕様のためじっくり長文を書きたい人には不向きです。また、データのエクスポートはメール送信形式となっています。\n\n### 無料版と有料プランの違い\nアプリ内にはステッカーやスキンのショップが用意されています。有料プランの料金や追加機能の詳細は今回のメモでは未確認です。\n\n※検証環境：Android版／確認日：2026-12-31",
     "editorialMeta": {
       "testedOn": "2026-12-31"
@@ -2452,7 +2497,8 @@
     "urlOfficial": "https://soto-hse.jp/kokorono-note/",
     "urlIos": "https://apps.apple.com/jp/app/%E5%BF%83%E3%81%AE%E3%83%8E%E3%83%BC%E3%83%88-%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E5%BF%83%E3%82%92%E6%95%B4%E7%90%86%E3%81%99%E3%82%8B%E6%97%A5%E8%A8%98%E3%82%A2%E3%83%97%E3%83%AA/id1080831417",
     "urlAndroid": "https://play.google.com/store/apps/details?id=jp.or.sotozen_net.kokorono_note&hl=ja",
-    "appStoreId": "1080831417"
+    "appStoreId": "1080831417",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/b7/ca/5db7caf3-fdf6-41d8-f037-c7bae646c65a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
   },
   {
     "id": "nikkikun-lifelog",
@@ -2493,7 +2539,8 @@
     "urlIos": "https://apps.apple.com/jp/app/%E6%97%A5%E8%A8%98%E3%81%8F%E3%82%93/id6792252021",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.hakushinpcclub.mr_diary",
     "urlWeb": "https://diary.mr-lifelog.app/",
-    "appStoreId": "6792252021"
+    "appStoreId": "6792252021",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/a3/0f/bea30f7d-f7f2-c7de-8d8d-22fd333cd60d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   },
   {
     "id": "ten-year-diary-tenyear",
@@ -2539,7 +2586,8 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/%E6%97%A5%E8%A8%98%E5%B8%B3-10%E5%B9%B4%E6%97%A5%E8%A8%98-%E5%86%99%E7%9C%9F%E6%97%A5%E8%A8%98%E3%81%8B%E3%82%8F%E3%81%84%E3%81%84%E6%89%8B%E5%B8%B3/id695090127",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.yearsdiary.tenyear&hl=ja",
-    "appStoreId": "695090127"
+    "appStoreId": "695090127",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fc/1b/bf/fc1bbf25-9d54-e0a6-6d01-e7397dc1a377/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/512x512bb.jpg"
   },
   {
     "id": "dailybean",
@@ -2585,6 +2633,7 @@
     "lastVerified": "2026-12-30",
     "urlIos": "https://apps.apple.com/jp/app/dailybean-simplest-journal/id1553223828",
     "urlAndroid": "https://play.google.com/store/apps/details?id=com.bluesignum.bluediary&hl=ja",
-    "appStoreId": "1553223828"
+    "appStoreId": "1553223828",
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/ff/45/adff453c-9729-3773-46b2-6338d820cc10/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
   }
 ]

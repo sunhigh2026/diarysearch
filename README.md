@@ -20,6 +20,7 @@ npm install
 npm run build:data                    # publishedのみ -> src/data/diary/*.json + public/sitemap.xml
 INCLUDE_DRAFT=true npm run build:data # draftも含めてプレビュー変換
 npm run build:sitemap                 # public/sitemap.xml のみ再生成したい場合
+npm run fetch:icons                   # App Store URLからアイコンURLを media.json へ一括取得
 npm run build                         # build:data + tsc --noEmit + vite build
 INCLUDE_DRAFT=true npm run build      # draft含むプレビュービルド
 npm run dev                           # 開発サーバー起動

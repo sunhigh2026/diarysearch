@@ -7,5 +7,152 @@
     "screenshots": [],
     "reviewMarkdown": "",
     "hideFallbackMock": false
+  },
+  "storyie": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/68/96/be689609-6f4f-af0e-83c0-536fe4c66a29/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "kikukuma-nikki": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/33/8f/fd/338ffddb-9d63-45ad-efc8-514ada29a01b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "hitokoto-nikki-14chars": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0a/57/45/0a574522-7862-407b-d702-aa2dade13d4a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "shunkan-nikki": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/f4/01/8ef40106-4e20-e678-3e5e-623525f26184/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "yell-u": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/81/43/51/814351d6-cae6-359b-1e10-d7dfb06d2de5/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+  },
+  "lifebear": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/46/18/14461869-bf6d-63d5-846e-3d9296600c4c/AppIcons-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg"
+  },
+  "my-nikki-anysense": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5c/f2/25/5cf2254a-a6b4-ed1d-a727-0d9571879006/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/512x512bb.jpg"
+  },
+  "10-years-diary-lft": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/3c/98/c33c98bb-501e-379e-68ab-ddca32fd703e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+  },
+  "simple-diary-komorebi": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/9b/6f/a59b6fa3-a945-447b-e973-be0a83987649/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+  },
+  "100-years-diary-harukary": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/83/85/00/8385008e-7f64-25ac-ddd6-315bb31d1b0f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "tsubuyaki-nikki-muraoka": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5b/09/f4/5b09f4a2-442e-0abd-87f8-6edb9b3c07fa/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+  },
+  "awarefy": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/e2/31/a0e2314f-9d2d-218a-5b89-36aed9c7fe64/AppIcon-prod-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+  },
+  "firstseed-planner": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/27/0f/ca/270fca00-07b7-269c-0cb9-af6b6fd6be31/planner-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "kazoku-diary": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/aa/c9/7baac97d-0839-5957-841c-800855452d86/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+  },
+  "hinoto": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0c/7b/69/0c7b69b6-dfb8-f583-2c8a-a5559c51cdc6/hinotologo-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "apple-journal": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/ac/78/21ac7835-8a35-8137-b912-890e3d7f1043/journalCalistoga-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "grid-diary": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/59/72/de/5972de9a-1bdc-972e-1e1c-cd7427c7c753/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg"
+  },
+  "my-diary-habitics": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/fd/e6/a2fde6eb-6d44-ebea-cff4-3c13019bcfe4/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+  },
+  "ten-year-diary-tenyear": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fc/1b/bf/fc1bbf25-9d54-e0a6-6d01-e7397dc1a377/AppIcon-0-0-1x_U007emarketing-0-11-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "gonen-nikki": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/95/5d/a7/955da788-4286-b755-6a2c-1ad70e958ca5/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "three-year-diary-revedge": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0c/b9/b3/0cb9b337-f3b1-79b6-04ff-cbf23676a89d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "cotty-days": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0c/fe/05/0cfe05e9-ba25-9c94-36f9-0e47febb519b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "positive-note": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c3/26/7a/c3267a88-93c0-40d0-7442-3115b799f310/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/512x512bb.jpg"
+  },
+  "kansha-nikki-ryota-suzuki": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/45/cc/9d45cc4a-5714-ca33-1d88-515a6079d9c0/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "jibun-home-nikki": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/2b/d5/d92bd586-a7c0-bf97-42bb-8af3c3df9559/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "3gyo-nikki-seiji-nagano": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/e4/6d/de/e46dde3c-a05c-6697-df1d-5cbac01f4597/AppIcon-0-1x_U007emarketing-0-5-0-85-220-0.png/512x512bb.jpg"
+  },
+  "emol": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/af/0f/dcaf0f4c-8107-7fb7-b19f-2490dbfcffb1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+  },
+  "dailybean": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/ff/45/adff453c-9729-3773-46b2-6338d820cc10/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+  },
+  "moodpress": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/95/23/6b952396-24a2-6a3e-c08c-576dbeca9a18/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg"
+  },
+  "year-in-pixels-mert-vardar": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/0e/ad/940eadcc-fb56-07fb-c920-7d2a00a89d77/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "day-one": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/79/cd/b0/79cdb061-bfdd-02e4-7d35-7d81d67f3974/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "journey": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/69/e3/a069e304-ac06-2597-2141-f8208188665a/Journey_Glass_Icon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
+  },
+  "diarium": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/ff/40/edff40cf-c6d4-09b2-d263-081b4886858e/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "daylio": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/16/00/6c/16006c82-8af3-d382-aeb8-ac3c282be5b9/AppIcon-green-new-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "hikidashi-nikki": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/ff/13/87ff137d-1172-e116-9bd1-467c292fbd60/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "my-diary-betterapp": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b8/ed/7e/b8ed7ef9-b84f-0810-433d-4c08b9b44186/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "diaro": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/23/77/be/2377beae-9307-acd3-7fcf-6950ba0e3057/AppIcon-0-0-1x_U007emarketing-0-10-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "daybook": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/78/45/e178454f-8027-5664-834f-a40f837daee1/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg"
+  },
+  "mymory": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/37/8d/1b378de3-2dd8-0a93-63a5-c3e828b78a8c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "kokoro-no-note": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/b7/ca/5db7caf3-fdf6-41d8-f037-c7bae646c65a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+  },
+  "diarly": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/01/9f/c6019fc4-83d4-e89e-f753-850c2798111d/icon-indigo-1-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
+  },
+  "my-wonderful-days": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/f1/91/d0f191ab-95c2-40aa-f92b-d4af9ad40a1c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+  },
+  "rosebud": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/aa/e4/b4aae427-6327-fb16-7515-5b172664a99d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+  },
+  "life-note": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/31/ad/66/31ad66dd-8981-c197-4a33-bce772d0f53f/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "feeldiary": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/6c/40/666c4079-bce9-cb1a-69bd-837578853cdd/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+  },
+  "nikkikun-lifelog": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/a3/0f/bea30f7d-f7f2-c7de-8d8d-22fd333cd60d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "nexusdiary": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/29/76/a3/2976a367-c987-bdb0-160c-aff32b53e680/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+  },
+  "koenotane": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f0/1d/e2/f01de279-f8de-5684-97d8-4a141362da83/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+  },
+  "kataria": {
+    "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/20/1b/d9201bcd-55ff-d68c-464f-85c8e127ba72/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
   }
 }

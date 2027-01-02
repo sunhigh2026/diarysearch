@@ -25,6 +25,7 @@ function buildSearchableText(app: DiaryApp): string {
     ...app.features,
     ...app.pricing,
     app.priceDetail ?? '',
+    app.paidFeatures ?? '',
     app.accountRequired,
   ]
     .join(' ')
@@ -46,6 +47,7 @@ export function filterApps(apps: DiaryApp[], state: CatalogFilterState): DiaryAp
       }
     }
 
+    if (state.mediumFilter !== 'all' && app.medium !== state.mediumFilter) return false;
     if (state.origin && app.origin !== state.origin) return false;
     if (!matchesAny(app.mainTypes, state.mainTypes)) return false;
     if (!matchesAny(app.inputStyles, state.inputStyles)) return false;
@@ -101,6 +103,7 @@ export function sortApps(
 
 export function countActiveFilters(state: CatalogFilterState): number {
   return (
+    (state.mediumFilter !== 'all' ? 1 : 0) +
     (state.origin ? 1 : 0) +
     state.mainTypes.length +
     state.inputStyles.length +
@@ -164,6 +167,14 @@ export function getActiveFilterChips(state: CatalogFilterState): ActiveChip[] {
       key: `q:${state.q}`,
       label: `検索: ${state.q.trim()}`,
       remove: (prev) => ({ ...prev, q: '' }),
+    });
+  }
+
+  if (state.mediumFilter !== 'all') {
+    chips.push({
+      key: `medium:${state.mediumFilter}`,
+      label: state.mediumFilter === 'general' ? '形式: 汎用ツール' : '形式: 日記専用アプリ',
+      remove: (prev) => ({ ...prev, mediumFilter: 'all' }),
     });
   }
 

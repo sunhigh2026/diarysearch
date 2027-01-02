@@ -177,7 +177,7 @@ export function PortalHomePage() {
                       <div className="px-3 py-2.5">
                         {hasOperatorReview(app) && (
                           <span className="mb-1 inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
-                            実機レビューあり
+                            使ってみたメモ
                           </span>
                         )}
                         <p className="truncate text-xs font-semibold text-zinc-950 group-hover:text-blue-600">
@@ -235,7 +235,7 @@ export function PortalHomePage() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700">
                 <BookOpen className="h-3 w-3 text-blue-600" aria-hidden="true" />
-                選び方コラム
+                日記Tips・コラム
               </span>
               <h2
                 id="portal-column-heading"
@@ -248,10 +248,10 @@ export function PortalHomePage() {
               </p>
             </div>
             <Link
-              to={`/articles/${latestArticle.slug}`}
+              to="/diary/tips"
               className="group inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-5 py-2.5 text-xs font-medium text-zinc-950 transition-colors hover:border-zinc-900 hover:bg-zinc-950 hover:text-white sm:text-sm"
             >
-              記事を読む
+              Tips・コラムを見る
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"

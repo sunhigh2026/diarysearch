@@ -67,13 +67,13 @@ function FilterGroups({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[16px] font-semibold leading-[1.3] text-[var(--ink)]">
-          <SlidersHorizontal className="h-4 w-4 text-[var(--ink-3)]" aria-hidden="true" />
+    <div className="space-y-5">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 text-sm font-semibold text-zinc-950">
+          <SlidersHorizontal className="h-4 w-4 text-zinc-500" aria-hidden="true" />
           <span>詳細絞り込み</span>
           {activeCount > 0 && (
-            <span className="font-num rounded-[var(--r-chip)] bg-[var(--accent-soft)] px-2 py-1 text-[13px] font-semibold leading-[1.3] text-[var(--accent)]">
+            <span className="font-num rounded-full bg-zinc-950 px-2 py-0.5 text-[11px] font-semibold text-white">
               {activeCount}
             </span>
           )}
@@ -82,9 +82,9 @@ function FilterGroups({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 border-0 bg-transparent text-[13px] font-medium leading-[1.3] text-[var(--ink-3)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
             クリア
           </button>
         )}
@@ -92,11 +92,9 @@ function FilterGroups({
 
       {/* Origin filter */}
       <div>
-        <p className="mb-2 text-[13px] font-semibold leading-[1.3] text-[var(--ink-2)]">
-          開発元地域
-        </p>
+        <p className="mb-2 text-xs font-medium text-zinc-500">開発元地域</p>
         <div
-          className="flex flex-wrap items-center gap-1 rounded-[var(--r-btn)] bg-[var(--paper)] p-1"
+          className="flex flex-wrap gap-1 rounded-xl border border-zinc-200/80 bg-zinc-100 p-1"
           role="group"
           aria-label="開発元地域"
         >
@@ -109,10 +107,10 @@ function FilterGroups({
                 id={`filter-origin-${opt.value || 'all'}`}
                 aria-pressed={active}
                 onClick={() => onSetOrigin(opt.value)}
-                className={`whitespace-nowrap rounded-[var(--r-btn)] border-0 px-2 py-2 text-[13px] font-medium leading-[1.3] transition-colors grow ${
+                className={`grow whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-medium transition-all ${
                   active
-                    ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
-                    : 'bg-transparent text-[var(--ink-2)] hover:text-[var(--ink)]'
+                    ? 'bg-zinc-950 text-white shadow-xs'
+                    : 'text-zinc-600 hover:bg-white/70 hover:text-zinc-950'
                 }`}
               >
                 {opt.label}
@@ -123,65 +121,65 @@ function FilterGroups({
       </div>
 
       {/* Quick boolean switches */}
-      <div className="space-y-2">
-        <label className="flex cursor-pointer items-center justify-between gap-2 rounded-[var(--r-btn)] bg-[var(--paper)] px-4 py-3 text-[13px] leading-[1.3] text-[var(--ink)]">
+      <div className="divide-y divide-zinc-100 rounded-xl border border-zinc-200/80 bg-white px-3.5 py-1">
+        <label className="flex cursor-pointer items-center justify-between gap-2 py-2.5 text-[13px] text-zinc-900">
           <span className="font-medium">アカウント不要のみ</span>
           <input
             type="checkbox"
             id="filter-no-account"
             checked={filters.noAccountOnly}
             onChange={() => onToggleBool('noAccountOnly')}
-            className="h-4 w-4 accent-[var(--accent)]"
+            className="h-4 w-4 rounded border-zinc-300 accent-zinc-950"
           />
         </label>
-        <label className="flex cursor-pointer items-center justify-between gap-2 rounded-[var(--r-btn)] bg-[var(--paper)] px-4 py-3 text-[13px] leading-[1.3] text-[var(--ink)]">
+        <label className="flex cursor-pointer items-center justify-between gap-2 py-2.5 text-[13px] text-zinc-900">
           <span className="font-medium">個人開発のみ</span>
           <input
             type="checkbox"
             id="filter-indie"
             checked={filters.indieOnly}
             onChange={() => onToggleBool('indieOnly')}
-            className="h-4 w-4 accent-[var(--accent)]"
+            className="h-4 w-4 rounded border-zinc-300 accent-zinc-950"
           />
         </label>
       </div>
 
       {/* Multi-select taxonomy groups */}
-      <div className="space-y-5">
+      <div className="divide-y divide-zinc-200/70">
         {FILTER_GROUPS.map((group) => {
           const isOpen = openMap[group.key] || filters[group.key].length > 0;
           const selectedCount = filters[group.key].length;
 
           return (
-            <div key={group.key}>
+            <div key={group.key} className="py-3.5 first:pt-1">
               <button
                 type="button"
                 onClick={() => toggleGroup(group.key)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-2 border-0 bg-transparent text-left"
+                className="flex w-full items-center justify-between gap-2 text-left"
               >
-                <span className="flex flex-wrap items-center gap-2 text-[13px] font-semibold leading-[1.3] text-[var(--ink)]">
+                <span className="flex items-center gap-1.5 text-[13px] font-semibold text-zinc-900">
                   {group.title}
                   {group.modeNote && (
-                    <span className="font-normal text-[var(--ink-3)]">
+                    <span className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-zinc-500">
                       {group.modeNote}
                     </span>
                   )}
                   {selectedCount > 0 && (
-                    <span className="font-num font-semibold text-[var(--accent)]">
-                      ({selectedCount})
+                    <span className="font-num rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700">
+                      {selectedCount}
                     </span>
                   )}
                 </span>
                 {isOpen ? (
-                  <ChevronUp className="h-4 w-4 shrink-0 text-[var(--ink-3)]" aria-hidden="true" />
+                  <ChevronUp className="h-4 w-4 text-zinc-400" aria-hidden="true" />
                 ) : (
-                  <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ink-3)]" aria-hidden="true" />
+                  <ChevronDown className="h-4 w-4 text-zinc-400" aria-hidden="true" />
                 )}
               </button>
 
               {isOpen && (
-                <div className="mt-3 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {group.options.map((opt) => {
                     const checked = filters[group.key].includes(opt);
                     return (
@@ -190,10 +188,10 @@ function FilterGroups({
                         type="button"
                         aria-pressed={checked}
                         onClick={() => onToggleArray(group.key, opt)}
-                        className={`rounded-[var(--r-chip)] border-0 px-3 py-1 text-[13px] font-medium leading-[1.3] transition-colors ${
+                        className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                           checked
-                            ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
-                            : 'bg-[var(--paper)] text-[var(--ink-2)] hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]'
+                            ? 'border-zinc-950 bg-zinc-950 text-white'
+                            : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950'
                         }`}
                       >
                         {opt}
@@ -228,7 +226,7 @@ export function FilterSidebar({
         aria-label="絞り込みフィルター"
         className="hidden lg:block lg:w-72 lg:shrink-0"
       >
-        <div className="subtle-scroll sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-[var(--r-card)] bg-[var(--card)] p-6 shadow-[var(--shadow)]">
+        <div className="subtle-scroll sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-zinc-200/80 bg-[#FAFAFA] p-5">
           <FilterGroups {...props} />
         </div>
       </aside>
@@ -242,32 +240,30 @@ export function FilterSidebar({
         >
           <button
             type="button"
-            className="flex-1 bg-[var(--ink)]/35 backdrop-blur-[2px]"
+            className="flex-1 bg-zinc-950/35 backdrop-blur-[2px]"
             aria-label="絞り込みパネルを閉じる"
             onClick={onCloseMobile}
           />
-          <div className="flex h-full w-full max-w-xs flex-col bg-[var(--paper)] shadow-[var(--shadow)]">
-            <div className="flex items-center justify-between bg-[var(--card)] px-5 py-4">
-              <span className="text-[16px] font-semibold leading-[1.3] text-[var(--ink)]">
-                条件を絞り込む
-              </span>
+          <div className="flex h-full w-full max-w-xs flex-col border-l border-zinc-200 bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-4">
+              <span className="text-sm font-semibold text-zinc-950">条件を絞り込む</span>
               <button
                 type="button"
                 onClick={onCloseMobile}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--r-btn)] border-0 bg-transparent text-[var(--ink-2)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
                 aria-label="閉じる"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="subtle-scroll flex-1 overflow-y-auto p-5">
+            <div className="subtle-scroll flex-1 overflow-y-auto bg-[#FAFAFA] p-5">
               <FilterGroups {...props} />
             </div>
-            <div className="bg-[var(--card)] p-4">
+            <div className="border-t border-zinc-200/80 bg-white p-4">
               <button
                 type="button"
                 onClick={onCloseMobile}
-                className="font-num w-full rounded-[var(--r-btn)] bg-[var(--accent)] py-3 text-[16px] font-semibold leading-[1.3] text-white transition-opacity hover:opacity-90"
+                className="font-num w-full rounded-xl bg-zinc-950 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
               >
                 {matchedCount}件の結果を見る
               </button>

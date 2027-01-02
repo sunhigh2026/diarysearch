@@ -23,6 +23,14 @@ const PUBLIC_REVIEWS_DIR =
 const REVIEW_IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|avif)$/i;
 const TOOL_EXAMPLES_CSV_PATH =
   process.env.TOOL_EXAMPLES_CSV || path.join(ROOT_DIR, 'data', 'diary', 'tool_examples.csv');
+const TIPS_CSV_PATH =
+  process.env.TIPS_CSV || path.join(ROOT_DIR, 'data', 'diary', 'tips.csv');
+const PUBLIC_ICONS_DIR =
+  process.env.PUBLIC_ICONS_DIR || path.join(ROOT_DIR, 'public', 'icons');
+const ICON_CACHE_PATH =
+  process.env.ICON_CACHE_PATH || path.join(ROOT_DIR, 'data', 'diary', 'icon-cache.json');
+const ICON_EXT_CANDIDATES = ['.png', '.webp', '.svg', '.jpg', '.jpeg'];
+const REFRESH_ICONS = /^(1|true)$/i.test((process.env.REFRESH_ICONS || '').trim());
 const OUT_DIR = process.env.OUT_DIR || path.join(ROOT_DIR, 'src', 'data', 'diary');
 const INCLUDE_DRAFT = /^(1|true)$/i.test((process.env.INCLUDE_DRAFT || '').trim());
 
@@ -81,6 +89,27 @@ const REQUIRED_TOOL_EXAMPLE_HEADERS = [
   '更新日',
 ];
 
+const REQUIRED_TIPS_HEADERS = [
+  'ID',
+  'ステータス',
+  'カテゴリ',
+  'タグ',
+  '記事タイトル',
+  '媒体名',
+  'URL',
+  'ひとこと紹介',
+  '有料記事',
+  '更新日',
+];
+
+const VALID_TIP_CATEGORIES = new Set([
+  '続かない対策',
+  '何を書くか・型',
+  '振り返り・AI活用',
+  '心の整理・ジャーナリング',
+  '選び方',
+]);
+
 const VALID_GENERAL_TOOLS = new Set([
   'Notion',
   'Obsidian',
@@ -91,7 +120,16 @@ const VALID_GENERAL_TOOLS = new Set([
 
 const VALID_STATUSES = new Set(['published', 'draft', 'archived']);
 const STATUS_PRIORITY = { published: 3, draft: 2, archived: 1 };
-const VALID_MEDIUMS = new Set(['digital', 'paper']);
+const MEDIUM_ALIAS_MAP = new Map([
+  ['digital', 'digital'],
+  ['専用アプリ', 'digital'],
+  ['general', 'general'],
+  ['tool', 'general'],
+  ['汎用ツール', 'general'],
+  ['paper', 'paper'],
+  ['紙', 'paper'],
+  ['紙日記', 'paper'],
+]);
 const VALID_ORIGINS = new Set(['日本発', '海外製', '不明']);
 const VALID_ACCOUNT = new Set(['不要', '任意', '必須', '不明']);
 
@@ -332,6 +370,7 @@ function mergeDuplicateApp(existing, incoming) {
     'developer',
     'summary',
     'priceDetail',
+    'paidFeatures',
     'urlOfficial',
     'urlIos',
     'urlAndroid',
@@ -681,10 +720,12 @@ function buildMasterData(warnings) {
       );
     }
 
-    const medium = getCell(row, '形式');
-    if (!VALID_MEDIUMS.has(medium)) {
+    const rawMedium = getCell(row, '形式');
+    const medium =
+      MEDIUM_ALIAS_MAP.get(rawMedium) || MEDIUM_ALIAS_MAP.get(rawMedium.toLowerCase());
+    if (!medium) {
       throw new Error(
-        `[${context}] 「形式」は digital または paper で指定してください: "${medium}"`
+        `[${context}] 「形式」は digital / 専用アプリ / general / tool / 汎用ツール / paper のいずれかで指定してください: "${rawMedium}"`
       );
     }
 
@@ -757,6 +798,9 @@ function buildMasterData(warnings) {
 
     const features = parseMultiValue(getCell(row, 'こだわり機能'), 'features', id, warnings);
     const priceDetail = getCell(row, '料金詳細');
+    const paidFeatures = headerIndex.has('有料でできること')
+      ? getCell(row, '有料でできること')
+      : '';
 
     const app = {
       id,
@@ -781,6 +825,7 @@ function buildMasterData(warnings) {
     };
 
     if (priceDetail) app.priceDetail = priceDetail;
+    if (paidFeatures) app.paidFeatures = paidFeatures;
 
     const urlOfficial = parseUrl(getCell(row, '公式サイトURL'), '公式サイトURL', context);
     const urlIos = parseUrl(getCell(row, 'App Store URL'), 'App Store URL', context);
@@ -1271,7 +1316,300 @@ function buildToolExamplesData(warnings) {
   };
 }
 
-function main() {
+function loadIconCache() {
+  if (!fs.existsSync(ICON_CACHE_PATH)) return {};
+  const raw = fs.readFileSync(ICON_CACHE_PATH, 'utf8').replace(/^\uFEFF/, '').trim();
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveIconCache(cache) {
+  if (Boolean(process.env.OUT_DIR) && !process.env.ICON_CACHE_PATH) return;
+  fs.mkdirSync(path.dirname(ICON_CACHE_PATH), { recursive: true });
+  fs.writeFileSync(ICON_CACHE_PATH, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
+}
+
+function findLocalIconPath(appId) {
+  if (!fs.existsSync(PUBLIC_ICONS_DIR)) return undefined;
+  for (const ext of ICON_EXT_CANDIDATES) {
+    const candidate = path.join(PUBLIC_ICONS_DIR, `${appId}${ext}`);
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return `/icons/${appId}${ext}`;
+    }
+  }
+  return undefined;
+}
+
+async function fetchItunesIconsBatch(appStoreIds, country) {
+  const url = `https://itunes.apple.com/lookup?id=${encodeURIComponent(
+    appStoreIds.join(',')
+  )}&country=${country}&entity=software`;
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'diarysearch-build/1.0' },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  const map = new Map();
+  for (const item of data.results || []) {
+    const trackId = String(item.trackId || '');
+    const artwork =
+      typeof item.artworkUrl512 === 'string' && item.artworkUrl512.startsWith('https://')
+        ? item.artworkUrl512
+        : typeof item.artworkUrl100 === 'string' && item.artworkUrl100.startsWith('https://')
+          ? item.artworkUrl100
+          : '';
+    if (trackId && artwork) {
+      map.set(trackId, artwork);
+    }
+  }
+  return map;
+}
+
+async function resolveAppIcons(apps, warnings) {
+  const cache = loadIconCache();
+  let cacheDirty = false;
+  const stats = {
+    local: 0,
+    media: 0,
+    cache: 0,
+    fetched: 0,
+    fallback: 0,
+  };
+
+  const toFetch = [];
+
+  for (const app of apps) {
+    // 1. ローカル手動配置 public/icons/{id}.{ext} を最優先
+    const localIcon = findLocalIconPath(app.id);
+    if (localIcon) {
+      app.iconUrl = localIcon;
+      stats.local++;
+      continue;
+    }
+
+    // 2. media.json 等で明示された iconUrl を使用
+    if (app.iconUrl) {
+      stats.media++;
+      continue;
+    }
+
+    // 3. App Store URL から自動取得（icon-cache.json キャッシュ利用）
+    if (app.appStoreId) {
+      const cached = cache[app.appStoreId];
+      if (!REFRESH_ICONS && typeof cached === 'string' && cached.startsWith('https://')) {
+        app.iconUrl = cached;
+        stats.cache++;
+        continue;
+      }
+      toFetch.push(app);
+      continue;
+    }
+
+    stats.fallback++;
+  }
+
+  if (toFetch.length > 0) {
+    const uniqueIds = Array.from(new Set(toFetch.map((a) => a.appStoreId)));
+    const fetchedMap = new Map();
+    const batchSize = 50;
+
+    for (let i = 0; i < uniqueIds.length; i += batchSize) {
+      const batch = uniqueIds.slice(i, i + batchSize);
+      try {
+        const jpMap = await fetchItunesIconsBatch(batch, 'jp');
+        for (const [k, v] of jpMap.entries()) {
+          fetchedMap.set(k, v);
+        }
+      } catch (err) {
+        warnings.push(
+          `[icons] iTunes Search API (jp batch ${Math.floor(i / batchSize) + 1}) の取得に失敗したため続行します（${err.message}）。`
+        );
+      }
+    }
+
+    const missingIds = uniqueIds.filter((tid) => !fetchedMap.has(tid));
+    for (let i = 0; i < missingIds.length; i += batchSize) {
+      const batch = missingIds.slice(i, i + batchSize);
+      try {
+        const usMap = await fetchItunesIconsBatch(batch, 'us');
+        for (const [k, v] of usMap.entries()) {
+          fetchedMap.set(k, v);
+        }
+      } catch (err) {
+        warnings.push(
+          `[icons] iTunes Search API (us batch ${Math.floor(i / batchSize) + 1}) の取得に失敗したため続行します（${err.message}）。`
+        );
+      }
+    }
+
+    for (const app of toFetch) {
+      const fresh = fetchedMap.get(app.appStoreId);
+      if (fresh) {
+        app.iconUrl = fresh;
+        if (cache[app.appStoreId] !== fresh) {
+          cache[app.appStoreId] = fresh;
+          cacheDirty = true;
+        }
+        stats.fetched++;
+      } else {
+        const cached = cache[app.appStoreId];
+        if (typeof cached === 'string' && cached.startsWith('https://')) {
+          app.iconUrl = cached;
+          stats.cache++;
+        } else {
+          stats.fallback++;
+        }
+      }
+    }
+  }
+
+  if (cacheDirty) {
+    saveIconCache(cache);
+  }
+
+  return stats;
+}
+
+function buildTipsData(warnings) {
+  const emptyResult = {
+    outputTips: [],
+    counts: { published: 0, draft: 0, archived: 0 },
+    rawRows: 0,
+  };
+
+  if (!fs.existsSync(TIPS_CSV_PATH)) {
+    return emptyResult;
+  }
+
+  const raw = fs.readFileSync(TIPS_CSV_PATH, 'utf8');
+  if (!raw.replace(/^\uFEFF/, '').trim()) {
+    return emptyResult;
+  }
+
+  const rows = parseCsv(raw);
+  if (rows.length === 0) return emptyResult;
+
+  const headers = rows[0].map((h) => h.trim());
+  const headerIndex = new Map();
+  headers.forEach((h, idx) => {
+    if (h) headerIndex.set(h, idx);
+  });
+
+  const missingHeaders = REQUIRED_TIPS_HEADERS.filter((h) => !headerIndex.has(h));
+  if (missingHeaders.length > 0) {
+    throw new Error(`tips.csv に必須ヘッダーが不足しています: ${missingHeaders.join(', ')}`);
+  }
+
+  if (rows.length === 1) return emptyResult;
+
+  const getCell = (row, headerName) => {
+    const idx = headerIndex.get(headerName);
+    if (idx === undefined) return '';
+    return (row[idx] ?? '').trim();
+  };
+
+  const tipsMap = new Map();
+  let rawRows = 0;
+
+  for (let i = 1; i < rows.length; i++) {
+    const row = rows[i];
+    const rowNum = i + 1;
+    rawRows++;
+    const id = getCell(row, 'ID');
+    const context = `data/diary/tips.csv line ${rowNum}${id ? ` (${id})` : ''}`;
+
+    if (!id) throw new Error(`[${context}] 「ID」が空です。`);
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(id)) {
+      throw new Error(
+        `[${context}] 「ID」は小文字英数字・ハイフン・アンダースコアのみで指定してください: "${id}"`
+      );
+    }
+
+    const status = getCell(row, 'ステータス');
+    if (!VALID_STATUSES.has(status)) {
+      throw new Error(
+        `[${context}] 「ステータス」は published / draft / archived のいずれかで指定してください: "${status}"`
+      );
+    }
+
+    const rawCategory = getCell(row, 'カテゴリ');
+    const category = VALID_TIP_CATEGORIES.has(rawCategory) ? rawCategory : '選び方';
+    if (!rawCategory) {
+      warnings.push(
+        `[${context}] カテゴリが空欄のため "選び方" として扱います。`
+      );
+    } else if (!VALID_TIP_CATEGORIES.has(rawCategory)) {
+      warnings.push(
+        `[${context}] 未定義のカテゴリ "${rawCategory}" が指定されたため "選び方" として扱います。`
+      );
+    }
+
+    const rawTags = getCell(row, 'タグ');
+    const tags = rawTags
+      ? Array.from(
+          new Set(
+            rawTags
+              .split('|')
+              .map((t) => t.trim())
+              .filter(Boolean)
+          )
+        )
+      : [];
+
+    const title = getCell(row, '記事タイトル');
+    if (!title) throw new Error(`[${context}] 「記事タイトル」が空です。`);
+
+    const sourceName = getCell(row, '媒体名');
+    if (!sourceName) throw new Error(`[${context}] 「媒体名」が空です。`);
+
+    const url = parseUrl(getCell(row, 'URL'), 'URL', context, true);
+    const comment = getCell(row, 'ひとこと紹介');
+    const isPaid = parseBoolean(getCell(row, '有料記事'), '有料記事', rowNum, false);
+    const updatedAt = normalizeDate(getCell(row, '更新日'), context);
+
+    tipsMap.set(id, {
+      id,
+      status,
+      category,
+      tags,
+      title,
+      sourceName,
+      url,
+      comment,
+      isPaid,
+      updatedAt,
+    });
+  }
+
+  const counts = { published: 0, draft: 0, archived: 0 };
+  const outputTips = [];
+  for (const item of tipsMap.values()) {
+    counts[item.status]++;
+    if (item.status === 'published' || (INCLUDE_DRAFT && item.status === 'draft')) {
+      outputTips.push(item);
+    }
+  }
+
+  outputTips.sort((a, b) => {
+    const dateDiff = b.updatedAt.localeCompare(a.updatedAt);
+    if (dateDiff !== 0) return dateDiff;
+    return a.title.localeCompare(b.title, 'ja');
+  });
+
+  return { outputTips, counts, rawRows };
+}
+
+async function main() {
   const warnings = [];
   const {
     outputApps,
@@ -1286,8 +1624,10 @@ function main() {
     copiedReviewImagesCount,
     appStoreIdCount,
   } = buildMasterData(warnings);
+  const iconStats = await resolveAppIcons(outputApps, warnings);
   const reviews = buildReviewsData(allUniqueIds, warnings);
   const toolExamplesResult = buildToolExamplesData(warnings);
+  const tipsResult = buildTipsData(warnings);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(
@@ -1305,6 +1645,11 @@ function main() {
     `${JSON.stringify(toolExamplesResult.outputToolExamples, null, 2)}\n`,
     'utf8'
   );
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'tips.json'),
+    `${JSON.stringify(tipsResult.outputTips, null, 2)}\n`,
+    'utf8'
+  );
 
   for (const w of warnings) {
     console.warn(`⚠ ${w}`);
@@ -1318,12 +1663,20 @@ function main() {
     `  出力件数: ${outputApps.length}件${INCLUDE_DRAFT ? ' (INCLUDE_DRAFT=true)' : ' (publishedのみ)'} / appStoreId抽出: ${appStoreIdCount}件 / media.json反映: ${mediaMergedCount}件 / レビュー記事リンク: ${reviews.length}件`
   );
   console.log(
+    `  アイコン解決: local: ${iconStats.local}件 / media.json: ${iconStats.media}件 / cache: ${iconStats.cache}件 / iTunes新規取得: ${iconStats.fetched}件 / フォールバック: ${iconStats.fallback}件`
+  );
+  console.log(
     `  実機レビューフォルダ: 検出: ${folderReviewsDetected}件 / マージ反映: ${folderReviewsMergedCount}件 / コピー画像: ${copiedReviewImagesCount}枚`
   );
   const teCounts = toolExamplesResult.counts;
   const teTotalUnique = teCounts.published + teCounts.draft + teCounts.archived;
   console.log(
     `  汎用ツール実例: CSV行数: ${toolExamplesResult.rawRows}件 / ユニーク総件数: ${teTotalUnique}件 (published: ${teCounts.published}件 / draft: ${teCounts.draft}件 / archived: ${teCounts.archived}件) -> 出力: ${toolExamplesResult.outputToolExamples.length}件`
+  );
+  const tipsCounts = tipsResult.counts;
+  const tipsTotalUnique = tipsCounts.published + tipsCounts.draft + tipsCounts.archived;
+  console.log(
+    `  Tips記事: CSV行数: ${tipsResult.rawRows}件 / ユニーク総件数: ${tipsTotalUnique}件 (published: ${tipsCounts.published}件 / draft: ${tipsCounts.draft}件 / archived: ${tipsCounts.archived}件) -> 出力: ${tipsResult.outputTips.length}件`
   );
   console.log(`  出力先: ${OUT_DIR}`);
 
@@ -1333,4 +1686,7 @@ function main() {
   }
 }
 
-main();
+main().catch((err) => {
+  console.error(`✗ build:data 失敗: ${err.message}`);
+  process.exit(1);
+});

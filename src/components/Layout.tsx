@@ -36,7 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { compareApps, noticeMessage } = useCompare();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink-2)]">
+    <div className="flex min-h-screen flex-col bg-white text-zinc-950">
       <AnalyticsAndScrollManager />
       <Header />
 
@@ -48,7 +48,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-[var(--r-btn)] bg-[var(--ink)] px-4 py-3 text-[13px] font-medium leading-[1.3] text-[var(--card)] shadow-[var(--shadow)]"
+          className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
         >
           {noticeMessage}
         </div>

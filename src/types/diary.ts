@@ -1,7 +1,8 @@
-export type DiaryMedium = 'digital' | 'paper';
+export type DiaryMedium = 'digital' | 'general' | 'paper';
 export type DiaryStatus = 'published' | 'draft' | 'archived';
 export type AppOrigin = '日本発' | '海外製' | '不明';
 export type OriginFilter = '' | '日本発' | '海外製';
+export type MediumFilter = 'all' | 'digital' | 'general';
 
 export interface DiaryScreenshot {
   src: string;
@@ -35,13 +36,14 @@ export interface DiaryApp {
   features: string[];
   pricing: string[];
   priceDetail?: string;
+  paidFeatures?: string;
   accountRequired: string;
   urlOfficial?: string;
   urlIos?: string;
   urlAndroid?: string;
   urlWeb?: string;
   lastVerified: string;
-  // 将来の拡張フィールド（公式アイコン・埋め込み・バッジ・QR・実機レビュー本文・スクリーンショット）
+  // 拡張フィールド（公式アイコン・埋め込み・バッジ・QR・実機レビュー本文・スクリーンショット）
   appStoreId?: string;
   iconUrl?: string;
   appleEmbedUrl?: string;
@@ -82,6 +84,26 @@ export interface ToolExample {
   updatedAt: string;
 }
 
+export type TipCategory =
+  | '続かない対策'
+  | '何を書くか・型'
+  | '振り返り・AI活用'
+  | '心の整理・ジャーナリング'
+  | '選び方';
+
+export interface DiaryTipItem {
+  id: string;
+  status: DiaryStatus;
+  category: TipCategory;
+  tags: string[];
+  title: string;
+  sourceName: string;
+  url: string;
+  comment: string;
+  isPaid: boolean;
+  updatedAt: string;
+}
+
 export interface ArticleSection {
   id: string;
   heading: string;
@@ -110,6 +132,7 @@ export type SortOption = 'updated' | 'name' | 'omikuji';
 
 export interface CatalogFilterState {
   q: string;
+  mediumFilter: MediumFilter;
   origin: OriginFilter;
   mainTypes: string[];
   inputStyles: string[];

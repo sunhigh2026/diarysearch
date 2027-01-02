@@ -1,66 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --paper: #FAF7F2;      /* ページ背景（温かい白） */
-  --card: #FFFFFF;
-  --ink: #181614;        /* 見出し */
-  --ink-2: #4A4642;      /* 本文 */
-  --ink-3: #8C857D;      /* 補助テキスト */
-  --line: #EADFD2;       /* 枠線（使うならこれ1色だけ） */
-  --accent: #C0563A;     /* テラコッタ：リンク・主ボタンだけに使う */
-  --accent-soft: #F6E7E0;
-  --ok: #2F6B4F;
-  --ok-bg: #EAF2EC;      /* よかった点 */
-  --warn: #8A4B3A;
-  --warn-bg: #F8ECE7;    /* 気になった点 */
-  --r-card: 18px;
-  --r-btn: 12px;
-  --r-chip: 999px;
-  --shadow: 0 1px 2px rgba(24,22,20,.06), 0 8px 24px rgba(24,22,20,.05);
-
+@theme {
   --font-sans: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-display: "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-num: "Inter", "Noto Sans JP", sans-serif;
+
+  --color-canvas: #FFFFFF;
+  --color-surface: #FAFAFA;
+  --color-surface-muted: #F4F4F5;
+  --color-border: #E4E4E7;
+  --color-border-hover: #A1A1AA;
+
+  --color-ink: #09090B;
+  --color-ink-body: #3F3F46;
+  --color-ink-muted: #71717A;
+
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-accent-soft: #EFF6FF;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: var(--paper);
-    color: var(--ink-2);
-    line-height: 1.75;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--paper);
-    color: var(--ink-2);
-    font-family: var(--font-sans);
-    line-height: 1.75;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2 {
-    font-family: var(--font-serif);
-    color: var(--ink);
-    line-height: 1.3;
     text-wrap: balance;
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }
 
 .font-display {
-  font-family: var(--font-serif);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  letter-spacing: -0.03em;
 }
 
 .font-num {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
@@ -70,33 +62,36 @@
   text-wrap: pretty;
 }
 
+/* Subtle dot grid faded radially to pure white (CSS-only hero backdrop) */
 .hero-grid-bg {
-  display: none;
+  background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 35%, #000 35%, transparent 100%);
 }
 
-/* Surface-elevated editorial card: zero border, warm shadow */
+/* Clean Linear / Vercel style card: crisp 1px border + minimal elevation */
 .modern-card {
-  background-color: var(--card);
-  border: none;
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  background-color: var(--color-canvas);
+  border: 1px solid rgb(228 228 231 / 0.85);
+  box-shadow: 0 1px 2px 0 rgb(9 9 11 / 0.04);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
 .modern-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgba(24,22,20,.08), 0 12px 28px rgba(24,22,20,.08);
+  border-color: var(--color-border-hover);
+  box-shadow: 0 8px 20px -12px rgb(9 9 11 / 0.14);
 }
 
-/* Minimal scrollbar for filter sidebar and comparison modal */
 .subtle-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 .subtle-scroll::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: var(--r-chip);
+  background: #d4d4d8;
+  border-radius: 9999px;
 }
 
 .subtle-scroll::-webkit-scrollbar-track {

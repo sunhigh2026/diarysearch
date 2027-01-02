@@ -1,0 +1,3 @@
+ID,ステータス,カテゴリ,タグ,記事タイトル,媒体名,URL,ひとこと紹介,有料記事,更新日
+sample-tip-streak,draft,続かない対策,習慣化|一言日記,【サンプル】三日坊主を防ぐための「1日1行だけ」日記の始め方,note（サンプル）,https://example.com/diary-tips/one-line-habit,（差し替え用サンプル）書く量を減らすことで、忙しい日でも途切れずに続けやすくなるコツを整理した記事です。,FALSE,2027-01-02
+sample-tip-ai-review,draft,振り返り・AI活用,AI活用|週次振り返り,【サンプル】週末5分でできる日記ログのAI振り返りプロンプト集,Zenn（サンプル）,https://example.com/diary-tips/weekly-ai-review,（差し替え用サンプル）書き溜めたメモをAIに渡して、1週間の気分や気づきを客観的に整理する方法のメモです。,TRUE,2027-01-01

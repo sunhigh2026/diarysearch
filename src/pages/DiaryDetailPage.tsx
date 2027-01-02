@@ -14,6 +14,7 @@ import {
 import { Link, useParams } from 'react-router-dom';
 import { AdSlot } from '../components/AdSlot';
 import { AppCard } from '../components/AppCard';
+import { AppIcon } from '../components/AppIcon';
 import { AppleStoreButton } from '../components/AppleStoreButton';
 import { AppStoreQrCard } from '../components/AppStoreQrCard';
 import { CommunityReviewsSection } from '../components/CommunityReviewsSection';
@@ -21,27 +22,33 @@ import { MiniUiMockup } from '../components/MiniUiMockup';
 import { OperatorReviewSection } from '../components/OperatorReviewSection';
 import { ScreenshotLightbox } from '../components/ScreenshotLightbox';
 import { SeoHead } from '../components/SeoHead';
+import { ToolExamplesSection } from '../components/ToolExamplesSection';
 import { isAllowedEmbedUrl, isSafeMediaUrl } from '../config/embed';
 import { SITE_CONFIG } from '../config/site';
 import { useCompare } from '../context/CompareContext';
-import { getDiaryById, getRelatedDiaries, getReviewsByAppId, hasOperatorReview } from '../data/catalog';
+import {
+  getDiaryById,
+  getRelatedDiaries,
+  getReviewsByAppId,
+  hasOperatorReview,
+} from '../data/catalog';
+import { getToolExamplesByApp } from '../data/toolExamples';
 import { NotFoundPage } from './NotFoundPage';
 
 export function DiaryDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { isSelected, toggleCompare } = useCompare();
-  const [iconFailed, setIconFailed] = useState(false);
   const [heroShotIndex, setHeroShotIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     setHeroShotIndex(0);
     setLightboxIndex(null);
-    setIconFailed(false);
   }, [id]);
 
   const app = id ? getDiaryById(id) : undefined;
   const reviews = useMemo(() => (app ? getReviewsByAppId(app.id, 5) : []), [app]);
+  const toolExamples = useMemo(() => (app ? getToolExamplesByApp(app) : []), [app]);
   const relatedApps = useMemo(() => (app ? getRelatedDiaries(app, 3) : []), [app]);
 
   const jsonLd = useMemo(() => {
@@ -72,9 +79,13 @@ export function DiaryDetailPage() {
   );
   const currentHeroIndex = safeScreenshots.length > 0 ? heroShotIndex % safeScreenshots.length : 0;
   const activeHeroShot = safeScreenshots[currentHeroIndex];
-  const hasValidIcon = isSafeMediaUrl(app.iconUrl) && !iconFailed;
 
   const specRows: Array<{ label: string; values: string[] | string; isNumeric?: boolean }> = [
+    {
+      label: '形式',
+      values:
+        app.medium === 'general' ? '汎用ツール' : app.medium === 'paper' ? '紙日記' : '日記専用アプリ',
+    },
     { label: '開発元地域', values: app.origin },
     { label: '特徴・タグ', values: app.mainTypes },
     { label: '入力スタイル', values: app.inputStyles },
@@ -84,6 +95,7 @@ export function DiaryDetailPage() {
     { label: 'こだわり機能', values: app.features },
     { label: '料金体系', values: app.pricing },
     ...(app.priceDetail ? [{ label: '料金詳細', values: app.priceDetail, isNumeric: true }] : []),
+    ...(app.paidFeatures ? [{ label: '有料でできること', values: app.paidFeatures }] : []),
     { label: 'アカウント要否', values: app.accountRequired },
     { label: '開発者', values: app.developer },
     { label: '情報確認・更新日', values: app.lastVerified, isNumeric: true },
@@ -92,8 +104,8 @@ export function DiaryDetailPage() {
   return (
     <>
       <SeoHead
-        title={`${app.name}｜スペック・レビュー・比較｜日記アプリコンシェルジュ`}
-        description={`${app.name}（${app.developer}・${app.origin}）の特徴、入力スタイル、対応OS、データ出力・保存先、料金体系、実機レビューと参考記事リンクをまとめた詳細ページです。`}
+        title={`${app.name}｜スペック・使ってみたメモ・比較｜日記アプリコンシェルジュ`}
+        description={`${app.name}（${app.developer}・${app.origin}）の特徴、入力スタイル、対応OS、データ出力・保存先、料金体系、使ってみたメモと参考記事リンクをまとめた詳細ページです。`}
         path={`/diary/${app.id}`}
         jsonLd={jsonLd}
       />
@@ -114,7 +126,7 @@ export function DiaryDetailPage() {
 
         <article className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-xs sm:p-8">
           <div className="grid gap-7 md:grid-cols-12 md:items-start">
-            {/* Preview column: 1. official allowed iframe, 2. compact phone-framed screenshot switcher, 3. wireframe mockup */}
+            {/* Preview column */}
             <div className="md:col-span-5">
               {canShowAppleEmbed ? (
                 <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-[#FAFAFA]">
@@ -181,7 +193,7 @@ export function DiaryDetailPage() {
 
                   {activeHeroShot.caption && (
                     <figcaption
-                      className="mt-3 line-clamp-1 w-full px-2 text-center text-xs text-zinc-600"
+                      className="mt-3 line-clamp-2 w-full px-2 text-center text-xs leading-relaxed text-zinc-500"
                       title={activeHeroShot.caption}
                     >
                       {activeHeroShot.caption}
@@ -206,7 +218,7 @@ export function DiaryDetailPage() {
                             onClick={() => setHeroShotIndex(idx)}
                             className={`h-2 rounded-full transition-all ${
                               isActive
-                                ? 'w-5 bg-[var(--accent)]'
+                                ? 'w-5 bg-blue-600'
                                 : 'w-2 bg-zinc-300 hover:bg-zinc-400'
                             }`}
                           />
@@ -222,6 +234,11 @@ export function DiaryDetailPage() {
 
             <div className="md:col-span-7">
               <div className="flex flex-wrap items-center gap-1.5">
+                {app.medium === 'general' && (
+                  <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700">
+                    汎用ツール
+                  </span>
+                )}
                 {app.status === 'draft' && (
                   <span className="rounded-md border border-dashed border-zinc-300 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-500">
                     下書きプレビュー
@@ -236,7 +253,7 @@ export function DiaryDetailPage() {
                 {hasOperatorReview(app) && (
                   <span className="inline-flex items-center gap-1 rounded-md border border-blue-200/80 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
-                    実機レビューあり
+                    使ってみたメモあり
                   </span>
                 )}
                 {app.origin !== '不明' && (
@@ -255,14 +272,7 @@ export function DiaryDetailPage() {
               </div>
 
               <div className="mt-3 flex items-center gap-3.5">
-                {hasValidIcon && (
-                  <img
-                    src={app.iconUrl}
-                    alt={`${app.name} アイコン`}
-                    onError={() => setIconFailed(true)}
-                    className="h-14 w-14 shrink-0 rounded-2xl border border-zinc-200 bg-white object-cover"
-                  />
-                )}
+                <AppIcon name={app.name} iconUrl={app.iconUrl} size="lg" />
                 <div className="min-w-0">
                   <h1 className="font-display jp-phrase-wrap text-2xl font-bold leading-tight text-zinc-950 sm:text-3xl">
                     {app.name}
@@ -330,7 +340,7 @@ export function DiaryDetailPage() {
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-medium transition-colors sm:text-sm ${
                     selected
                       ? 'border-blue-200 bg-blue-50 text-blue-700'
-                      : 'border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-100'
+                      : 'border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50'
                   }`}
                 >
                   {selected ? (
@@ -357,7 +367,7 @@ export function DiaryDetailPage() {
           </div>
         </article>
 
-        {/* Clean Specification Sheet Table */}
+        {/* Specification Sheet Table */}
         <section
           aria-labelledby="specs-heading"
           className="mt-8 rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs sm:p-8"
@@ -420,6 +430,12 @@ export function DiaryDetailPage() {
           />
         </div>
 
+        {toolExamples.length > 0 && (
+          <div className="mt-8">
+            <ToolExamplesSection key={app.id} appName={app.name} examples={toolExamples} />
+          </div>
+        )}
+
         <div className="mt-8">
           <CommunityReviewsSection appName={app.name} reviews={reviews} />
         </div>
@@ -429,7 +445,7 @@ export function DiaryDetailPage() {
         {relatedApps.length > 0 && (
           <section aria-labelledby="related-heading" className="mt-12">
             <h2 id="related-heading" className="font-display mb-5 text-xl font-bold text-zinc-950 sm:text-2xl">
-              特徴が近いデジタル日記アプリ
+              特徴が近い日記アプリ・ツール
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedApps.map((related) => (

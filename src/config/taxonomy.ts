@@ -174,8 +174,15 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
+export const MEDIUM_FILTER_OPTIONS = [
+  { value: 'all', label: 'すべて' },
+  { value: 'digital', label: '日記専用アプリ' },
+  { value: 'general', label: '汎用ツール' },
+] as const;
+
 export const EMPTY_FILTER_STATE: CatalogFilterState = {
   q: '',
+  mediumFilter: 'all',
   origin: '',
   mainTypes: [],
   inputStyles: [],

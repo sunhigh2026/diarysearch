@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sample-tip-streak",
+    "status": "draft",
+    "category": "続かない対策",
+    "tags": [
+      "習慣化",
+      "一言日記"
+    ],
+    "title": "【サンプル】三日坊主を防ぐための「1日1行だけ」日記の始め方",
+    "sourceName": "note（サンプル）",
+    "url": "https://example.com/diary-tips/one-line-habit",
+    "comment": "（差し替え用サンプル）書く量を減らすことで、忙しい日でも途切れずに続けやすくなるコツを整理した記事です。",
+    "isPaid": false,
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "sample-tip-ai-review",
+    "status": "draft",
+    "category": "振り返り・AI活用",
+    "tags": [
+      "AI活用",
+      "週次振り返り"
+    ],
+    "title": "【サンプル】週末5分でできる日記ログのAI振り返りプロンプト集",
+    "sourceName": "Zenn（サンプル）",
+    "url": "https://example.com/diary-tips/weekly-ai-review",
+    "comment": "（差し替え用サンプル）書き溜めたメモをAIに渡して、1週間の気分や気づきを客観的に整理する方法のメモです。",
+    "isPaid": true,
+    "updatedAt": "2027-01-01"
+  }
+]

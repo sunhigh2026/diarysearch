@@ -8,10 +8,12 @@ const ALL_REVIEWS = reviewsJson as ReviewLink[];
 
 /**
  * 出力対象（publishedのみ / INCLUDE_DRAFT=true時はdraft含む）の制御は build:data 側で行う。
- * ここでは v1.0 対象媒体 digital かつ archived 以外を表示対象とする。
+ * 専用アプリ（digital）と汎用ツール（general）の両方を一覧・比較対象とする。
  */
 export const PUBLISHED_DIGITAL_DIARIES: DiaryApp[] = ALL_DIARIES.filter(
-  (app) => (app.status === 'published' || app.status === 'draft') && app.medium === 'digital'
+  (app) =>
+    (app.status === 'published' || app.status === 'draft') &&
+    (app.medium === 'digital' || app.medium === 'general')
 );
 
 export function getDiaryById(id: string): DiaryApp | undefined {
@@ -51,7 +53,6 @@ export function getFeaturedDiaries(limit = 4): DiaryApp[] {
   const selected = primary.slice(0, limit);
   if (selected.length >= limit) return selected;
 
-  // isFeatured が全件 false でもピックアップ枠が空白にならないよう自動フォールバック
   const pickedIds = new Set(selected.map((app) => app.id));
   const fallbackScore = (app: DiaryApp) =>
     (app.isSelfDev ? 2 : 0) +

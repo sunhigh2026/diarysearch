@@ -24,7 +24,7 @@ export const GENRES: GenreDefinition[] = [
     name: '日記アプリコンシェルジュ',
     shortName: '日記アプリコンシェルジュ',
     description:
-      '汎用ノート（Notion・Obsidian等）や手書きPDF手帳を除いた、日本語UI対応のデジタル日記・Web日記サービス専用の比較・案内コーナー。入力スタイルやデータ保存先・出力DLまで横断比較できます。',
+      '日記専用アプリに加え、Notion・Obsidianなど汎用ツールの日記運用や続け方Tipsもあわせて整理しています。入力スタイル・データ保存先・出力DL・料金まで横断比較できます。',
     shortcuts: [
       {
         label: '音声入力で書ける',

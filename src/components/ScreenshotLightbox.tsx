@@ -63,7 +63,7 @@ export function ScreenshotLightbox({
         type="button"
         onClick={onClose}
         aria-label="拡大表示を閉じる"
-        className="absolute inset-0 cursor-default bg-[var(--ink)]/80 backdrop-blur-xs"
+        className="absolute inset-0 cursor-default bg-zinc-950/80 backdrop-blur-xs"
       />
 
       {/* Close button */}
@@ -104,7 +104,7 @@ export function ScreenshotLightbox({
 
       {/* Modal image + caption */}
       <figure className="relative z-10 flex max-h-[90vh] max-w-[92vw] flex-col items-center gap-3 pointer-events-none">
-        <div className="pointer-events-auto overflow-hidden rounded-[22px] border border-white/20 bg-[var(--card)] p-1.5 shadow-2xl">
+        <div className="pointer-events-auto overflow-hidden rounded-[22px] border border-white/20 bg-white p-1.5 shadow-2xl">
           <img
             src={current.src}
             alt={current.caption || `${appName} のスクリーンショット ${activeIndex + 1}`}

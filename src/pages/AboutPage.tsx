@@ -48,20 +48,20 @@ export function AboutPage() {
               <div className="rounded-xl border border-zinc-200/80 bg-[#FAFAFA] p-4">
                 <p className="flex items-center gap-1.5 font-semibold text-zinc-950">
                   <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" aria-hidden="true" />
-                  /diary（日記アプリコンシェルジュ）での除外対象
+                  /diary（日記アプリコンシェルジュ）で扱っているもの
                 </p>
                 <p className="mt-1">
-                  メイン一覧（<Link to="/diary" className="font-medium text-blue-600 underline decoration-blue-200 underline-offset-2 hover:text-blue-700">/diary</Link>）は日本語UI対応のデジタル日記専用アプリに限定し、汎用ノート・ドキュメント管理ツール（Notion / Obsidian 等）や手書き用PDF手帳テンプレートは対象外としています。日付単位で記録と振り返りに特化した専用サービス同士の比較を分かりやすくするためです。
+                  日記専用アプリに加え、Notion・Obsidianなど汎用ツールの日記運用や続け方Tipsもあわせて整理しています。一覧上では「日記専用アプリ」「汎用ツール」を切り替えられるほか、各ツールの詳細ページで運用実例リンクを確認できます。
                 </p>
                 <p className="mt-2">
-                  一方で、「専用アプリを増やさず続けたい」という選択肢も知れるよう、別コーナー（
+                  続け方や振り返りの工夫については、
                   <Link
-                    to="/diary/methods"
+                    to="/diary/tips"
                     className="font-medium text-blue-600 underline decoration-blue-200 underline-offset-2 hover:text-blue-700"
                   >
-                    /diary/methods
+                    日記Tips・コラム（/diary/tips）
                   </Link>
-                  ）で Notion・Obsidian 等の汎用ツール運用実例も紹介しています。
+                  にまとめています。
                 </p>
               </div>
               <p className="text-xs text-zinc-500">
@@ -116,7 +116,7 @@ export function AboutPage() {
                 他社アプリの公式アイコンやスクリーンショットの無断転載は行いません。一覧のビジュアルには、各アプリの入力スタイルをもとに制作したオリジナルのミニ画面イラスト（CSS/SVG）を使用しています。
               </li>
               <li>
-                「みんなのレビュー記事」および「汎用ツール実例（/diary/methods）」では、記事本文やOGP・サムネイル画像の転載は行わず、タイトル・媒体名・簡潔な紹介コメントと元記事へのテキストリンクのみを掲載します。有料記事には「有料記事」ラベルを明示します。
+                「みんなのレビュー記事」および「日記Tips・コラム（/diary/tips）」・各詳細ページの運用実例リンクでは、記事本文やOGP・サムネイル画像の転載は行わず、タイトル・媒体名・簡潔な紹介コメントと元記事へのテキストリンクのみを掲載します。有料記事には「有料記事」ラベルを明示します。
               </li>
               <li>
                 掲載情報の誤りやリンク切れ、掲載取り下げをご希望の場合は、下記の修正・削除依頼フォームよりご連絡ください。

@@ -8,7 +8,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const SITE_URL = 'https://zukan.hidapia.com';
 const DIARY_ITEMS_JSON = path.join(ROOT_DIR, 'src', 'data', 'diary', 'items.json');
-const TOOL_EXAMPLES_JSON = path.join(ROOT_DIR, 'src', 'data', 'diary', 'tool-examples.json');
+const TIPS_JSON = path.join(ROOT_DIR, 'src', 'data', 'diary', 'tips.json');
 const ARTICLES_JSON = path.join(ROOT_DIR, 'src', 'data', 'articles.json');
 const OUTPUT_SITEMAP = path.join(ROOT_DIR, 'public', 'sitemap.xml');
 
@@ -28,30 +28,29 @@ function readJson(filePath, fallback) {
 
 export function generateSitemap() {
   const diaries = readJson(DIARY_ITEMS_JSON, []).filter(
-    (app) => app.status === 'published' && app.medium === 'digital'
+    (app) =>
+      app.status === 'published' && (app.medium === 'digital' || app.medium === 'general')
   );
-  const toolExamples = readJson(TOOL_EXAMPLES_JSON, []).filter(
-    (item) => item.status === 'published'
-  );
+  const tips = readJson(TIPS_JSON, []).filter((item) => item.status === 'published');
   const articles = readJson(ARTICLES_JSON, []);
 
   const latestDiaryDate = diaries.reduce(
     (latest, app) => (app.lastVerified > latest ? app.lastVerified : latest),
-    '2026-12-28'
-  );
-  const latestMethodsDate = toolExamples.reduce(
-    (latest, item) => (item.updatedAt > latest ? item.updatedAt : latest),
-    latestDiaryDate
+    '2027-01-02'
   );
   const latestArticleDate = articles.reduce(
     (latest, article) => (article.updatedAt > latest ? article.updatedAt : latest),
     latestDiaryDate
   );
+  const latestTipsDate = tips.reduce(
+    (latest, item) => (item.updatedAt > latest ? item.updatedAt : latest),
+    latestArticleDate
+  );
 
   const entries = [
     { loc: `${SITE_URL}/`, lastmod: latestDiaryDate, priority: '1.0' },
     { loc: `${SITE_URL}/diary`, lastmod: latestDiaryDate, priority: '0.9' },
-    { loc: `${SITE_URL}/diary/methods`, lastmod: latestMethodsDate, priority: '0.8' },
+    { loc: `${SITE_URL}/diary/tips`, lastmod: latestTipsDate, priority: '0.8' },
     { loc: `${SITE_URL}/articles`, lastmod: latestArticleDate, priority: '0.8' },
     { loc: `${SITE_URL}/about`, lastmod: latestDiaryDate, priority: '0.5' },
     { loc: `${SITE_URL}/privacy`, lastmod: latestDiaryDate, priority: '0.3' },

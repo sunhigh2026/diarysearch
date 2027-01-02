@@ -3,7 +3,7 @@ import { ExternalLink, Scale, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCompare } from '../context/CompareContext';
 import type { DiaryApp } from '../types/diary';
-import { MiniUiMockup } from './MiniUiMockup';
+import { AppIcon } from './AppIcon';
 
 interface SpecRow {
   label: string;
@@ -12,6 +12,11 @@ interface SpecRow {
 }
 
 const SPEC_ROWS: SpecRow[] = [
+  {
+    label: '形式',
+    render: (app) =>
+      app.medium === 'general' ? '汎用ツール' : app.medium === 'paper' ? '紙日記' : '日記専用アプリ',
+  },
   { label: '開発者', render: (app) => app.developer },
   { label: '開発元地域', render: (app) => app.origin },
   {
@@ -32,6 +37,7 @@ const SPEC_ROWS: SpecRow[] = [
   { label: 'こだわり機能', render: (app) => app.features.join('、') || '—' },
   { label: '料金体系', render: (app) => app.pricing.join('、') || '—' },
   { label: '料金詳細', render: (app) => app.priceDetail || '—', isNumeric: true },
+  { label: '有料でできること', render: (app) => app.paidFeatures || '—' },
   { label: 'アカウント要否', render: (app) => app.accountRequired },
   { label: '更新日', render: (app) => app.lastVerified, isNumeric: true },
 ];
@@ -63,91 +69,98 @@ export function CompareModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="compare-modal-title"
     >
       <button
         type="button"
-        className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-zinc-950/40 backdrop-blur-[2px]"
         aria-label="比較モーダルを閉じる"
         onClick={closeModal}
       />
 
-      <div className="relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[var(--r-card)] bg-[var(--card)] shadow-[var(--shadow)]">
-        <div className="flex items-center justify-between bg-[var(--card)] px-6 py-4">
+      <div className="relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
+        <div className="flex items-center justify-between border-b border-zinc-100 bg-white px-5 py-4 sm:px-6">
           <div className="flex items-center gap-2">
-            <Scale className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+            <Scale className="h-4 w-4 text-blue-600" aria-hidden="true" />
             <h2
               id="compare-modal-title"
-              className="font-display font-num text-[18px] font-semibold leading-[1.3] text-[var(--ink)]"
+              className="font-num text-base font-semibold tracking-tight text-zinc-950 sm:text-lg"
             >
-              日記アプリの横並び比較（{compareApps.length}件）
+              アプリ・ツールの横並び比較（{compareApps.length}件）
             </h2>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={closeModal}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--r-btn)] border-0 bg-transparent text-[var(--ink-2)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--ink)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
             aria-label="比較モーダルを閉じる"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="subtle-scroll flex-1 overflow-auto bg-[var(--paper)] p-4 sm:p-6">
-          <div className="overflow-x-auto rounded-[var(--r-card)] bg-[var(--card)] shadow-[var(--shadow)]">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
+        <div className="subtle-scroll flex-1 overflow-auto bg-[#FAFAFA] p-4 sm:p-6">
+          <div className="overflow-x-auto rounded-xl border border-zinc-200/80 bg-white">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-[var(--paper)]/60">
-                  <th className="w-36 p-4 align-top text-[13px] font-semibold leading-[1.3] text-[var(--ink-3)]">
+                <tr className="border-b border-zinc-200/80 bg-[#FAFAFA]">
+                  <th className="w-36 p-4 align-top text-xs font-semibold text-zinc-500">
                     比較項目
                   </th>
                   {compareApps.map((app) => (
-                    <th key={app.id} className="w-1/3 min-w-[220px] p-4 align-top">
-                      <div className="overflow-hidden rounded-[var(--r-btn)]">
-                        <MiniUiMockup app={app} />
-                      </div>
-                      <div className="mt-3 flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <Link
-                            to={`/diary/${app.id}`}
-                            onClick={closeModal}
-                            className="jp-phrase-wrap text-[16px] font-semibold leading-[1.3] text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
-                          >
-                            {app.name}
-                          </Link>
-                          {app.isSelfDev && (
-                            <span className="ml-2 inline-flex items-center rounded-[var(--r-chip)] bg-[var(--accent-soft)] px-2 py-1 text-[13px] font-medium leading-[1.3] text-[var(--ink)]">
-                              運営者開発
-                            </span>
-                          )}
+                    <th key={app.id} className="w-1/3 min-w-[210px] border-l border-zinc-100 p-4 align-top">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <AppIcon name={app.name} iconUrl={app.iconUrl} size="sm" />
+                          <div className="min-w-0">
+                            <Link
+                              to={`/diary/${app.id}`}
+                              onClick={closeModal}
+                              className="jp-phrase-wrap text-sm font-semibold text-zinc-950 transition-colors hover:text-blue-600 sm:text-[15px]"
+                            >
+                              {app.name}
+                            </Link>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {app.medium === 'general' && (
+                                <span className="rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-zinc-600">
+                                  汎用ツール
+                                </span>
+                              )}
+                              {app.isSelfDev && (
+                                <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-800">
+                                  運営者開発
+                                </span>
+                              )}
+                            </div>
+                          </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => removeCompare(app.id)}
-                          className="rounded-[var(--r-btn)] border-0 bg-transparent p-1 text-[var(--ink-3)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--ink)]"
+                          className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
                           aria-label={`${app.name}を比較から外す`}
                         >
-                          <X className="h-4 w-4" />
+                          <X className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-zinc-100">
                 {SPEC_ROWS.map((row) => (
-                  <tr key={row.label} className="border-t border-[var(--line)]">
-                    <th className="bg-[var(--paper)]/40 p-4 align-top text-[13px] font-medium leading-[1.75] text-[var(--ink-3)]">
+                  <tr key={row.label}>
+                    <th className="bg-[#FAFAFA]/70 p-3.5 align-top text-xs font-medium text-zinc-500">
                       {row.label}
                     </th>
                     {compareApps.map((app) => (
                       <td
                         key={`${app.id}-${row.label}`}
-                        className={`p-4 align-top text-[13px] leading-[1.75] text-[var(--ink-2)] ${
+                        className={`border-l border-zinc-100 p-3.5 align-top text-xs leading-relaxed text-zinc-800 sm:text-[13px] ${
                           row.isNumeric ? 'font-num' : ''
                         }`}
                       >
@@ -156,20 +169,20 @@ export function CompareModal() {
                     ))}
                   </tr>
                 ))}
-                <tr className="border-t border-[var(--line)]">
-                  <th className="bg-[var(--paper)]/40 p-4 align-top text-[13px] font-medium leading-[1.75] text-[var(--ink-3)]">
+                <tr>
+                  <th className="bg-[#FAFAFA]/70 p-3.5 align-top text-xs font-medium text-zinc-500">
                     リンク
                   </th>
                   {compareApps.map((app) => (
                     <td
                       key={`${app.id}-links`}
-                      className="p-4 align-top"
+                      className="border-l border-zinc-100 p-3.5 align-top"
                     >
                       <div className="flex flex-wrap gap-2">
                         <Link
                           to={`/diary/${app.id}`}
                           onClick={closeModal}
-                          className="rounded-[var(--r-btn)] bg-[var(--accent-soft)] px-3 py-2 text-[13px] font-semibold leading-[1.3] text-[var(--accent)] transition-opacity hover:opacity-80"
+                          className="rounded-lg bg-zinc-950 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-800"
                         >
                           詳細ページ
                         </Link>
@@ -178,10 +191,10 @@ export function CompareModal() {
                             href={app.urlOfficial}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-[var(--r-btn)] bg-transparent px-3 py-2 text-[13px] font-medium leading-[1.3] text-[var(--ink-2)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--accent)]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-50"
                           >
                             公式
-                            <ExternalLink className="h-4 w-4 text-[var(--ink-3)]" aria-hidden="true" />
+                            <ExternalLink className="h-3 w-3 text-zinc-400" aria-hidden="true" />
                           </a>
                         )}
                       </div>

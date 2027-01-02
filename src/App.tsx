@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { CompareProvider } from './context/CompareContext';
 import { AboutPage } from './pages/AboutPage';
@@ -6,7 +6,7 @@ import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ArticlesListPage } from './pages/ArticlesListPage';
 import { DiaryCatalogPage } from './pages/DiaryCatalogPage';
 import { DiaryDetailPage } from './pages/DiaryDetailPage';
-import { DiaryMethodsPage } from './pages/DiaryMethodsPage';
+import { DiaryTipsPage } from './pages/DiaryTipsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PortalHomePage } from './pages/PortalHomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -19,7 +19,8 @@ export function App() {
           <Routes>
             <Route path="/" element={<PortalHomePage />} />
             <Route path="/diary" element={<DiaryCatalogPage />} />
-            <Route path="/diary/methods" element={<DiaryMethodsPage />} />
+            <Route path="/diary/tips" element={<DiaryTipsPage />} />
+            <Route path="/diary/methods" element={<Navigate to="/diary/tips" replace />} />
             <Route path="/diary/:id" element={<DiaryDetailPage />} />
             <Route path="/articles" element={<ArticlesListPage />} />
             <Route path="/articles/:slug" element={<ArticleDetailPage />} />

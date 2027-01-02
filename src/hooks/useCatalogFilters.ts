@@ -1,7 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EMPTY_FILTER_STATE } from '../config/taxonomy';
-import type { CatalogFilterState, DiaryApp, OriginFilter, SortOption } from '../types/diary';
+import type {
+  CatalogFilterState,
+  DiaryApp,
+  MediumFilter,
+  OriginFilter,
+  SortOption,
+} from '../types/diary';
 import { countActiveFilters, filterApps, sortApps } from '../utils/filterApps';
 
 export type ArrayFilterKey =
@@ -15,6 +21,7 @@ export type ArrayFilterKey =
 
 const VALID_SORTS: SortOption[] = ['updated', 'name', 'omikuji'];
 const VALID_ORIGINS: OriginFilter[] = ['日本発', '海外製'];
+const VALID_MEDIUM_FILTERS: MediumFilter[] = ['all', 'digital', 'general'];
 
 function readList(params: URLSearchParams, key: string): string[] {
   const values = params
@@ -36,8 +43,14 @@ function parseFiltersFromParams(params: URLSearchParams): CatalogFilterState {
     ? (rawOrigin as OriginFilter)
     : '';
 
+  const rawMedium = params.get('medium') ?? 'all';
+  const mediumFilter: MediumFilter = VALID_MEDIUM_FILTERS.includes(rawMedium as MediumFilter)
+    ? (rawMedium as MediumFilter)
+    : 'all';
+
   return {
     q: params.get('q') ?? '',
+    mediumFilter,
     origin,
     mainTypes: readList(params, 'type'),
     inputStyles: readList(params, 'input'),
@@ -56,6 +69,7 @@ function parseFiltersFromParams(params: URLSearchParams): CatalogFilterState {
 function serializeFiltersToParams(state: CatalogFilterState): URLSearchParams {
   const params = new URLSearchParams();
   if (state.q.trim()) params.set('q', state.q.trim());
+  if (state.mediumFilter !== 'all') params.set('medium', state.mediumFilter);
   if (state.origin) params.set('origin', state.origin);
   for (const item of state.mainTypes) params.append('type', item);
   for (const item of state.inputStyles) params.append('input', item);
@@ -95,6 +109,13 @@ export function useCatalogFilters(allApps: DiaryApp[]) {
   const setQuery = useCallback(
     (q: string) => {
       updateFilters((prev) => ({ ...prev, q, fromQuiz: false }));
+    },
+    [updateFilters]
+  );
+
+  const setMediumFilter = useCallback(
+    (mediumFilter: MediumFilter) => {
+      updateFilters((prev) => ({ ...prev, mediumFilter, fromQuiz: false }));
     },
     [updateFilters]
   );
@@ -159,6 +180,7 @@ export function useCatalogFilters(allApps: DiaryApp[]) {
     applyFilters,
     updateFilters,
     setQuery,
+    setMediumFilter,
     setOrigin,
     toggleArrayFilter,
     toggleBooleanFilter,

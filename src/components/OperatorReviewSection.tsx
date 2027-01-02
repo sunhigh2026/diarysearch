@@ -8,7 +8,7 @@ function renderInlineBold(text: string): ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-semibold text-[var(--ink)]">
+        <strong key={idx} className="font-semibold text-zinc-950">
           {part.slice(2, -2)}
         </strong>
       );
@@ -25,7 +25,7 @@ function SimpleMarkdown({ markdown }: { markdown: string }) {
   const flushList = (keyPrefix: number) => {
     if (listBuffer.length === 0) return;
     blocks.push(
-      <ul key={`list-${keyPrefix}`} className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-2)]">
+      <ul key={`list-${keyPrefix}`} className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-zinc-700">
         {listBuffer.map((item, i) => (
           <li key={i}>{renderInlineBold(item)}</li>
         ))}
@@ -43,7 +43,7 @@ function SimpleMarkdown({ markdown }: { markdown: string }) {
     if (line.startsWith('### ')) {
       flushList(idx);
       blocks.push(
-        <h3 key={`h3-${idx}`} className="pt-2 text-base font-semibold tracking-tight text-[var(--ink)]">
+        <h3 key={`h3-${idx}`} className="pt-2 text-base font-semibold tracking-tight text-zinc-950">
           {line.slice(4)}
         </h3>
       );
@@ -52,7 +52,7 @@ function SimpleMarkdown({ markdown }: { markdown: string }) {
     if (line.startsWith('## ')) {
       flushList(idx);
       blocks.push(
-        <h3 key={`h2-${idx}`} className="pt-2 text-lg font-semibold tracking-tight text-[var(--ink)]">
+        <h3 key={`h2-${idx}`} className="pt-2 text-lg font-semibold tracking-tight text-zinc-950">
           {line.slice(3)}
         </h3>
       );
@@ -64,7 +64,7 @@ function SimpleMarkdown({ markdown }: { markdown: string }) {
     }
     flushList(idx);
     blocks.push(
-      <p key={`p-${idx}`} className="text-sm leading-relaxed text-[var(--ink-2)]">
+      <p key={`p-${idx}`} className="text-sm leading-relaxed text-zinc-700">
         {renderInlineBold(line)}
       </p>
     );
@@ -113,11 +113,11 @@ export function OperatorReviewSection({ app, onOpenLightbox }: OperatorReviewSec
   return (
     <section
       aria-labelledby="operator-review-heading"
-      className="rounded-[var(--r-card)] bg-[var(--card)] p-6 shadow-[var(--shadow)] sm:p-8"
+      className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs sm:p-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-4">
-        <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-[var(--r-btn)] bg-[var(--accent-soft)] text-[var(--accent)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-200/80 bg-blue-50 text-blue-600">
             {hasReview ? (
               <PenLine className="h-4 w-4" aria-hidden="true" />
             ) : (
@@ -127,26 +127,27 @@ export function OperatorReviewSection({ app, onOpenLightbox }: OperatorReviewSec
           <div>
             <h2
               id="operator-review-heading"
-              className="font-display text-lg font-semibold text-[var(--ink)] sm:text-xl"
+              className="font-display text-lg font-semibold text-zinc-950 sm:text-xl"
             >
-              {hasReview ? '運営者の実機レビュー' : '実機スクリーンショット'}
+              {hasReview ? '使ってみたメモ' : '実機スクリーンショット'}
             </h2>
             {app.editorialMeta?.testedOn && (
-              <p className="font-num text-xs text-[var(--ink-3)]">
+              <p className="font-num text-xs text-zinc-500">
                 確認日：{app.editorialMeta.testedOn}
               </p>
             )}
           </div>
         </div>
         {app.isSelfDev && (
-          <span className="inline-flex items-center gap-1 rounded-[var(--r-chip)] bg-[var(--paper)] px-3 py-1 text-xs font-semibold text-[var(--ink-2)]">
-            運営者開発アプリの解説
+          <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-100 px-2.5 py-1 text-xs font-semibold text-zinc-800">
+            <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" aria-hidden="true" />
+            運営者開発アプリのメモ
           </span>
         )}
       </div>
 
       {hasReview && app.editorialMeta?.verdict && (
-        <p className="mt-5 rounded-r-xl border-l-2 border-[var(--accent)] bg-[var(--paper)] px-4 py-3 text-sm font-medium leading-relaxed text-[var(--ink)]">
+        <p className="mt-5 rounded-r-xl border-l-2 border-blue-600 bg-[#FAFAFA] px-4 py-3 text-sm font-medium leading-relaxed text-zinc-900">
           {app.editorialMeta.verdict}
         </p>
       )}
@@ -154,12 +155,12 @@ export function OperatorReviewSection({ app, onOpenLightbox }: OperatorReviewSec
       {hasReview && (app.editorialMeta?.pros?.length || app.editorialMeta?.cons?.length) && (
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {app.editorialMeta.pros && app.editorialMeta.pros.length > 0 && (
-            <div className="rounded-[var(--r-btn)] bg-[var(--ok-bg)] p-4">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ok)] sm:text-sm">
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <div className="rounded-xl border border-zinc-200/80 bg-[#FAFAFA] p-4">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-zinc-950 sm:text-sm">
+                <CheckCircle2 className="h-4 w-4 text-blue-600" aria-hidden="true" />
                 よかった点
               </h3>
-              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--ink-2)] sm:text-[13px]">
+              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-zinc-700 sm:text-[13px]">
                 {app.editorialMeta.pros.map((item, idx) => (
                   <li key={idx}>・{item}</li>
                 ))}
@@ -167,12 +168,12 @@ export function OperatorReviewSection({ app, onOpenLightbox }: OperatorReviewSec
             </div>
           )}
           {app.editorialMeta.cons && app.editorialMeta.cons.length > 0 && (
-            <div className="rounded-[var(--r-btn)] bg-[var(--warn-bg)] p-4">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[var(--warn)] sm:text-sm">
-                <MinusCircle className="h-4 w-4" aria-hidden="true" />
+            <div className="rounded-xl border border-zinc-200/80 bg-[#FAFAFA] p-4">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-zinc-950 sm:text-sm">
+                <MinusCircle className="h-4 w-4 text-zinc-500" aria-hidden="true" />
                 気になった点・注意点
               </h3>
-              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--ink-2)] sm:text-[13px]">
+              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-zinc-700 sm:text-[13px]">
                 {app.editorialMeta.cons.map((item, idx) => (
                   <li key={idx}>・{item}</li>
                 ))}
@@ -191,25 +192,25 @@ export function OperatorReviewSection({ app, onOpenLightbox }: OperatorReviewSec
       {hasScreenshots && (
         <div className="mt-6">
           <div
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0"
             aria-label="実機スクリーンショットギャラリー"
           >
             {safeScreenshots.map((shot, idx) => (
               <figure
                 key={`${shot.src}-${idx}`}
-                className="flex w-[210px] shrink-0 snap-start flex-col items-center sm:w-auto sm:shrink"
+                className="flex w-[220px] shrink-0 snap-start flex-col items-center md:w-auto md:shrink"
               >
                 <button
                   type="button"
                   onClick={() => onOpenLightbox?.(idx)}
                   aria-label={`${shot.caption || `スクリーンショット ${idx + 1}`} を拡大表示`}
-                  className="group relative flex w-full items-center justify-center rounded-[var(--r-card)] bg-[var(--paper)] p-3 transition-colors hover:bg-[var(--accent-soft)]/50"
+                  className="group relative flex w-full items-center justify-center rounded-2xl border border-zinc-200/80 bg-zinc-50 p-3 transition-colors hover:border-zinc-300 hover:bg-zinc-100/70"
                 >
-                  <div className="relative overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-1 shadow-sm transition-transform duration-200 group-hover:scale-[1.02]">
+                  <div className="relative overflow-hidden rounded-[20px] border border-zinc-200 bg-white p-1 shadow-sm transition-transform duration-200 group-hover:scale-[1.02]">
                     <img
                       src={shot.src}
                       alt={shot.caption || `${app.name} のスクリーンショット ${idx + 1}`}
-                      className="block max-h-[300px] w-auto max-w-full rounded-[15px] bg-white object-contain sm:max-h-[320px]"
+                      className="block max-h-[300px] w-auto max-w-full rounded-[15px] bg-white object-contain sm:max-h-[340px]"
                       loading="lazy"
                     />
                     <span
@@ -221,10 +222,7 @@ export function OperatorReviewSection({ app, onOpenLightbox }: OperatorReviewSec
                   </div>
                 </button>
                 {shot.caption && (
-                  <figcaption
-                    className="mt-2 line-clamp-1 w-full px-1 text-center text-xs text-[var(--ink-2)]"
-                    title={shot.caption}
-                  >
+                  <figcaption className="mt-2 line-clamp-2 w-full px-1 text-center text-xs leading-relaxed text-zinc-500">
                     {shot.caption}
                   </figcaption>
                 )}
